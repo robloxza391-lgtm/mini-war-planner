@@ -92,6 +92,8 @@ const assert=require('node:assert/strict');
   assert.equal(await page.evaluate(()=>objects.some(o=>catalog[o.t].name==='Soldier Statue')),true);
   await page.locator('#save').click();await page.reload({waitUntil:'load'});
   assert.equal(await page.evaluate(()=>objects.some(o=>catalog[o.t].name==='Soldier Statue')),true);
+  await page.locator('#tabs button').filter({hasText:'Coverage'}).click();
+  assert.equal(await page.locator('#extra summary').filter({hasText:'Soldier Statue'}).count(),1);
   assert.deepEqual(errors,[]);
   console.log('Chromium smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
  }finally{await browser.close()}

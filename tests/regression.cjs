@@ -42,3 +42,8 @@ assert.throws(()=>checkLayout({objects:[{t:99999,x:0,y:0,r:false}]}),/invalid/);
 assert.throws(()=>checkLayout({objects:[{t:0,x:0,y:0,r:0}]}),/invalid/);
 assert.throws(()=>checkLayout({objects:null}),/format/);
 console.log('Layout import validation checks passed');
+
+vm.runInContext(read('military.js').match(/function radiusOf[^\n]+/)[0],ctx);
+vm.runInContext(read('statues.js').split('// UI')[0],ctx);
+assert.equal(vm.runInContext("statueCoverage({t:catalog.findIndex(t=>t.name==='Soldier Statue'),x:0,y:0},[{t:0,x:8,y:0},{t:0,x:30,y:0}]).length",ctx),1);
+assert.equal(vm.runInContext("statueCoverage({t:catalog.findIndex(t=>t.name==='Saluting Statue'),x:0,y:0},[{t:0,x:8,y:0}]).length",ctx),0);
