@@ -35,7 +35,7 @@ console.log('Preferences normalization checks passed');
 
 require('./source-audit.cjs');
 
-vm.runInContext(app.slice(app.indexOf('function validateLayout('),app.indexOf('function load(data)')),ctx);
+vm.runInContext(app.slice(app.indexOf('function validateLayout('),app.indexOf('function applyLayout(')),ctx);
 const checkLayout=data=>vm.runInContext('validateLayout('+JSON.stringify(data)+')',ctx);
 assert.equal(checkLayout({objects:[]}).length,0);
 assert.equal(checkLayout({version:2,objects:[{t:0,x:0,y:0,r:false,extra:1}]})[0].extra,undefined);
