@@ -1,0 +1,41 @@
+const { chromium }=require('playwright');
+const assert=require('node:assert/strict');
+(async()=>{
+ const browser=await chromium.launch({headless:true});
+ try{
+  const page=await browser.newPage({viewport:{width:1440,height:900}});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('http://127.0.0.1:8765/',{waitUntil:'load'});
+  await page.waitForFunction(()=>document.querySelectorAll('#catalog .tile').length>0);
+  await page.locator('#search').fill('Barracks');
+  await page.locator('#catalog .tile').filter({hasText:'Barracks'}).first().click();
+  await page.locator('#fit').click();
+  const pos=await page.evaluate(()=>({x:ox+scale*2.5,y:oy+scale*2.5}));
+  await page.locator('#board').click({position:pos});
+  assert.equal(await page.evaluate(()=>objects.length),1);
+  await page.locator('#undo').click();
+  assert.equal(await page.evaluate(()=>objects.length),0);
+  await page.locator('#redo').click();
+  assert.equal(await page.evaluate(()=>objects.length),1);
+  await page.locator('#save').click();
+  await page.reload({waitUntil:'load'});
+  assert.equal(await page.evaluate(()=>objects.length),1);
+  const legacy={version:2,objects:[{t:0,x:20,y:20,r:true}]};
+  await page.locator('#file').setInputFiles({name:'legacy.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(legacy))});
+  await page.waitForFunction(()=>objects.length===1&&objects[0].x===20&&objects[0].r);
+  const download=page.waitForEvent('download');await page.locator('#export').click();
+  const file=await download;const stream=await file.createReadStream();let chunks=[];for await(const chunk of stream)chunks.push(chunk);
+  assert.deepEqual(JSON.parse(Buffer.concat(chunks).toString()).objects,legacy.objects);
+  const dialog=page.waitForEvent('dialog').then(d=>d.accept());
+  await page.locator('#file').setInputFiles({name:'invalid.json',mimeType:'application/json',buffer:Buffer.from('{"objects":[{"t":99999,"x":0,"y":0,"r":false}]}')});
+  await dialog;assert.equal(await page.evaluate(()=>objects[0].x),20);
+  const before=await page.evaluate(()=>document.documentElement.lang);
+  await page.locator('#lang').click();
+  await page.waitForFunction(old=>document.documentElement.lang!==old,before);
+  const after=await page.evaluate(()=>document.documentElement.lang);
+  await page.reload({waitUntil:'load'});
+  assert.equal(await page.evaluate(()=>document.documentElement.lang),after);
+  assert.deepEqual(errors,[]);
+  console.log('Chromium smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1});
