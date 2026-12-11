@@ -21,3 +21,10 @@ assert.equal(vm.runInContext('groupFits([{t:0,x:0,y:0,r:false}],[{t:0,x:0,y:0,r:
 assert.equal(vm.runInContext('shiftedGroup([{t:0,x:2,y:3}],5,-1)[0].x',ctx),7);
 assert.equal(vm.runInContext('alignedGroup([{t:0,x:2,y:3},{t:0,x:12,y:20}],"left")[1].x',ctx),2);
 console.log('Construction geometry checks passed');
+
+vm.runInContext(read('settings.js').split('// UI')[0],ctx);
+assert.equal(vm.runInContext('normalizePreferences(null).grid',ctx),true);
+assert.equal(vm.runInContext('normalizePreferences({density:"invalid",grid:false}).density',ctx),'normal');
+assert.equal(vm.runInContext('normalizePreferences({grid:false}).grid',ctx),false);
+assert.equal(vm.runInContext('normalizePreferences({mapSide:"left"}).mapSide',ctx),'left');
+console.log('Preferences normalization checks passed');

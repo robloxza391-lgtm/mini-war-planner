@@ -39,3 +39,6 @@ Building details panel for catalog selection and placed objects; dimensions, rar
 
 ## 3.1 RC4
 Group alignment, arrow-key movement, Shift+arrow movement by five cells, Ctrl+D duplication in four directions. Atomic collision and bounds validation, undo snapshots, geometry regression checks. Browser testing pending.
+
+## 3.1 RC5
+Persistent interface preferences: density, panel visibility, grid, minimap visibility, size and position. Reset defaults and bilingual settings. Preferences normalization tests added; browser verification pending.
