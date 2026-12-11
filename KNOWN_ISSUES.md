@@ -61,3 +61,9 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 
 ## 3.2 RC12 — Localization & Fixes
 Original Wiki excerpts, source values and game item names retain their source language. Research prerequisites still require manual verification. The two footprint discrepancies and 78 provisional footprints remain open, along with in-game formula, Safari, physical-device and asset rights verification.
+
+## 3.2 RC13 — Clone Facility observation
+
+A user-supplied in-game screenshot shows Clone Facility (Mythic) with a 100M cash price, a 10-second production interval, ×70 per worker, 4 worker slots, a separate 0/4 Super counter, and a 6-hour base build time. Oil was the currently cloned resource in this example. The screenshot agrees with the bundled 10-second interval, 4 worker slots and 6-hour base build time.
+
+The bundled Wiki snapshot lists 950 Gems and +27.5% per civilian. The observed price and per-worker display need follow-up before updating catalog stats or using them in calculations. The placement grid is needed to resolve the 12×12 editor footprint and 10×10 snapshot measurement. Keep the existing editor footprint pending a grid measurement and a legacy layout compatibility check.
