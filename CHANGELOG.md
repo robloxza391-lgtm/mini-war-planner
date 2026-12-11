@@ -33,3 +33,6 @@ Visual refresh: toolbar, catalog cards, statistics, minimap, keyboard focus and 
 
 ## 3.1 RC2
 Catalog rarity filter, multi-word search, global name/area sorting, result count and reset. Added Pages metadata propagation delay. Browser verification pending.
+
+## 3.1 RC3
+Building details panel for catalog selection and placed objects; dimensions, rarity, category and existing statistics. Multiple building types show a selection summary. No new game values inferred. Browser verification pending.
