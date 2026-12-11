@@ -55,3 +55,6 @@ Consolidated RC1–RC5. Fixed minimap navigation coordinates when CSS changes it
 
 ## 3.2 RC1
 Expose Special and BlackMarket source records as reference-only entries; footprints not present in the saved module data. Existing placement indices unchanged. No guessed dimensions or bonuses.
+
+## 3.2 RC3
+Atomic layout validation with occupancy grid, 5 MiB file import limit, bilingual import errors, and regression tests for invalid layouts and legacy JSON.
