@@ -1,5 +1,5 @@
 # Mini War Planner — context
-Browser-based unofficial Roblox Mini War base planner. Current baseline: 3.2 RC3 release candidate. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: 3.2 source verification, browser regression, and asset rights review. Optimizer and local gallery implemented; browser testing pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
+Browser-based unofficial Roblox Mini War base planner. Current baseline: 3.2 RC4 release candidate. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: 3.2 source verification, browser regression, and asset rights review. Optimizer and local gallery implemented; browser testing pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
 
 
 ## 3.0 Beta status
@@ -9,3 +9,5 @@ All 12 user functional checks reported passing. Stable release remains blocked b
 143 placeable records and 78 reference-only Special/BlackMarket records correspond by name and source file to the bundled 221 wiki-data records. This proves snapshot consistency only, not live verification. Air Base and Clone Facility have conflicting footprints (see data-report.json); preserve current editor dimensions and old saves until gameplay evidence resolves discrepancies. PR CI checks provenance alongside existing regressions. Do not mark stable without browser testing, in-game validation, and licensing review.
 
 RC3 validates layouts before mutating editor state; preserves catalog indices and JSON schema. File import limit 5 MiB. Browser acceptance pending.
+
+RC4 adds headless Chromium smoke tests in CI; no game data or save schema changes.
