@@ -1,5 +1,5 @@
 // Local gallery; templates use the existing catalog IDs and editor validation.
-const galleryButton=document.createElement('button');galleryButton.textContent='Gallery';$('tabs').append(galleryButton);
+addTab('Gallery',()=>{galleryPanel();draw()});
 let gallerySaved=[];try{const a=JSON.parse(localStorage.getItem('mwGallery')||'[]');if(Array.isArray(a))gallerySaved=a.filter(x=>x&&typeof x.name==='string'&&Array.isArray(x.objects))}catch(e){}
 function galleryPreset(name,kind,budget){
  let a=kind==='military'?[]:optimizeBase([],budget,kind==='balanced'?18:40,'value').additions;
@@ -9,23 +9,22 @@ function galleryPreset(name,kind,budget){
  }
  return {name,objects:a};
 }
-function galleryPersist(next){try{localStorage.setItem('mwGallery',JSON.stringify(next));gallerySaved=next;return true}catch(e){alert('Не удалось сохранить шаблоны');return false}}
+function galleryPersist(next){try{localStorage.setItem('mwGallery',JSON.stringify(next));gallerySaved=next;return true}catch(e){alert(tr('Не удалось сохранить шаблоны'));return false}}
 let galleryPresetCache=null,galleryPriceKey='';
 function galleryPanel(){
- const root=$('extra');root.replaceChildren();const h=document.createElement('h3');h.textContent='ГАЛЕРЕЯ БАЗ';root.append(h);
+ const root=$('extra');root.replaceChildren();const h=document.createElement('h3');localize(h,'ГАЛЕРЕЯ БАЗ');root.append(h);
  note(root,'Готовые схемы — примеры, не проверенные игровые стратегии. Собственные шаблоны хранятся только в этом браузере.');
- const input=document.createElement('input');input.placeholder='Название своей базы';input.maxLength=80;root.append(input);
- const save=document.createElement('button');save.textContent='Сохранить текущую базу';save.onclick=()=>{const name=input.value.trim();if(!name){alert('Введите название');return}if(galleryPersist([...gallerySaved,{name,objects:clone(objects)}]))galleryPanel()};root.append(save);
+ const input=document.createElement('input');localize(input,'Название своей базы','placeholder');localize(input,'Название своей базы','aria-label');input.maxLength=80;root.append(input);
+ const save=document.createElement('button');localize(save,'Сохранить текущую базу');save.onclick=()=>{const name=input.value.trim();if(!name){alert(tr('Введите название'));return}if(galleryPersist([...gallerySaved,{name,objects:clone(objects)}]))galleryPanel()};root.append(save);
  const priceKey=JSON.stringify(econPrices);if(!galleryPresetCache||galleryPriceKey!==priceKey){galleryPriceKey=priceKey;galleryPresetCache=[galleryPreset('Стартовая экономика','economy',5000),galleryPreset('Развитая экономика','economy',1000000),galleryPreset('Военная база','military',0),galleryPreset('Сбалансированная база','balanced',50000)];}const presets=galleryPresetCache;
  function card(p,index){
- const d=document.createElement('div');d.style.cssText='border:1px solid #42536b;padding:8px;margin:8px 0;border-radius:6px';const title=document.createElement('b');title.textContent=p.name;if(index!==undefined)title.dataset.noTranslate='1';d.append(title);
+ const d=document.createElement('div');d.style.cssText='border:1px solid #42536b;padding:8px;margin:8px 0;border-radius:6px';const title=document.createElement('b');if(index===undefined)localize(title,p.name);else title.textContent=p.name;d.append(title);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='display:block;width:100%;height:auto;margin:8px 0;background:#172437';const ctx=cv.getContext('2d');
  for(const o of p.objects){if(!o||!catalog[o.t]||!Number.isInteger(o.x)||!Number.isInteger(o.y))continue;ctx.fillStyle=catalog[o.t].color;ctx.fillRect(o.x,o.y,...dims(o))}d.append(cv);
  metric(d,'Постройки',p.objects.length);
- const loadButton=document.createElement('button');loadButton.textContent='Загрузить';loadButton.onclick=()=>{if(objects.length&&!confirm('Заменить текущую базу? Можно отменить через Undo.'))return;try{load({objects:clone(p.objects)});setMode('select');$('hint').textContent='Шаблон загружен'}catch(e){alert('Шаблон содержит неверные данные')}};d.append(loadButton);
- if(index!==undefined){const del=document.createElement('button');del.textContent='Удалить шаблон';del.onclick=()=>{if(confirm('Удалить сохранённый шаблон?')&&galleryPersist(gallerySaved.filter((_,i)=>i!==index)))galleryPanel()};d.append(del)}
+ const loadButton=document.createElement('button');localize(loadButton,'Загрузить');loadButton.onclick=()=>{if(objects.length&&!confirm(tr('Заменить текущую базу? Можно отменить через Undo.')))return;try{load({objects:clone(p.objects)});setMode('select');localize($('hint'),'Шаблон загружен')}catch(e){alert(tr('Шаблон содержит неверные данные'))}};d.append(loadButton);
+ if(index!==undefined){const del=document.createElement('button');localize(del,'Удалить шаблон');del.onclick=()=>{if(confirm(tr('Удалить сохранённый шаблон?'))&&galleryPersist(gallerySaved.filter((_,i)=>i!==index)))galleryPanel()};d.append(del)}
  root.append(d);
  }
- presets.forEach(p=>card(p));const sub=document.createElement('h3');sub.textContent='МОИ БАЗЫ';root.append(sub);gallerySaved.forEach((p,i)=>card(p,i));
+ presets.forEach(p=>card(p));const sub=document.createElement('h3');localize(sub,'МОИ БАЗЫ');root.append(sub);gallerySaved.forEach((p,i)=>card(p,i));
 }
-galleryButton.onclick=()=>{for(const x of $('tabs').children)x.classList.toggle('active',x===galleryButton);$('statsPanel').hidden=true;$('extra').hidden=false;galleryPanel();draw()};

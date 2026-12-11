@@ -6,7 +6,7 @@ function normalizePreferences(raw){
 // UI
 let preferences=normalizePreferences(null);
 try{preferences=normalizePreferences(JSON.parse(localStorage.getItem('mwPreferences')))}catch{}
-const prefPanel=$('settingsPanel'),prefToggle=$('settingsToggle'),prefControls={};prefToggle.dataset.noTranslate='';
+const prefPanel=$('settingsPanel'),prefToggle=$('settingsToggle'),prefControls={};
 const prefDefinitions=[
  ['density','Размер интерфейса','Interface size',[['compact','Компактный','Compact'],['normal','Обычный','Normal'],['large','Крупный','Large']]],
  ['left','Каталог','Catalog'],['right','Статистика','Statistics'],['grid','Сетка','Grid'],['minimap','Мини-карта','Minimap'],
@@ -24,16 +24,15 @@ function syncPreferences(){
  draw();
 }
 function renderPreferences(){
- prefPanel.replaceChildren();const ru=language==='ru';prefToggle.textContent=ru?'⚙ Настройки':'⚙ Settings';
+ prefPanel.replaceChildren();
  for(const [key,rus,eng,options] of prefDefinitions){
- const label=document.createElement('label'),caption=document.createElement('span');caption.textContent=ru?rus:eng;label.append(caption);
- const control=document.createElement(options?'select':'input');if(options){for(const [value,r,e] of options){const opt=document.createElement('option');opt.value=value;opt.textContent=ru?r:e;control.append(opt)}}else control.type='checkbox';
+ const label=document.createElement('label'),caption=document.createElement('span');localize(caption,()=>language==='ru'?rus:eng);label.append(caption);
+ const control=document.createElement(options?'select':'input');if(options){for(const [value,r,e] of options){const opt=document.createElement('option');opt.value=value;localize(opt,()=>language==='ru'?r:e);control.append(opt)}}else control.type='checkbox';
  control.onchange=()=>{preferences[key]=options?control.value:control.checked;syncPreferences();savePreferences()};prefControls[key]=control;label.append(control);prefPanel.append(label);
  }
- const reset=document.createElement('button');reset.textContent=ru?'Сбросить настройки':'Reset settings';reset.onclick=()=>{preferences=normalizePreferences(null);syncPreferences();savePreferences()};prefPanel.append(reset);syncPreferences();
+ const reset=document.createElement('button');localize(reset,()=>language==='ru'?'Сбросить настройки':'Reset settings');reset.onclick=()=>{preferences=normalizePreferences(null);syncPreferences();savePreferences()};prefPanel.append(reset);syncPreferences();
 }
 prefToggle.onclick=()=>{prefPanel.hidden=!prefPanel.hidden;prefToggle.setAttribute('aria-expanded',String(!prefPanel.hidden));prefToggle.classList.toggle('active',!prefPanel.hidden)};
 const prefGrid=$('grid').onclick;$('grid').onclick=()=>{prefGrid();preferences.grid=grid;syncPreferences();savePreferences()};
 const prefMap=$('mapToggle').onclick;$('mapToggle').onclick=()=>{prefMap();preferences.minimap=!document.querySelector('.mini').hidden;syncPreferences();savePreferences()};
-const prefLang=$('lang').onclick;$('lang').onclick=()=>{prefLang();renderPreferences()};
 renderPreferences();

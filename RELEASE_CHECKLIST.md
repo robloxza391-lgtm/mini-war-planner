@@ -66,3 +66,8 @@ RC9 and mobile foundation PR checks passed (48865887776, 48865980626); both merg
 
 ## 3.2 RC11 — Cross-browser verification
 RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke suite on Chromium, Firefox and WebKit; deployment requires all three. Chromium retains mobile and CDP pinch checks. Actual Safari, physical devices, game-data and asset rights remain unverified. No catalog or save schema changes. RC11 CI pending.
+
+## 3.2 RC12 — Localization & Fixes
+- [x] Verify RC11 browser CI and Pages deployment ([run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48882584199)).
+- [ ] Verify RC12 Chromium, Firefox and WebKit CI results and Pages after merging.
+- [ ] Check the interface on physical devices and Safari, and complete game-data and asset rights review.

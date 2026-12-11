@@ -85,3 +85,9 @@ RC9 and mobile foundation PR checks passed (48865887776, 48865980626); both merg
 
 ## 3.2 RC11 — Cross-browser verification
 RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke suite on Chromium, Firefox and WebKit; deployment requires all three. Chromium retains mobile and CDP pinch checks. Actual Safari, physical devices, game-data and asset rights remain unverified. No catalog or save schema changes. RC11 CI pending.
+
+## 3.2 RC12 — Localization & Fixes
+- Localize editor controls, catalog categories and rarities, tooltips, dialogs and panel labels in Russian and English.
+- Keep searches, inputs and open sections during language changes. Format derived values in the chosen locale.
+- Keep the Calc summary visible after edits and hide the empty reference catalog.
+- Preserve version 2 JSON, local templates and profiles, and all 221 catalog IDs.

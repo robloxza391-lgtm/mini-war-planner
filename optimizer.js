@@ -27,23 +27,22 @@ function optimizeBase(base,budget,limit,goal){
  return {additions,spent,balance,income};
 }
 let optPlan=null,optBudget=10000,optLimit=100,optGoal='value';
-const optButton=document.createElement('button');optButton.textContent='Optimizer';$('tabs').append(optButton);
+const optButton=addTab('Optimizer',()=>{optPanel();draw()});
 function optPanel(){
- const root=$('extra');root.replaceChildren();const h=document.createElement('h3');h.textContent='ОПТИМИЗАТОР БАЗЫ';root.append(h);
- const field=(label,value,min,max,change)=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label+' ';i.type='number';i.min=min;i.max=max;i.value=value;i.onchange=()=>{change(Math.max(min,Math.min(max,Math.floor(Number(i.value)||0))));optPlan=null;draw();const apply=root.querySelector('[data-opt-apply]');if(apply)apply.disabled=true};l.append(i);root.append(l)};
+ const root=$('extra');root.replaceChildren();const h=document.createElement('h3');localize(h,'ОПТИМИЗАТОР БАЗЫ');root.append(h);
+ const field=(label,value,min,max,change)=>{const l=document.createElement('label'),i=document.createElement('input');localizeCaption(l,label);i.type='number';i.min=min;i.max=max;i.value=value;i.onchange=()=>{change(Math.max(min,Math.min(max,Math.floor(Number(i.value)||0))));optPlan=null;draw();const apply=root.querySelector('[data-opt-apply]');if(apply)apply.disabled=true};l.append(i);root.append(l)};
  field('Дополнительный бюджет $',optBudget,0,1e15,v=>optBudget=v);field('Макс. новых зданий',optLimit,1,300,v=>optLimit=v);
- const s=document.createElement('select');for(const [v,label] of [['value','Доход / стоимость'],['space','Доход / площадь'],['income','Доход одного завода']]){const o=document.createElement('option');o.value=v;o.textContent=label;s.append(o)}s.value=optGoal;s.onchange=()=>{optGoal=s.value;optPlan=null;optPanel();draw()};root.append(s);
- const button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;root.append(b);return b};
+ const s=document.createElement('select');for(const [v,label] of [['value','Доход / стоимость'],['space','Доход / площадь'],['income','Доход одного завода']]){const o=document.createElement('option');o.value=v;localize(o,label);s.append(o)}s.value=optGoal;s.onchange=()=>{optGoal=s.value;optPlan=null;optPanel();draw()};root.append(s);
+ const button=(label,fn)=>{const b=document.createElement('button');localize(b,label);b.onclick=fn;root.append(b);return b};
  button('Рассчитать',()=>{optPlan={...optimizeBase(objects,optBudget,optLimit,optGoal),base:JSON.stringify(objects)};optPanel();draw()});
  note(root,'Приближённый подбор без удаления зданий. Только известные денежные цены, полная занятость, без бонусов. Не учитывает разблокировки и лимиты игры.');
  if(!optPlan)return;
- const p=optPlan,fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
- metric(root,'Новые здания',p.additions.length);metric(root,'Расход','$'+fmt(p.spent));metric(root,'Доп. валовой доход / час','$'+fmt(p.income*3600));metric(root,'Баланс известных рабочих мест',p.balance);
- const counts={};for(const o of p.additions)counts[o.t]=(counts[o.t]||0)+1;for(const [t,n] of Object.entries(counts))metric(root,catalog[t].name,n);
+ const p=optPlan;
+ metric(root,'Новые здания',p.additions.length);metric(root,'Расход',()=>'$'+formatNumber(p.spent));metric(root,'Доп. валовой доход / час',()=>'$'+formatNumber(p.income*3600));metric(root,'Баланс известных рабочих мест',p.balance);
+ const counts={};for(const o of p.additions)counts[o.t]=(counts[o.t]||0)+1;for(const [t,n] of Object.entries(counts))metric(root,()=>catalog[t].name,n);
  const apply=button('Применить',()=>{if(optPlan!==p||p.base!==JSON.stringify(objects)){optPlan=null;optPanel();draw();return}if(!p.additions.length)return;snapshot();objects.push(...p.additions);optPlan=null;selected.clear();stats()});apply.disabled=!p.additions.length;apply.dataset.optApply='1';
  button('Отмена предпросмотра',()=>{optPlan=null;optPanel();draw()});
 }
-optButton.onclick=()=>{for(const x of $('tabs').children)x.classList.toggle('active',x===optButton);$('statsPanel').hidden=true;$('extra').hidden=false;optPanel();draw()};
 const optOldDraw=draw;draw=function(){optOldDraw();if(optButton.classList.contains('active')&&optPlan?.base===JSON.stringify(objects))for(const o of optPlan.additions)paint(o,.55)};
 const optOldStats=stats;stats=function(){if(optPlan&&optPlan.base!==JSON.stringify(objects))optPlan=null;optOldStats();if(optButton.classList.contains('active'))optPanel()};
 $('tabs').addEventListener('click',()=>{if(!optButton.classList.contains('active')){optPlan=null;draw()}});
