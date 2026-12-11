@@ -75,3 +75,19 @@ body.hideCatalog.hideStats main{grid-template-columns:minmax(0,1fr);grid-templat
 
 /* 3.2 source-audit: visibly mark records with conflicting footprint evidence. */
 .auditWarning{border-left:3px solid #e6aa50;padding:7px 10px;background:rgba(230,170,80,.11)}
+
+/* Mobile foundation: keep all editor panels accessible without horizontal overflow. */
+@media(max-width:600px){
+ body{height:auto;min-height:100dvh;overflow:auto}
+ header{position:relative;gap:5px}
+ header button,body[data-density=compact] header button{min-height:44px;padding:7px}
+ main,body.hideCatalog main,body.hideStats main,body.hideCatalog.hideStats main,body.hideCatalog:not(.hideStats) main{display:flex;flex-direction:column;height:auto;min-height:0;flex:none}
+ main>section{order:-1;height:60dvh;min-height:320px;flex:none}
+ main>aside{max-height:55dvh;overflow:auto;flex:none;width:100%}
+ main>aside.right{max-height:none;overflow:visible}
+ .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .bar{flex-wrap:wrap;gap:4px;padding:5px}
+ .bar button,.actions button,#constructionTools button,.chips button{min-height:44px}
+ #search,.catalogTools select{font-size:16px}
+ #tabs{position:static}
+}
