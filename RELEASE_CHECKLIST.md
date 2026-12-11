@@ -32,3 +32,7 @@ RC3 automated checks and deployment succeeded. User checks are functional smoke 
 ## 3.2 RC3
 - [ ] Confirm regression CI and deployment.
 - [ ] Browser-test valid legacy import, invalid/oversized import, gallery load and undo.
+
+## 3.2 RC4
+- [ ] Confirm Chromium CI and deployment.
+- [ ] Complete remaining manual acceptance and game-data/asset review.

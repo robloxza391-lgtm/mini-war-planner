@@ -58,3 +58,6 @@ Expose Special and BlackMarket source records as reference-only entries; footpri
 
 ## 3.2 RC3
 Atomic layout validation with occupancy grid, 5 MiB file import limit, bilingual import errors, and regression tests for invalid layouts and legacy JSON.
+
+## 3.2 RC4
+Add Playwright Chromium smoke coverage for catalog search, canvas placement, undo/redo, save/reload, legacy import/export, invalid import and language persistence. Gate deployment on browser checks.
