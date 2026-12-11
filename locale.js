@@ -1,15 +1,339 @@
-// UI localization; catalog names and source data remain unchanged.
-const localeRU={"Stats":"Статистика","Research":"Исследования","Team":"Команда","Calc":"Расчёт","Statues":"Статуи","Military":"Армия","Economy":"Экономика","Optimizer":"Оптимизатор","Gallery":"Галерея","All":"Все","Houses":"Жильё","Factories":"Заводы","Known cash cost":"Известная стоимость","Unknown / non-cash cost":"Неизвестная / неденежная стоимость","Housing slots":"Жилые места","Factory civilian slots":"Рабочие места","Military slots (known)":"Военные места (известные)","Strength (known sum)":"Сила (известная сумма)","Territories":"Территории","Territory cash bonus":"Денежный бонус территорий","Territory civilians":"Население территорий","General civilians":"Население от генералов","Research civilians":"Население от исследований","Known housing + bonuses":"Жильё и бонусы","Research speed / territories":"Скорость исследований / территории","Market prices":"Рыночные цены","Farm crop speed":"Скорость производства","Search research…":"Поиск исследований…","TEAM / TERRITORIES":"КОМАНДА / ТЕРРИТОРИИ","RESEARCH / Исследования":"ИССЛЕДОВАНИЯ","MILITARY / LIMITS":"АРМИЯ / ЛИМИТЫ","Known military slots":"Известные военные места","Known strength sum":"Известная суммарная сила","Buildings with unknown slots":"Здания с неизвестными местами","Placement limit violations":"Нарушения лимитов","Cost":"Стоимость","Build Time":"Время строительства","Civilian Slots":"Гражданские места","Military Slots":"Военные места","Production":"Производство","Capacity":"Вместимость","Size":"Размер","Strength":"Сила","Grow Time":"Время роста","Resources Per Grow":"Ресурсов за цикл","Spawn Time":"Время появления","Units Per Spawn":"Юнитов за цикл","Radius":"Радиус","Shield Radius":"Радиус щита","Explosion Radius":"Радиус взрыва","Common":"Обычные","Uncommon":"Необычные","Rare":"Редкие","Epic":"Эпические","Legendary":"Легендарные","Mythical":"Мифические"},localeEN={"ОПТИМИЗАТОР БАЗЫ":"BASE OPTIMIZER","Дополнительный бюджет $":"Additional budget $","Макс. новых зданий":"Max new buildings","Доход / стоимость":"Income / cost","Доход / площадь":"Income / area","Доход одного завода":"Income per factory","Рассчитать":"Calculate","Новые здания":"New buildings","Расход":"Cost","Доп. валовой доход / час":"Additional gross revenue / hour","Баланс известных рабочих мест":"Known workforce balance","Применить":"Apply","Отмена предпросмотра":"Cancel preview","ГАЛЕРЕЯ БАЗ":"BASE GALLERY","Название своей базы":"Your base name","Сохранить текущую базу":"Save current base","Стартовая экономика":"Starter economy","Развитая экономика":"Advanced economy","Военная база":"Military base","Сбалансированная база":"Balanced base","Постройки":"Buildings","Загрузить":"Load","Удалить шаблон":"Delete template","МОИ БАЗЫ":"MY BASES","ЭКОНОМИКА / ECONOMY":"ECONOMY","Известное население":"Known population","Рабочие места заводов":"Factory jobs","Баланс населения":"Population balance","Заполнение рабочих мест, %":"Staffing, %","Сценарий с бонусами исследований":"Scenario with research bonuses","Окупаемость известных затрат":"Payback of known costs","Известная вместимость":"Known capacity","Цена за единицу $":"Unit price $","Нет объектов":"No objects","Сохранено":"Saved","Шаблон загружен":"Template loaded","КАТАЛОГ":"CATALOG","СТАТИСТИКА БАЗЫ":"BASE STATS","ВЫБРАНО":"SELECTED","СОСТАВ БАЗЫ":"BUILDINGS","МИНИ-КАРТА":"MINIMAP","ТЕРРИТОРИЯ":"TERRITORY","Поиск построек…":"Search buildings…","Выберите постройку":"Choose a building","Готовые схемы — примеры, не проверенные игровые стратегии. Собственные шаблоны хранятся только в этом браузере.":"Presets are examples, not verified game strategies. Custom templates are stored in this browser only.","Приближённый подбор без удаления зданий. Только известные денежные цены, полная занятость, без бонусов. Не учитывает разблокировки и лимиты игры.":"Approximate expansion without removing buildings. Known cash costs only, full staffing, no bonuses. Unlocks and game limits are not included."};
-const localeOriginal=new WeakMap();
-for(const b of $('tabs').children)b.dataset.tabKey=b.dataset.tabKey||b.textContent;
-function localText(s){const trimmed=s.trim();const dict=language==='ru'?localeRU:localeEN;if(Object.hasOwn(dict,trimmed))return s.replace(trimmed,dict[trimmed]);if(language==='ru'&&trimmed.includes(' / ')){const parts=trimmed.split(' / ');if(Object.hasOwn(dict,parts[0]))return s.replace(parts[0],dict[parts[0]])}return s}
-function localizeUI(){
- const roots=[...document.querySelectorAll('header,.bar,aside,.mini')];
- for(const root of roots){const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);let n;while(n=walker.nextNode()){if(n.parentElement.closest('.name,.count,[data-no-translate]'))continue;const prev=localeOriginal.get(n);const original=prev&&n.textContent===prev.last?prev.original:n.textContent;const next=localText(original);localeOriginal.set(n,{original,last:next});if(n.textContent!==next)n.textContent=next}
- for(const el of root.querySelectorAll('[placeholder]')){const old=el.dataset.localePlaceholder||el.placeholder;el.dataset.localePlaceholder=old;const next=localText(old);if(el.placeholder!==next)el.placeholder=next}}
- document.documentElement.lang=language;
+// Use interface translations without changing catalog identifiers or source values.
+const localeRU = {
+  "1st Cost": "Цена первого",
+  "2nd Cost": "Цена второго",
+  "3rd Cost": "Цена третьего",
+  "4th Cost": "Цена четвёртого",
+  "5th Cost": "Цена пятого",
+  "6th Cost": "Цена шестого",
+  "Align B ↓": "По нижнему краю ↓",
+  "Align R →": "По правому краю →",
+  "All": "Все",
+  "All rarities": "Все редкости",
+  "3.2 RC12 / EDITOR": "3.2 RC12 / РЕДАКТОР",
+  "Area": "Площадь",
+  "Buildings": "Постройки",
+  "Buildings in zone": "Постройки в зоне",
+  "Reference catalog": "Справочный каталог",
+  "↺ Reset": "↺ Сброс",
+  "Area used": "Занято территории",
+  "Area ↑": "Площадь ↑",
+  "Area ↓": "Площадь ↓",
+  "Attack Boost": "Бонус к атаке",
+  "Barrage Count": "Число залпов",
+  "Base Cost": "Базовая стоимость",
+  "BlackMarket": "Чёрный рынок",
+  "Boost": "Бонус",
+  "Build Speed": "Скорость строительства",
+  "Build Time": "Время строительства",
+  "Builder Speed": "Скорость строителей",
+  "Buildings with unknown slots": "Здания с неизвестными местами",
+  "Calc": "Расчёт",
+  "Camp": "Лагерь",
+  "Capacity": "Вместимость",
+  "Cargo Fortune": "Удача груза",
+  "Carrier Spawn Time": "Время появления транспорта",
+  "Cash Price": "Цена за деньги",
+  "Chance": "Шанс",
+  "City": "Город",
+  "Civilian Slots": "Гражданские места",
+  "Clone Rate": "Частота клонирования",
+  "Common": "Обычные",
+  "Cooldown": "Перезарядка",
+  "Cosmic": "Космические",
+  "Cost": "Стоимость",
+  "Coverage": "Покрытие",
+  "Damage": "Урон",
+  "Damage & HP Boost": "Бонус к урону и здоровью",
+  "Damage Per Drone": "Урон дрона",
+  "Damage Per Strike": "Урон за удар",
+  "Debuff Duration": "Длительность ослабления",
+  "Deploy Cooldown": "Перезарядка развёртывания",
+  "Deploy Skip": "Пропуск развёртывания",
+  "Divine": "Божественные",
+  "Duplicate": "Дублировать",
+  "Economy": "Экономика",
+  "Effect": "Эффект",
+  "Epic": "Эпические",
+  "Event": "Событийные",
+  "Explosion Damage": "Урон от взрыва",
+  "Explosion Radius": "Радиус взрыва",
+  "Explosion preview at cursor": "Показывать область взрыва у курсора",
+  "Extra General slot (gamepass)": "Дополнительный слот генерала (геймпасс)",
+  "Factories": "Заводы",
+  "Factory civilian slots": "Рабочие места",
+  "Farm crop speed": "Скорость производства",
+  "Fire Cooldown": "Перезарядка стрельбы",
+  "Flight Time": "Время полёта",
+  "Free cells": "Свободно клеток",
+  "Gallery": "Галерея",
+  "Garrison": "Гарнизон",
+  "Gem Chance": "Шанс самоцветов",
+  "General civilians": "Население от генералов",
+  "Ground Spawn Time": "Время появления наземных юнитов",
+  "Grow Time": "Время роста",
+  "Health Multiplier": "Множитель здоровья",
+  "Helicopter HP Boost": "Бонус к здоровью вертолётов",
+  "Houses": "Жильё",
+  "Housing slots": "Жилые места",
+  "Image unavailable": "Изображение недоступно",
+  "Impact Spread": "Разброс попаданий",
+  "Kills Per Titan": "Убийств на титана",
+  "Known cash cost": "Известная стоимость",
+  "Known housing + bonuses": "Жильё и бонусы",
+  "Known military slots": "Известные военные места",
+  "Known strength sum": "Известная суммарная сила",
+  "Lab": "Лаборатория",
+  "Launcher Build Time": "Время строительства пусковой установки",
+  "Launcher Skip": "Пропуск пусковой установки",
+  "Legendary": "Легендарные",
+  "Limit": "Лимит",
+  "Lucky Trader": "Удача торговца",
+  "MILITARY / LIMITS": "АРМИЯ / ЛИМИТЫ",
+  "Map": "Карта",
+  "Market prices": "Рыночные цены",
+  "Max": "Максимум",
+  "Max Active Launchers": "Макс. активных пусковых установок",
+  "Max Active Turrets": "Макс. активных турелей",
+  "Max Amount": "Макс. количество",
+  "Max Boost": "Макс. бонус",
+  "Max Per Base": "Макс. на базу",
+  "Max Placed": "Лимит размещения",
+  "Military": "Армия",
+  "Military Base": "Военная база",
+  "Military Slots": "Военные места",
+  "Military slots (known)": "Военные места (известные)",
+  "Missiles": "Ракеты",
+  "Move →": "Сдвиг →",
+  "Move ↓": "Сдвиг ↓",
+  "Mutation Chance": "Шанс мутации",
+  "Mythic": "Мифические",
+  "Name": "Название",
+  "No matching buildings": "Нет совпадений",
+  "Obtainable": "Способ получения",
+  "Oil Rig": "Нефтяная вышка",
+  "Optimizer": "Оптимизатор",
+  "Output": "Выпуск",
+  "Pass Damage": "Урон за проход",
+  "Placement limit violations": "Нарушения лимитов",
+  "Price Limit": "Лимит цены",
+  "Produces": "Производит",
+  "Production": "Производство",
+  "RESEARCH": "ИССЛЕДОВАНИЯ",
+  "Radius": "Радиус",
+  "Rare": "Редкие",
+  "Rarity": "Редкость",
+  "Redo": "Повторить действие",
+  "Reinforcements": "Подкрепление",
+  "Requires": "Требования",
+  "Research": "Исследования",
+  "Research civilians": "Население от исследований",
+  "Research speed / territories": "Скорость исследований / территории",
+  "Resell": "Цена перепродажи",
+  "Reset filters": "Сбросить фильтры",
+  "Resource Capacity": "Вместимость ресурса",
+  "Resource Interval": "Интервал получения ресурсов",
+  "Resource Percent": "Доля ресурса",
+  "Resources Per Grow": "Ресурсов за цикл",
+  "Results": "Результаты",
+  "Rings: all": "Радиусы: все",
+  "Rings: off": "Радиусы: выкл.",
+  "Rings: selected": "Радиусы: выбранные",
+  "Rocket Damage": "Урон ракеты",
+  "Rocket Fire Interval": "Интервал пуска ракет",
+  "Rockets Fired": "Число выпущенных ракет",
+  "Scale Multiplier": "Множитель масштаба",
+  "Scan Interval": "Интервал сканирования",
+  "Scatter Radius": "Радиус разброса",
+  "Search research…": "Поиск исследований…",
+  "Secret": "Секретные",
+  "Select a launcher in the catalog to preview its explosion at the cursor. Explosion radius is NOT attack range. Shield circles use building center and assume one Wiki radius unit per grid cell; verify in game. Limits are warnings only.": "Выберите пусковую установку в каталоге, чтобы увидеть область взрыва у курсора. Для кругов щитов используется центр здания и условный масштаб: одна единица радиуса из вики на клетку. Область взрыва и дальность атаки — разные показатели. Лимиты отображаются как предупреждения.",
+  "Shield Duration": "Длительность щита",
+  "Shield Radius": "Радиус щита",
+  "Shop Type": "Тип магазина",
+  "Size": "Размер",
+  "Skip Cooldown": "Перезарядка пропуска",
+  "Snowflake Cost": "Цена в снежинках",
+  "Sort": "Сортировка",
+  "Source: Territories. Cash and speed bonuses shown separately; combined income formula not verified.": "Источник: территории. Бонусы к доходу и скорости показаны отдельно. Общая формула дохода требует проверки.",
+  "Spawn Cooldown": "Перезарядка появления",
+  "Spawn Interval": "Интервал появления",
+  "Spawn Rate": "Частота появления",
+  "Spawn Time": "Время появления",
+  "Special": "Особые",
+  "Stats": "Статистика",
+  "Statues": "Статуи",
+  "Storage Limit": "Лимит хранения",
+  "Strength": "Сила",
+  "Strength (known sum)": "Сила (известная сумма)",
+  "Supercharge Chance": "Шанс сверхзаряда",
+  "Swarm Count": "Число в рое",
+  "TEAM / TERRITORIES": "КОМАНДА / ТЕРРИТОРИИ",
+  "Targets": "Цели",
+  "Team": "Команда",
+  "Teleport Cooldown": "Перезарядка телепортации",
+  "Territories": "Территории",
+  "Territory cash bonus": "Денежный бонус территорий",
+  "Territory civilians": "Население территорий",
+  "Territory limit exceeded.": "Превышен лимит территорий.",
+  "Ticket Capacity": "Вместимость билетов",
+  "Ticket Interval": "Интервал получения билетов",
+  "Titan": "Титанические",
+  "Titan Cooldown": "Перезарядка титана",
+  "Total Damage": "Общий урон",
+  "Transport Rate": "Частота перевозок",
+  "Turret Build Time": "Время строительства турели",
+  "Turret Skip": "Пропуск турели",
+  "Type": "Тип",
+  "Uncommon": "Необычные",
+  "Undo": "Отменить действие",
+  "Units Per Spawn": "Юнитов за цикл",
+  "Unknown / non-cash cost": "Неизвестная / неденежная стоимость",
+  "Unsorted": "Без категории",
+  "Vehicle HP Boost": "Бонус к здоровью техники",
+  "Wagon Spawn Interval": "Интервал появления вагонов",
+  "Wiki statue reference. Local radius and stacking rules are not applied automatically.": "Справочник статуй из вики. Радиус и правила сложения бонусов требуют ручной проверки.",
+  "Wiki: Technology Tree. Higher tiers replace earlier tiers. Select completed research; prerequisites are shown but not enforced.": "Вики: дерево технологий. Более высокие уровни заменяют предыдущие. Отметьте завершённые исследования. Условия открытия показаны для справки.",
+  "Winter": "Зимние",
+  "Worker Speed Boost": "Бонус к скорости рабочих",
+  "Zoom in": "Увеличить масштаб",
+  "Zoom out": "Уменьшить масштаб",
+  "← Align L": "← По левому краю",
+  "← Move": "← Сдвиг",
+  "↑ Align T": "↑ По верхнему краю",
+  "↑ Move": "↑ Сдвиг",
+};
+
+const localeEN = {
+  "Баланс известных рабочих мест": "Known workforce balance",
+  "Баланс населения": "Population balance",
+  "ВЫБРАНО": "SELECTED",
+  "Валовая стоимость / мин": "Gross revenue / minute",
+  "Валовая стоимость / сек": "Gross revenue / second",
+  "Валовая стоимость / час": "Gross revenue / hour",
+  "Введите название": "Enter a name",
+  "Внимание: выбранная занятость превышает известное население.": "The selected staffing level exceeds the known population.",
+  "Военная база": "Military base",
+  "Выберите постройку": "Choose a building",
+  "ГАЛЕРЕЯ БАЗ": "BASE GALLERY",
+  "Готовые схемы — примеры, не проверенные игровые стратегии. Собственные шаблоны хранятся только в этом браузере.": "Presets are examples, not verified game strategies. Custom templates are stored in this browser only.",
+  "Доп. валовой доход / час": "Additional gross revenue / hour",
+  "Дополнительный бюджет $": "Additional budget $",
+  "Доход / площадь": "Income / area",
+  "Доход / стоимость": "Income / cost",
+  "Доход одного завода": "Income per factory",
+  "Загрузить": "Load",
+  "Заменить текущую базу? Можно отменить через Undo.": "Replace the current base? You can undo this action.",
+  "Заполнение рабочих мест, %": "Staffing, %",
+  "Известная вместимость": "Known capacity",
+  "Известное население": "Known population",
+  "Импорт": "Import",
+  "КАТАЛОГ": "CATALOG",
+  "Копировать": "Copy",
+  "МИНИ-КАРТА": "MINIMAP",
+  "МОИ БАЗЫ": "MY BASES",
+  "Макс. новых зданий": "Max new buildings",
+  "Название своей базы": "Your base name",
+  "Не удалось сохранить шаблоны": "Could not save templates",
+  "Неверный файл схемы или файл больше 5 МБ": "Invalid layout or file larger than 5 MB",
+  "Неофициальный планировщик. Размеры и расчёты приблизительные. Важные схемы сохраняйте через экспорт JSON.": "Unofficial planner. Dimensions and calculations are approximate. Export important layouts as JSON.",
+  "Нет объектов": "No objects",
+  "Нет свободного места справа": "No free space to the right",
+  "Новые здания": "New buildings",
+  "ОПТИМИЗАТОР БАЗЫ": "BASE OPTIMIZER",
+  "Окупаемость известных затрат": "Payback of known costs",
+  "Отмена предпросмотра": "Cancel preview",
+  "По размеру окна": "Fit",
+  "Поиск построек…": "Search buildings…",
+  "Постройки": "Buildings",
+  "Приближённый подбор без удаления зданий. Только известные денежные цены, полная занятость, без бонусов. Не учитывает разблокировки и лимиты игры.": "Approximate expansion without removing buildings. Known cash costs only, full staffing, no bonuses. Unlocks and game limits are not included.",
+  "Применить": "Apply",
+  "Рабочие места заводов": "Factory jobs",
+  "Развитая экономика": "Advanced economy",
+  "Рассчитать": "Calculate",
+  "Расход": "Cost",
+  "СОСТАВ БАЗЫ": "BUILDINGS",
+  "СТАТИСТИКА БАЗЫ": "BASE STATS",
+  "Сбалансированная база": "Balanced base",
+  "Сохранение недоступно": "Saving is unavailable",
+  "Сохранено": "Saved",
+  "Сохранить": "Save",
+  "Сохранить текущую базу": "Save current base",
+  "Стартовая экономика": "Starter economy",
+  "Стоимость / час": "Revenue / hour",
+  "Сценарий непрерывного производства и продажи, не чистая прибыль. Базовые цены Wiki оценочные. Бонусы применяются как отдельные множители сценария; территории, статуи и Super Workers не включены.": "Estimated gross revenue from continuous production and sales using Wiki prices. Research bonuses are scenario multipliers. Territories, statues and Super Workers are excluded.",
+  "Сценарий с бонусами исследований": "Scenario with research bonuses",
+  "ТЕРРИТОРИЯ": "TERRITORY",
+  "Удалить": "Delete",
+  "Удалить сохранённый шаблон?": "Delete the saved template?",
+  "Удалить шаблон": "Delete template",
+  "Цена за единицу $": "Unit price $",
+  "Шаблон загружен": "Template loaded",
+  "Шаблон содержит неверные данные": "The template contains invalid data",
+  "ЭКОНОМИКА / ECONOMY": "ECONOMY",
+  "Экспорт": "Export",
+  "↖ Выбор": "↖ Select",
+  "↻ Поворот (R)": "↻ Rotate (R)",
+  "▦ Сетка": "▦ Grid",
+  "▧ Область": "▧ Area",
+  "⚙ Настройки": "⚙ Settings",
+  "✥ Камера": "✥ Pan",
+};
+
+let language = 'ru';
+try {
+  if (localStorage.getItem('mwLanguage') === 'en') language = 'en';
+} catch {}
+
+function tr(key, lang = language) {
+  const dictionary = lang === 'ru' ? localeRU : localeEN;
+  return Object.hasOwn(dictionary, key) ? dictionary[key] : key;
 }
-let localeQueued=false;const localeObserver=new MutationObserver(()=>{if(localeQueued)return;localeQueued=true;queueMicrotask(()=>{localeQueued=false;localeObserver.disconnect();localizeUI();localeObserver.observe(document.body,{subtree:true,childList:true,characterData:true})})});
-const localeToggle=$('lang').onclick;$('lang').onclick=()=>{localeToggle();try{localStorage.setItem('mwLanguage',language)}catch{}localizeUI()};
-try{if(localStorage.getItem('mwLanguage')==='en'&&language==='ru')$('lang').click()}catch{}
-localizeUI();localeObserver.observe(document.body,{subtree:true,childList:true,characterData:true});
+
+function formatNumber(value, maximumFractionDigits = 2) {
+  return value.toLocaleString(language === 'ru' ? 'ru-RU' : 'en-US', {maximumFractionDigits});
+}
+
+// Bind only UI text and attributes. Updating them in place preserves panel controls.
+const localizedNodes = new WeakMap();
+function localize(element, message, attribute = null) {
+  if (!localizedNodes.has(element)) {
+    localizedNodes.set(element, new Map());
+    element.setAttribute('data-localized', '');
+  }
+  const update = () => {
+    const text = typeof message === 'function' ? message() : tr(message);
+    if (attribute) element.setAttribute(attribute, text);
+    else element.textContent = text;
+  };
+  localizedNodes.get(element).set(attribute, update);
+  update();
+}
+
+function localizeCaption(element, message) {
+  const caption = document.createElement('span');
+  localize(caption, message);
+  element.append(caption);
+}
+
+for (const element of document.querySelectorAll('[data-text],[data-label],[data-title],[data-placeholder]')) {
+  const {text, label, title, placeholder} = element.dataset;
+  if (text) localize(element, text);
+  if (label) localize(element, label, 'aria-label');
+  if (title) localize(element, title, 'title');
+  if (placeholder) localize(element, placeholder, 'placeholder');
+}
+
+const languageButton = document.getElementById('lang');
+localize(languageButton, () => language === 'ru' ? 'EN' : 'RU');
+localize(languageButton, () => language === 'ru' ? 'Switch to English' : 'Переключить на русский', 'aria-label');
+document.documentElement.lang = language;
+languageButton.onclick = () => {
+  language = language === 'ru' ? 'en' : 'ru';
+  try { localStorage.setItem('mwLanguage', language); } catch {}
+  document.documentElement.lang = language;
+  for (const element of document.querySelectorAll('[data-localized]')) {
+    for (const update of localizedNodes.get(element).values()) update();
+  }
+  document.dispatchEvent(new Event('languagechange'));
+};

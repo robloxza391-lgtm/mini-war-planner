@@ -58,3 +58,6 @@ RC9 and mobile foundation PR checks passed (48865887776, 48865980626); both merg
 
 ## 3.2 RC11 — Cross-browser verification
 RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke suite on Chromium, Firefox and WebKit; deployment requires all three. Chromium retains mobile and CDP pinch checks. Actual Safari, physical devices, game-data and asset rights remain unverified. No catalog or save schema changes. RC11 CI pending.
+
+## 3.2 RC12 — Localization & Fixes
+Original Wiki excerpts, source values and game item names retain their source language. Research prerequisites still require manual verification. The two footprint discrepancies and 78 provisional footprints remain open, along with in-game formula, Safari, physical-device and asset rights verification.

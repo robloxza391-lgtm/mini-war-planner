@@ -1,20 +1,20 @@
-# Mini War Planner 3.2 RC8
+# Mini War Planner 3.2 RC12
 
 Unofficial browser-based planner for Roblox Mini War.
 
 [Open planner](https://robloxza391-lgtm.github.io/mini-war-planner/)
 
 ## Features
-161 catalog entries, interactive editor, economy estimates, research and territory bonuses, shield radius preview, optimizer, local gallery, JSON import/export and RU/EN interface.
+221 catalog entries, interactive editor, economy estimates, research and territory bonuses, shield radius preview, optimizer, local gallery, JSON import/export and RU/EN interface.
 
 ## 3.1 features
 Refreshed interface, rarity and category filters, name and area sorting, building details, group alignment and duplication, keyboard movement, persistent display preferences.
 
 ## 3.2 source audit
-Building details display the imported source file. Air Base and Clone Facility show conflicting-footprint warnings without changing existing editor dimensions or saved layout indices. 60 additional records remain reference-only until footprints are verified. Automated provenance checks compare 221 records with the included snapshot, not with live game behavior.
+Building details display the imported source file. Air Base and Clone Facility show conflicting-footprint warnings without changing existing editor dimensions or saved layout indices. All 221 imported records can be placed. Of these, 78 have provisional footprints. Automated provenance checks compare records with the bundled snapshot.
 
 ## Status
-All 12 functional groups were reported working by the user in 3.0 RC3. RC5 regression and extended Chromium tests and Pages deployment passed. Beta consolidates RC1–RC5; beta CI and deployment are pending. Manual cross-browser acceptance and in-game validation remain pending. Game accuracy and asset redistribution rights are not verified; this is a beta, not a certified stable release.
+3.2 RC12 is a release candidate. In-game verification of dimensions and formulas, manual Safari and physical-device testing, and asset rights review are still open.
 
 ## Data and privacy
 Saved layouts and preferences are stored in the browser. Export JSON backups before clearing browser data. No account or paid backend is required.
@@ -47,3 +47,6 @@ RC9 and mobile foundation PR checks passed (48865887776, 48865980626); both merg
 
 ## 3.2 RC11 — Cross-browser verification
 RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke suite on Chromium, Firefox and WebKit; deployment requires all three. Chromium retains mobile and CDP pinch checks. Actual Safari, physical devices, game-data and asset rights remain unverified. No catalog or save schema changes. RC11 CI pending.
+
+## 3.2 RC12 — Localization & Fixes
+Use the EN/RU button to switch the interface and number formatting. The planner keeps open panels, search text, entered values and the selected options when the language changes. Catalog search accepts Russian and English categories and rarities. Building names and quoted Wiki data use the original source text.

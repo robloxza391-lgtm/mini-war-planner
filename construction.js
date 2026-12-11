@@ -12,7 +12,7 @@ function alignedGroup(group,edge){
 // UI
 const constructionRoot=$('constructionTools');
 const constructionMessage=document.createElement('p');constructionMessage.className='note';constructionMessage.setAttribute('role','status');
-function constructionNotice(ru,en){constructionMessage.textContent=language==='ru'?ru:en}
+function constructionNotice(ru,en){localize(constructionMessage,()=>language==='ru'?ru:en)}
 function applyGroup(next,duplicate=false){
  const group=[...selected];if(!group.length||type!==null)return false;
  const others=duplicate?objects:objects.filter(o=>!selected.has(o));
@@ -33,7 +33,7 @@ function duplicateGroup(){
 $('copy').onclick=duplicateGroup;
 const constructionButtons=[];
 for(const [label,action] of [['← Align L',()=>alignSelection('left')],['Align R →',()=>alignSelection('right')],['↑ Align T',()=>alignSelection('top')],['Align B ↓',()=>alignSelection('bottom')],['← Move',()=>nudgeGroup(-1,0)],['Move →',()=>nudgeGroup(1,0)],['↑ Move',()=>nudgeGroup(0,-1)],['Move ↓',()=>nudgeGroup(0,1)],['Duplicate',duplicateGroup]]){
- const b=document.createElement('button');b.textContent=label;b.onclick=action;constructionButtons.push(b);constructionRoot.append(b);
+ const b=document.createElement('button');localize(b,label);b.onclick=action;constructionButtons.push(b);constructionRoot.append(b);
 }
 constructionRoot.append(constructionMessage);
 const constructionOldStats=stats;stats=function(){constructionOldStats();for(const b of constructionButtons)b.disabled=!selected.size||type!==null};
