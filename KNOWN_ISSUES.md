@@ -5,3 +5,5 @@
 - Radius-to-grid scale and some building dimensions require in-game validation.
 - Research prerequisites and full localization incomplete.
 - Asset licensing needs review.
+
+- Gallery is local only; presets are illustrative. Optimizer is greedy and ignores unlocks and bonuses. Browser tests pending.
