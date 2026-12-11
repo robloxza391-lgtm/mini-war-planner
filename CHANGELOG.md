@@ -36,3 +36,6 @@ Catalog rarity filter, multi-word search, global name/area sorting, result count
 
 ## 3.1 RC3
 Building details panel for catalog selection and placed objects; dimensions, rarity, category and existing statistics. Multiple building types show a selection summary. No new game values inferred. Browser verification pending.
+
+## 3.1 RC4
+Group alignment, arrow-key movement, Shift+arrow movement by five cells, Ctrl+D duplication in four directions. Atomic collision and bounds validation, undo snapshots, geometry regression checks. Browser testing pending.

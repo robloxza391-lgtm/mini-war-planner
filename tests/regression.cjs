@@ -12,3 +12,12 @@ console.log('Catalog, syntax and optimizer checks passed');
 const occupiedPlan=vm.runInContext('optimizeBase([{t:0,x:0,y:0,r:false}],1000000,40,"value")',ctx);
 const first=cat[0];for(const o of occupiedPlan.additions)assert(o.x>=first.w||o.y>=first.h);
 console.log('Existing-base overlap check passed');
+
+vm.runInContext(read('construction.js').split('// UI')[0],ctx);
+assert.equal(vm.runInContext('groupFits([{t:0,x:0,y:0,r:false}],[])',ctx),true);
+assert.equal(vm.runInContext('groupFits([{t:0,x:-1,y:0,r:false}],[])',ctx),false);
+assert.equal(vm.runInContext('groupFits([{t:0,x:0,y:0,r:false},{t:0,x:1,y:0,r:false}],[])',ctx),false);
+assert.equal(vm.runInContext('groupFits([{t:0,x:0,y:0,r:false}],[{t:0,x:0,y:0,r:false}])',ctx),false);
+assert.equal(vm.runInContext('shiftedGroup([{t:0,x:2,y:3}],5,-1)[0].x',ctx),7);
+assert.equal(vm.runInContext('alignedGroup([{t:0,x:2,y:3},{t:0,x:12,y:20}],"left")[1].x',ctx),2);
+console.log('Construction geometry checks passed');
