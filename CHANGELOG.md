@@ -45,3 +45,6 @@ Persistent interface preferences: density, panel visibility, grid, minimap visib
 
 ## 3.1 BETA
 Consolidated RC1–RC5. Fixed minimap navigation coordinates when CSS changes its size. RC5 automated checks and deployment succeeded. Final browser acceptance pending.
+
+## 3.2 RC1
+Expose Special and BlackMarket source records as reference-only entries; footprints not present in the saved module data. Existing placement indices unchanged. No guessed dimensions or bonuses.
