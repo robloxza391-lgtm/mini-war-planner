@@ -94,6 +94,12 @@ const assert=require('node:assert/strict');
   assert.equal(await page.evaluate(()=>objects.some(o=>catalog[o.t].name==='Soldier Statue')),true);
   await page.locator('#tabs button').filter({hasText:'Coverage'}).click();
   assert.equal(await page.locator('#extra summary').filter({hasText:'Soldier Statue'}).count(),1);
+  await page.locator('#extra details').first().locator('summary').click();
+  await page.locator('#extra input').nth(0).fill('100');
+  await page.locator('#extra input').nth(1).fill('20');
+  assert.match(await page.locator('#extra [aria-live="polite"]').textContent(),/120/);
+  assert.equal(await page.evaluate(()=>catalog.length),221);
+  assert.equal(await page.evaluate(()=>catalog.filter(t=>t.category==='BlackMarket').length),12);
   assert.deepEqual(errors,[]);
   console.log('Chromium smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
  }finally{await browser.close()}
