@@ -1,4 +1,4 @@
-# Mini War Planner 3.0 Beta
+# Mini War Planner 3.1 RC1
 
 Unofficial browser-based planner for Roblox Mini War.
 

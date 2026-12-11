@@ -27,3 +27,6 @@ Fix Research and Team routing using stable keys and direct rendering independent
 
 ## 3.0 Beta status
 All 12 user functional checks reported passing. Stable release remains blocked by game-data validation and asset rights review. See RELEASE_CHECKLIST.md.
+
+## 3.1 RC1
+Visual refresh: toolbar, catalog cards, statistics, minimap, keyboard focus and responsive panels. No editor logic changes. Browser visual verification pending.
