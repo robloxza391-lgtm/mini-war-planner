@@ -99,6 +99,21 @@ const assert=require('node:assert/strict');
   await page.locator('#extra input').nth(1).fill('20');
   assert.match(await page.locator('#extra [aria-live="polite"]').textContent(),/120/);
   assert.deepEqual(errors,[]);
+  const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
+  try{
+   const phone=await mobile.newPage();await phone.goto(page.url(),{waitUntil:'load'});
+   await phone.locator('#board').waitFor();
+   assert(await phone.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+   assert(await phone.locator('#board').evaluate(el=>el.clientWidth>=350));
+   await phone.locator('#search').fill('Soldier Statue');
+   await phone.locator('#catalog .tile').filter({hasText:'Soldier Statue'}).tap();
+   await phone.locator('#fit').tap();
+   const pos=await phone.evaluate(()=>({x:ox+scale*80.5,y:oy+scale*64.5}));
+   await phone.locator('#board').tap({position:pos});
+   assert.equal(await phone.evaluate(()=>objects.length),1);
+   await phone.locator('#save').tap();
+  }finally{await mobile.close()}
+
   console.log('Chromium smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
