@@ -1,5 +1,5 @@
 # Mini War Planner — context
-Browser-based unofficial Roblox Mini War base planner. Current baseline: 3.2 RC9 candidate. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: 3.2 source verification, browser regression, and asset rights review. Optimizer and local gallery implemented; RC5 Chromium smoke checks passed, broader acceptance pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
+Browser-based unofficial Roblox Mini War base planner. Current baseline: 3.2 RC10 candidate. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: 3.2 source verification, browser regression, and asset rights review. Optimizer and local gallery implemented; RC5 Chromium smoke checks passed, broader acceptance pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
 
 
 ## 3.0 Beta status
@@ -28,3 +28,6 @@ RC6 deployment succeeded (run 48864415152). RC8 extends RC7 with source effect r
 
 ## 3.2 RC9 — Catalog expansion
 RC8 PR checks passed (48865099867) and merged. RC9 appends 48 Special and 12 BlackMarket records, preserving all previous IDs. All 221 snapshot records now placeable; 78 provisional 4×4 footprints total. No new images or verified game mechanics. CI pending.
+
+## 3.2 RC10 — Mobile gestures
+RC9 and mobile foundation PR checks passed (48865887776, 48865980626); both merged. RC10 adds deferred touch tap placement, one-finger camera pan and two-finger pinch zoom with placement suppression. Mouse controls unchanged. Chromium CDP pinch regression added. Touch object dragging and area selection gestures not implemented; use construction controls. Physical devices, tablet layouts, Safari and deployment remain unverified. CI pending.
