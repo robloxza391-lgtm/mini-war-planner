@@ -1,4 +1,7 @@
 # Changelog
+## 2.8
+Import guards, keyboard undo/redo, optimizer input handling, automated syntax/catalog/optimizer checks. Browser tests pending.
+
 ## 2.7
 Local gallery, four generated presets, thumbnails, save/load/delete custom templates. Browser testing pending.
 ## 2.6

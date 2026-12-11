@@ -1,0 +1,9 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
+const read=p=>fs.readFileSync(p,'utf8');
+for(const p of fs.readdirSync('.').filter(p=>p.endsWith('.js')))new vm.Script(read(p),{filename:p});
+const ctx=vm.createContext({});vm.runInContext(read('catalog.js')+'\nconst W=160,H=128;const dims=o=>o.r?[catalog[o.t].h,catalog[o.t].w]:[catalog[o.t].w,catalog[o.t].h];',ctx);
+const app=read('app.js');vm.runInContext(app.slice(app.indexOf('function numeric('),app.indexOf('function totals(')),ctx);
+vm.runInContext(read('economy.js').split('function economyPanel')[0],ctx);vm.runInContext(read('optimizer.js').split('let optPlan=')[0],ctx);
+const cat=vm.runInContext('catalog',ctx);for(const t of cat){assert(Number.isInteger(t.w)&&t.w>0&&Number.isInteger(t.h)&&t.h>0);if(t.img)assert(fs.existsSync(t.img),t.img)}
+for(const goal of ['value','space','income'])for(const budget of [0,150,5000,1000000]){const p=vm.runInContext('optimizeBase([], '+budget+', 40, '+JSON.stringify(goal)+')',ctx);assert(p.spent<=budget);assert(p.additions.length<=40);if(p.additions.length)assert(p.balance>=0);const grid=new Set();for(const o of p.additions){const t=cat[o.t],w=o.r?t.h:t.w,h=o.r?t.w:t.h;assert(o.x>=0&&o.y>=0&&o.x+w<=160&&o.y+h<=128);for(let y=o.y;y<o.y+h;y++)for(let x=o.x;x<o.x+w;x++){const k=y*160+x;assert(!grid.has(k));grid.add(k)}}}
+console.log('Catalog, syntax and optimizer checks passed');

@@ -7,3 +7,5 @@
 - Asset licensing needs review.
 
 - Gallery is local only; presets are illustrative. Optimizer is greedy and ignores unlocks and bonuses. Browser tests pending.
+
+- 2.8 automated checks added; full browser regression still pending.

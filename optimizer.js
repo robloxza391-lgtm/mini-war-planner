@@ -30,7 +30,7 @@ let optPlan=null,optBudget=10000,optLimit=100,optGoal='value';
 const optButton=document.createElement('button');optButton.textContent='Optimizer';$('tabs').append(optButton);
 function optPanel(){
  const root=$('extra');root.replaceChildren();const h=document.createElement('h3');h.textContent='ОПТИМИЗАТОР БАЗЫ';root.append(h);
- const field=(label,value,min,max,change)=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label+' ';i.type='number';i.min=min;i.max=max;i.value=value;i.onchange=()=>{change(Math.max(min,Math.min(max,Math.floor(Number(i.value)||0))));optPlan=null;optPanel();draw()};l.append(i);root.append(l)};
+ const field=(label,value,min,max,change)=>{const l=document.createElement('label'),i=document.createElement('input');l.textContent=label+' ';i.type='number';i.min=min;i.max=max;i.value=value;i.onchange=()=>{change(Math.max(min,Math.min(max,Math.floor(Number(i.value)||0))));optPlan=null;draw();const apply=root.querySelector('[data-opt-apply]');if(apply)apply.disabled=true};l.append(i);root.append(l)};
  field('Дополнительный бюджет $',optBudget,0,1e15,v=>optBudget=v);field('Макс. новых зданий',optLimit,1,300,v=>optLimit=v);
  const s=document.createElement('select');for(const [v,label] of [['value','Доход / стоимость'],['space','Доход / площадь'],['income','Доход одного завода']]){const o=document.createElement('option');o.value=v;o.textContent=label;s.append(o)}s.value=optGoal;s.onchange=()=>{optGoal=s.value;optPlan=null;optPanel();draw()};root.append(s);
  const button=(label,fn)=>{const b=document.createElement('button');b.textContent=label;b.onclick=fn;root.append(b);return b};
@@ -40,7 +40,7 @@ function optPanel(){
  const p=optPlan,fmt=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:2});
  metric(root,'Новые здания',p.additions.length);metric(root,'Расход','$'+fmt(p.spent));metric(root,'Доп. валовой доход / час','$'+fmt(p.income*3600));metric(root,'Баланс известных рабочих мест',p.balance);
  const counts={};for(const o of p.additions)counts[o.t]=(counts[o.t]||0)+1;for(const [t,n] of Object.entries(counts))metric(root,catalog[t].name,n);
- button('Применить',()=>{if(p.base!==JSON.stringify(objects)){optPlan=null;optPanel();draw();return}if(!p.additions.length)return;snapshot();objects.push(...p.additions);optPlan=null;selected.clear();stats()}).disabled=!p.additions.length;
+ const apply=button('Применить',()=>{if(optPlan!==p||p.base!==JSON.stringify(objects)){optPlan=null;optPanel();draw();return}if(!p.additions.length)return;snapshot();objects.push(...p.additions);optPlan=null;selected.clear();stats()});apply.disabled=!p.additions.length;apply.dataset.optApply='1';
  button('Отмена предпросмотра',()=>{optPlan=null;optPanel();draw()});
 }
 optButton.onclick=()=>{for(const x of $('tabs').children)x.classList.toggle('active',x===optButton);$('statsPanel').hidden=true;$('extra').hidden=false;optPanel();draw()};
