@@ -61,3 +61,6 @@ Atomic layout validation with occupancy grid, 5 MiB file import limit, bilingual
 
 ## 3.2 RC4
 Add Playwright Chromium smoke coverage for catalog search, canvas placement, undo/redo, save/reload, legacy import/export, invalid import and language persistence. Gate deployment on browser checks.
+
+## 3.2 RC5
+Extend Chromium smoke tests with selection, keyboard movement, rotation, duplication, deletion, preferences persistence/reset and custom gallery save/load/delete. CI pending.
