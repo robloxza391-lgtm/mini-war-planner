@@ -47,3 +47,8 @@ vm.runInContext(read('military.js').match(/function radiusOf[^\n]+/)[0],ctx);
 vm.runInContext(read('statues.js').split('// UI')[0],ctx);
 assert.equal(vm.runInContext("statueCoverage({t:catalog.findIndex(t=>t.name==='Soldier Statue'),x:0,y:0},[{t:0,x:8,y:0},{t:0,x:30,y:0}]).length",ctx),1);
 assert.equal(vm.runInContext("statueCoverage({t:catalog.findIndex(t=>t.name==='Saluting Statue'),x:0,y:0},[{t:0,x:8,y:0}]).length",ctx),0);
+
+assert.equal(vm.runInContext('statueScenario(100,20)',ctx),120);
+assert.equal(vm.runInContext('statueScenario(-1,20)',ctx),null);
+assert.equal(vm.runInContext('statueScenario(100,Infinity)',ctx),null);
+assert.equal(vm.runInContext("statueEffectRows(catalog.find(t=>t.name==='Soldier Statue'))[0].value",ctx),'+20% Military Unit Damage');
