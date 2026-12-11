@@ -98,6 +98,8 @@ const assert=require('node:assert/strict');
   await page.locator('#extra input').nth(0).fill('100');
   await page.locator('#extra input').nth(1).fill('20');
   assert.match(await page.locator('#extra [aria-live="polite"]').textContent(),/120/);
+  assert.equal(await page.evaluate(()=>catalog.length),221);
+  assert.equal(await page.evaluate(()=>catalog.filter(t=>t.category==='BlackMarket').length),12);
   assert.deepEqual(errors,[]);
   console.log('Chromium smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
  }finally{await browser.close()}
