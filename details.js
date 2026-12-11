@@ -34,6 +34,5 @@ function renderBuildingDetails(){
  detailsPanel.append(detailsNode('p','note',ru?'Данные каталога; точность в игре не подтверждена.':'Catalog data; in-game accuracy not verified.'));
 }
 const detailsOldStats=stats;stats=function(){detailsOldStats();renderBuildingDetails()};
-const detailsOldMode=setMode;setMode=function(v){detailsOldMode(v);renderBuildingDetails()};
 renderBuildingDetails();
 document.addEventListener('languagechange',renderBuildingDetails);

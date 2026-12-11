@@ -45,7 +45,82 @@ function stats(){
  if($('tabs').querySelector('.active')?.dataset.tabKey==='Calc')renderCalc();
  draw();
 }
-function setMode(v){mode=v;type=null;document.querySelectorAll('[data-mode]').forEach(b=>b.classList.toggle('active',b.dataset.mode===v));renderCatalog();draw()}function renderCatalog(){let root=$('catalog');root.replaceChildren();let q=$('search').value.trim().toLowerCase();const rarityFilter=$('rarityFilter')?.value||'',sort=$('catalogSort')?.value||'default';let matches=catalog.map((t,i)=>({t,i})).filter(({t})=>(!rarityFilter||t.rarity===rarityFilter)&&(filter==='All'||t.category===filter)&&q.split(/\s+/).every(word=>[t.name,t.category,t.rarity,tr(t.category,'ru'),tr(t.rarity,'ru'),`${t.w}x${t.h}`,`${t.w}×${t.h}`].join(' ').toLowerCase().includes(word)));if(sort==='name')matches.sort((a,b)=>a.t.name.localeCompare(b.t.name));if(sort==='areaAsc'||sort==='areaDesc')matches.sort((a,b)=>(a.t.w*a.t.h-b.t.w*b.t.h)*(sort==='areaAsc'?1:-1)||a.t.name.localeCompare(b.t.name));if($('catalogResults'))$('catalogResults').textContent=matches.length+' / '+catalog.length;if(!matches.length){let empty=document.createElement('p');empty.className='note';localize(empty,'No matching buildings');root.append(empty);return}for(let rarity of new Set(sort==='default'?matches.map(({t})=>t.rarity):[''])){let entries=sort==='default'?matches.filter(({t})=>t.rarity===rarity):matches;if(!entries.length)continue;let h=document.createElement('div');h.className='group';h.style.color=entries[0].t.color;localize(h,rarity?()=>tr(rarity)+' / '+entries.length:'Results');root.append(h);let row=document.createElement('div');row.className='tiles';root.append(row);for(let {t,i} of entries){let b=document.createElement('button');b.className='tile'+(type===i?' active':'');b.dataset.buildingIndex=i;localize(b,()=>Object.entries(t.stats||{}).map(([k,v])=>tr(k)+': '+v).join('\n'),'title');let thumb=document.createElement('div');thumb.className='thumb';thumb.style.background=`linear-gradient(155deg,${t.color},#263448)`;if(t.img){let im=document.createElement('img');im.src=t.img;im.alt='';thumb.append(im)}else {thumb.textContent=t.name.split(' ').map(x=>x[0]).slice(0,3).join('');localize(thumb,'Image unavailable','title');thumb.classList.add('missing')};let name=document.createElement('div');name.className='name';name.textContent=t.name;let size=document.createElement('div');size.className='size';size.textContent=(t.provisionalFootprint?'~ ':'')+t.w+' × '+t.h;b.append(thumb,name,size);b.onclick=()=>{setMode('select');type=i;rot=false;selected.clear();renderCatalog();stats()};row.append(b)}}}function fit(){scale=Math.max(.5,Math.min((c.width-40)/W,(c.height-40)/H));ox=(c.width-W*scale)/2;oy=(c.height-H*scale)/2;draw()}function resize(){c.width=c.clientWidth;c.height=c.clientHeight;fit()}function point(e){let r=c.getBoundingClientRect();return {x:Math.floor((e.clientX-r.left-ox)/scale),y:Math.floor((e.clientY-r.top-oy)/scale)}}function hit(p){for(let i=objects.length-1;i>=0;i--){const o=objects[i],[w,h]=dims(o);if(p.x>=o.x&&p.x<o.x+w&&p.y>=o.y&&p.y<o.y+h)return o}}c.oncontextmenu=e=>e.preventDefault();c.onpointerdown=e=>{let p=point(e);hover=p;c.setPointerCapture(e.pointerId);if(mode==='pan'||e.button===1){drag={kind:'pan',x:e.clientX,y:e.clientY,ox,oy};return}if(e.button===2){let o=hit(p);if(o){snapshot();objects=objects.filter(a=>a!==o);selected.delete(o);stats()}return}if(mode==='area'){drag={kind:'area',...p};return}if(type!==null){let o={t:type,...p,r:rot};if(valid(o)){snapshot();objects.push(o);stats()}return}let o=hit(p);selected.clear();if(o){selected.add(o);drag={kind:'move',o,x:p.x,y:p.y,old:clone(o),before:clone(objects)}}stats()};c.onpointermove=e=>{hover=point(e);$('coords').textContent=hover.x>=0&&hover.y>=0&&hover.x<W&&hover.y<H?`X ${hover.x} / Y ${hover.y}`:'X — / Y —';if(drag?.kind==='pan'){ox=drag.ox+e.clientX-drag.x;oy=drag.oy+e.clientY-drag.y}else if(drag?.kind==='move'){let o={...drag.old,x:drag.old.x+hover.x-drag.x,y:drag.old.y+hover.y-drag.y};if(valid(o,new Set([drag.o])))Object.assign(drag.o,o)}draw()};c.onpointercancel=()=>{if(drag?.kind==='move')Object.assign(drag.o,drag.old);drag=null;hover=null;stats()};c.onpointerleave=()=>{if(!drag){hover=null;draw()}};c.onpointerup=()=>{if(drag?.kind==='area'&&hover){selected=new Set(objects.filter(o=>{let [w,h]=dims(o);return o.x<Math.max(drag.x,hover.x)&&o.x+w>Math.min(drag.x,hover.x)&&o.y<Math.max(drag.y,hover.y)&&o.y+h>Math.min(drag.y,hover.y)}))}if(drag?.kind==='move'&&(drag.o.x!==drag.old.x||drag.o.y!==drag.old.y)){history.push(drag.before);if(history.length>100)history.shift();future=[]}drag=null;stats()};
+function buildCatalogSearchIndex(){
+ return catalog.map((t,i)=>({
+  t,i,
+  text:[t.name,t.category,t.rarity,tr(t.category,'ru'),tr(t.rarity,'ru'),`${t.w}x${t.h}`,`${t.w}×${t.h}`].join(' ').toLowerCase(),
+ }));
+}
+const catalogSearchIndex=buildCatalogSearchIndex();
+function matchCatalog(query,rarity,category){
+ const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+ return catalogSearchIndex.filter(({t,text})=>
+  (!rarity||t.rarity===rarity)&&(category==='All'||t.category===category)&&words.every(word=>text.includes(word)));
+}
+const catalogButtons=new Map();
+function markPlacementButton(button,active){
+ if(!button)return;
+ button.classList.toggle('active',active);
+ button.setAttribute('aria-pressed',String(active));
+}
+function setMode(value,placementType=null){
+ const previousType=type;
+ mode=value;
+ type=placementType;
+ if(type!==null){rot=false;selected.clear()}
+ for(const button of document.querySelectorAll('[data-mode]')){
+  const active=button.dataset.mode===mode;
+  button.classList.toggle('active',active);
+  button.setAttribute('aria-pressed',String(active));
+ }
+ markPlacementButton(catalogButtons.get(previousType),false);
+ markPlacementButton(catalogButtons.get(type),true);
+ stats();
+}
+function renderCatalog(){
+ const root=$('catalog'),sort=$('catalogSort').value;
+ const matches=matchCatalog($('search').value,$('rarityFilter').value,filter);
+ root.replaceChildren();
+ catalogButtons.clear();
+ $('catalogResults').textContent=matches.length+' / '+catalog.length;
+ if(!matches.length){
+  const empty=document.createElement('p');empty.className='note';localize(empty,'No matching buildings');root.append(empty);return;
+ }
+ if(sort==='name')matches.sort((a,b)=>a.t.name.localeCompare(b.t.name));
+ if(sort==='areaAsc'||sort==='areaDesc'){
+  matches.sort((a,b)=>(a.t.w*a.t.h-b.t.w*b.t.h)*(sort==='areaAsc'?1:-1)||a.t.name.localeCompare(b.t.name));
+ }
+ const groups=new Map();
+ for(const entry of matches){
+  const key=sort==='default'?entry.t.rarity:'';
+  if(!groups.has(key))groups.set(key,[]);
+  groups.get(key).push(entry);
+ }
+ for(const [rarity,entries] of groups){
+  const heading=document.createElement('div');heading.className='group';heading.style.color=entries[0].t.color;
+  localize(heading,rarity?()=>tr(rarity)+' / '+entries.length:'Results');
+  const row=document.createElement('div');row.className='tiles';root.append(heading,row);
+  for(const {t,i} of entries){
+   const button=document.createElement('button');button.className='tile';button.dataset.buildingIndex=i;
+   catalogButtons.set(i,button);
+   markPlacementButton(button,type===i);
+   localize(button,()=>Object.entries(t.stats||{}).map(([k,v])=>tr(k)+': '+v).join('\n'),'title');
+   const thumb=document.createElement('div');thumb.className='thumb';thumb.style.background=`linear-gradient(155deg,${t.color},#263448)`;
+   if(t.img){
+    const image=document.createElement('img');image.src=t.img;image.alt='';thumb.append(image);
+   }else{
+    thumb.textContent=t.name.split(' ').map(word=>word[0]).slice(0,3).join('');
+    localize(thumb,'Image unavailable','title');thumb.classList.add('missing');
+   }
+   const name=document.createElement('div');name.className='name';name.textContent=t.name;
+   const size=document.createElement('div');size.className='size';size.textContent=(t.provisionalFootprint?'~ ':'')+t.w+' × '+t.h;
+   button.append(thumb,name,size);
+   button.onclick=()=>setMode('select',i);
+   row.append(button);
+  }
+ }
+}
+function fit(){scale=Math.max(.5,Math.min((c.width-40)/W,(c.height-40)/H));ox=(c.width-W*scale)/2;oy=(c.height-H*scale)/2;draw()}function resize(){c.width=c.clientWidth;c.height=c.clientHeight;fit()}function point(e){let r=c.getBoundingClientRect();return {x:Math.floor((e.clientX-r.left-ox)/scale),y:Math.floor((e.clientY-r.top-oy)/scale)}}function hit(p){for(let i=objects.length-1;i>=0;i--){const o=objects[i],[w,h]=dims(o);if(p.x>=o.x&&p.x<o.x+w&&p.y>=o.y&&p.y<o.y+h)return o}}c.oncontextmenu=e=>e.preventDefault();c.onpointerdown=e=>{let p=point(e);hover=p;c.setPointerCapture(e.pointerId);if(mode==='pan'||e.button===1){drag={kind:'pan',x:e.clientX,y:e.clientY,ox,oy};return}if(e.button===2){let o=hit(p);if(o){snapshot();objects=objects.filter(a=>a!==o);selected.delete(o);stats()}return}if(mode==='area'){drag={kind:'area',...p};return}if(type!==null){let o={t:type,...p,r:rot};if(valid(o)){snapshot();objects.push(o);stats()}return}let o=hit(p);selected.clear();if(o){selected.add(o);drag={kind:'move',o,x:p.x,y:p.y,old:clone(o),before:clone(objects)}}stats()};c.onpointermove=e=>{hover=point(e);$('coords').textContent=hover.x>=0&&hover.y>=0&&hover.x<W&&hover.y<H?`X ${hover.x} / Y ${hover.y}`:'X — / Y —';if(drag?.kind==='pan'){ox=drag.ox+e.clientX-drag.x;oy=drag.oy+e.clientY-drag.y}else if(drag?.kind==='move'){let o={...drag.old,x:drag.old.x+hover.x-drag.x,y:drag.old.y+hover.y-drag.y};if(valid(o,new Set([drag.o])))Object.assign(drag.o,o)}draw()};c.onpointercancel=()=>{if(drag?.kind==='move')Object.assign(drag.o,drag.old);drag=null;hover=null;stats()};c.onpointerleave=()=>{if(!drag){hover=null;draw()}};c.onpointerup=()=>{if(drag?.kind==='area'&&hover){selected=new Set(objects.filter(o=>{let [w,h]=dims(o);return o.x<Math.max(drag.x,hover.x)&&o.x+w>Math.min(drag.x,hover.x)&&o.y<Math.max(drag.y,hover.y)&&o.y+h>Math.min(drag.y,hover.y)}))}if(drag?.kind==='move'&&(drag.o.x!==drag.old.x||drag.o.y!==drag.old.y)){history.push(drag.before);if(history.length>100)history.shift();future=[]}drag=null;stats()};
 // Touch input defers editing until a single-finger tap is confirmed.
 const touchPoints=new Map();
 let touchStart=null,touchPinch=null,touchBlocked=false;
