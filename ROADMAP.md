@@ -19,3 +19,6 @@ Interface refresh, catalog, building details, construction tools and preferences
 
 ## 3.2 RC3
 Import validation hardened; next: browser acceptance, live game-data validation and asset rights review.
+
+## 3.2 RC4
+Chromium smoke tests added; CI results pending. Next: broader manual acceptance, game-data and asset rights verification.
