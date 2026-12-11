@@ -1,4 +1,4 @@
-# Mini War Planner 3.2 RC5
+# Mini War Planner 3.2 BETA
 
 Unofficial browser-based planner for Roblox Mini War.
 
@@ -14,7 +14,7 @@ Refreshed interface, rarity and category filters, name and area sorting, buildin
 Building details display the imported source file. Air Base and Clone Facility show conflicting-footprint warnings without changing existing editor dimensions or saved layout indices. 78 additional records remain reference-only until footprints are verified. Automated provenance checks compare 221 records with the included snapshot, not with live game behavior.
 
 ## Status
-All 12 functional groups were reported working by the user in 3.0 RC3. 3.2 RC2 adds provenance regression checks and PR verification. Browser interaction checks and in-game validation remain pending. Game accuracy and asset redistribution rights are not verified; this is a beta, not a certified stable release.
+All 12 functional groups were reported working by the user in 3.0 RC3. RC5 regression and extended Chromium tests and Pages deployment passed. Beta consolidates RC1–RC5; beta CI and deployment are pending. Manual cross-browser acceptance and in-game validation remain pending. Game accuracy and asset redistribution rights are not verified; this is a beta, not a certified stable release.
 
 ## Data and privacy
 Saved layouts and preferences are stored in the browser. Export JSON backups before clearing browser data. No account or paid backend is required.

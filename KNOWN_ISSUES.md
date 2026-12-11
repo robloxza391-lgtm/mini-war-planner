@@ -36,4 +36,7 @@ Import guard and occupancy validation added; real-browser import, gallery and un
 Chromium smoke coverage is limited; mobile, other browsers, gallery, settings and full editor acceptance remain pending.
 
 ## 3.2 RC5
-Extended Chromium checks pending CI; mobile and other browsers, game-data and asset rights remain unverified.
+Extended Chromium checks passed; mobile and other browsers, game-data and asset rights remain unverified.
+
+## 3.2 Beta
+RC5 Pages deployment and automated checks passed. Beta deployment pending. Remaining blockers: live game-data verification, asset rights, broader browser/mobile acceptance and incomplete localization. No footprint conflict resolved by this release.

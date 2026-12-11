@@ -25,3 +25,6 @@ Chromium smoke tests added; CI results pending. Next: broader manual acceptance,
 
 ## 3.2 RC5
 Extended browser tests added. Next: confirm CI, manual acceptance, game-data and asset rights review.
+
+## 3.2 Beta
+RC5 CI and deployment passed. Consolidated beta pending CI/deployment. Next: mobile and cross-browser acceptance, verify game dimensions/formulas against evidence, review asset redistribution rights before stable release.

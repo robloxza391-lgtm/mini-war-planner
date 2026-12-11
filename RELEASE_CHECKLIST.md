@@ -30,7 +30,7 @@ RC3 automated checks and deployment succeeded. User checks are functional smoke 
 - [ ] Repeat 3.1 browser acceptance on real desktop and narrow screens.
 
 ## 3.2 RC3
-- [ ] Confirm regression CI and deployment.
+- [x] Confirm regression CI and deployment (RC3).
 - [ ] Browser-test valid legacy import, invalid/oversized import, gallery load and undo.
 
 ## 3.2 RC4
@@ -38,5 +38,13 @@ RC3 automated checks and deployment succeeded. User checks are functional smoke 
 - [ ] Complete remaining manual acceptance and game-data/asset review.
 
 ## 3.2 RC5
-- [ ] Confirm extended Chromium checks and deployment.
+- [x] Confirm extended Chromium checks and deployment ([RC5 run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48862188685)).
 - [ ] Complete remaining manual acceptance, game-data and asset review.
+
+## 3.2 Beta
+- [x] RC5 regression and extended Chromium checks passed.
+- [x] RC5 Pages deployment succeeded.
+- [ ] Beta CI and deployment.
+- [ ] Manual desktop/mobile and cross-browser acceptance.
+- [ ] Resolve footprint conflicts and validate game formulas using evidence.
+- [ ] Review asset redistribution rights.
