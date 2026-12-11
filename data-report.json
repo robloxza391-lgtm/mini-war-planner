@@ -110,5 +110,82 @@
       ],
       "evidence": "Counted 10 cells along each axis on a user-supplied top-down in-game placement screenshot. The result matches the bundled Wiki snapshot."
     }
-  ]
+  ],
+  "legacyFootprintDifferences": [
+    {
+      "name": "Prototype Barracks",
+      "editorSize": [
+        11,
+        10
+      ],
+      "snapshotSize": [
+        11,
+        10.5
+      ]
+    },
+    {
+      "name": "Prototype Helipad",
+      "editorSize": [
+        5,
+        10
+      ],
+      "snapshotSize": [
+        11.5,
+        10
+      ]
+    },
+    {
+      "name": "Prototype Citadel",
+      "editorSize": [
+        5,
+        11
+      ],
+      "snapshotSize": [
+        11.5,
+        11.5
+      ]
+    },
+    {
+      "name": "Alien Communication Center",
+      "editorSize": [
+        8,
+        8
+      ],
+      "snapshotSize": [
+        8.8,
+        8.8
+      ]
+    },
+    {
+      "name": "Planet Destroyer",
+      "editorSize": [
+        8,
+        19
+      ],
+      "snapshotSize": [
+        24.8,
+        19.8
+      ]
+    },
+    {
+      "name": "Teleport Center",
+      "editorSize": [
+        16,
+        7
+      ],
+      "snapshotSize": [
+        16,
+        7.3
+      ]
+    }
+  ],
+  "legacyFootprintsWithoutSnapshotSize": {
+    "missing": 18,
+    "tbd": [
+      "Apocalypse Construction Yard",
+      "Apocalypse Mega Cannon Hangar",
+      "Apocalypse Reinforcements Center",
+      "Fusion Generator"
+    ]
+  }
 }
