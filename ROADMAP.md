@@ -4,3 +4,7 @@
 - 2.8 (automated checks added; browser testing pending): testing and fixes.
 - 2.9 (partial UI localization implemented): RU/EN localization.
 - 3.0 RC1 (candidate): release after validation and asset rights review.
+
+
+## 3.0 Beta status
+All 12 user functional checks reported passing. Stable release remains blocked by game-data validation and asset rights review. See RELEASE_CHECKLIST.md.

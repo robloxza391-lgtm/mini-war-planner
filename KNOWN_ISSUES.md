@@ -15,3 +15,7 @@
 - Stable release blocked on browser regression, game-data validation and asset rights review.
 
 - RC2 still requires real browser interaction checks and game-data/asset review.
+
+
+## 3.0 Beta status
+All 12 user functional checks reported passing. Stable release remains blocked by game-data validation and asset rights review. See RELEASE_CHECKLIST.md.

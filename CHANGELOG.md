@@ -23,3 +23,7 @@ Economy calculator, estimated market prices, resource production and workforce. 
 
 ## 3.0 RC3
 Fix Research and Team routing using stable keys and direct rendering independent of translated labels. User reported placeholder panels in RC2. Browser retest required.
+
+
+## 3.0 Beta status
+All 12 user functional checks reported passing. Stable release remains blocked by game-data validation and asset rights review. See RELEASE_CHECKLIST.md.
