@@ -69,5 +69,13 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 
 ## 3.2 RC12 — Localization & Fixes
 - [x] Verify RC11 browser CI and Pages deployment ([run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48882584199)).
-- [ ] Verify RC12 Chromium, Firefox and WebKit CI results and Pages after merging.
-- [ ] Check the interface on physical devices and Safari, and complete game-data and asset rights review.
+- [x] Verify RC12 Chromium, Firefox and WebKit CI results and Pages after merging ([run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48885921877)).
+
+## 3.2 RC13 and stable release for PC
+
+- [ ] Verify the Air Base and Clone Facility footprints in-game. Record unresolved measurements and check affected legacy layouts before changing footprints.
+- [ ] Confirm version 2 JSON import and export and compatibility with saved layouts, profiles and local templates.
+- [ ] Complete the game mechanics and asset redistribution rights review.
+- [ ] Confirm the existing CI and GitHub Pages deployment for the release.
+
+Manual cross-browser acceptance and testing on phones and tablets are deferred. See the [roadmap](ROADMAP.md) for the current desktop scope.
