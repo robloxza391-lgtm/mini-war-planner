@@ -20,3 +20,6 @@ Greedy expansion optimizer with budget, housing, preview and undo. Deployment su
 Economy calculator, estimated market prices, resource production and workforce. GitHub Pages deployment configured and user confirmed site opens.
 ## Earlier versions (reported in prior development chat)
 2.4 military and radius visualization; 2.3 research and bonuses; 2.2 catalog and images; 2.1 editor improvements. Details require source verification.
+
+## 3.0 RC3
+Fix Research and Team routing using stable keys and direct rendering independent of translated labels. User reported placeholder panels in RC2. Browser retest required.
