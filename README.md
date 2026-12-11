@@ -1,4 +1,4 @@
-# Mini War Planner 3.2 RC2
+# Mini War Planner 3.2 RC3
 
 Unofficial browser-based planner for Roblox Mini War.
 
@@ -23,3 +23,5 @@ Saved layouts and preferences are stored in the browser. Export JSON backups bef
 [Mini War game](https://www.roblox.com/games/131346454575416/Mini-War) and [community Wiki](https://mini-war-roblox.fandom.com/wiki/Home). Not affiliated with Roblox or the game developers. Third-party assets remain subject to their respective rights.
 
 See RELEASE_CHECKLIST.md, AI_CONTEXT.md, AGENTS.md, ROADMAP.md, CHANGELOG.md and KNOWN_ISSUES.md.
+
+RC3 validates imported layouts before replacing the current base and limits JSON file imports to 5 MiB. Existing save format is unchanged.
