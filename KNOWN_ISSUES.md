@@ -22,3 +22,9 @@ All 12 user functional checks reported passing. Stable release remains blocked b
 
 ## 3.1 Beta
 RC5 automated checks passed. Browser checks of new features and old save compatibility remain pending. Minimap navigation scaling corrected in 3.1 Beta; verify all sizes.
+
+## 3.2 RC2 open verification
+- **Air Base:** editor 17×13; conflicting measurement 10×10. Unresolved — do not silently change existing layouts.
+- **Clone Facility:** editor 12×12; conflicting measurement 10×10. Unresolved — do not silently change existing layouts.
+- 78 Special/BlackMarket source entries remain reference-only without verified footprints.
+- Automated consistency checks cover the bundled historical snapshot, not live game verification. Browser regression and asset permissions are still outstanding.

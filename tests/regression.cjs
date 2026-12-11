@@ -28,3 +28,5 @@ assert.equal(vm.runInContext('normalizePreferences({density:"invalid",grid:false
 assert.equal(vm.runInContext('normalizePreferences({grid:false}).grid',ctx),false);
 assert.equal(vm.runInContext('normalizePreferences({mapSide:"left"}).mapSide',ctx),'left');
 console.log('Preferences normalization checks passed');
+
+require('./source-audit.cjs');
