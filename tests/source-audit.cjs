@@ -44,5 +44,9 @@ for(const [name,sizes] of Object.entries(expected)){
 console.log('Source consistency OK: '+catalog.length+' placeable, '+pending.length+' reference-only, '+Object.keys(expected).length+' conflicts.');
 
 assert.deepEqual(catalog.filter(t=>t.provisionalFootprint).map(t=>t.name),report.provisionalFootprints);
-assert.equal(report.provisionalFootprints.length,18);
-assert(catalog.slice(143).every(t=>t.category==='Statues'&&t.provisionalFootprint&&t.w===4&&t.h===4));
+assert.equal(report.provisionalFootprints.length,78);
+assert(catalog.slice(143,161).every(t=>t.category==='Statues'&&t.provisionalFootprint&&t.w===4&&t.h===4));
+
+assert.equal(pending.length,0);
+assert.equal(catalog.length,221);
+assert(catalog.slice(161).every(t=>['Special','BlackMarket'].includes(t.category)&&t.provisionalFootprint&&t.w===4&&t.h===4));
