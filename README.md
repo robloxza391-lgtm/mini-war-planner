@@ -1,4 +1,4 @@
-# Mini War Planner 3.2 RC4
+# Mini War Planner 3.2 RC5
 
 Unofficial browser-based planner for Roblox Mini War.
 
@@ -27,3 +27,5 @@ See RELEASE_CHECKLIST.md, AI_CONTEXT.md, AGENTS.md, ROADMAP.md, CHANGELOG.md and
 RC3 validates imported layouts before replacing the current base and limits JSON file imports to 5 MiB. Existing save format is unchanged.
 
 RC4 adds headless Chromium smoke tests in CI; manual acceptance and game-data verification remain separate.
+
+RC5 extends Chromium coverage to construction tools, settings persistence and custom gallery templates.
