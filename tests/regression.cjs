@@ -76,3 +76,5 @@ assert.equal(vm.runInContext('statueScenario(100,20)',ctx),120);
 assert.equal(vm.runInContext('statueScenario(-1,20)',ctx),null);
 assert.equal(vm.runInContext('statueScenario(100,Infinity)',ctx),null);
 assert.equal(vm.runInContext("statueEffectRows(catalog.find(t=>t.name==='Soldier Statue'))[0].value",ctx),'+20% Military Unit Damage');
+
+require('./save-compatibility.cjs');

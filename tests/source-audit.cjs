@@ -15,8 +15,8 @@ const catalog=parseAssignedArray('catalog.js','catalog');
 const pending=parseAssignedArray('catalog-audit.js','pendingCatalog');
 const source=JSON.parse(read('wiki-data.json'));
 const report=JSON.parse(read('data-report.json'));
-const seen=new Set(),sourceKeys=new Set(source.map(x=>x.name+'::'+x.source));
-assert.equal(sourceKeys.size,source.length,'duplicate module source key');
+const seen=new Set(),sourceRecords=new Map(source.map(x=>[x.name+'::'+x.source,x]));
+assert.equal(sourceRecords.size,source.length,'duplicate module source key');
 assert.equal(catalog.length,report.catalog);
 assert.equal(source.length,report.moduleRows);
 assert.equal(catalog.length+pending.length,source.length,'unaccounted source record');
@@ -24,7 +24,10 @@ for(const t of [...catalog,...pending]){
  assert(t.name&&t.source,'missing provenance');
  assert(!seen.has(t.name),'duplicate catalog name: '+t.name);
  seen.add(t.name);
- assert(sourceKeys.has(t.name+'::'+t.source),'not in module snapshot: '+t.name);
+ const record=sourceRecords.get(t.name+'::'+t.source);
+ assert(record,'not in module snapshot: '+t.name);
+ assert.equal(t.rarity,record.rarity,'rarity differs from snapshot: '+t.name);
+ assert.deepEqual(t.stats,record.stats,'stats differ from snapshot: '+t.name);
 }
 assert.equal(catalog.length,report.matched);
 for(const t of catalog){assert(Number.isInteger(t.w)&&t.w>0);assert(Number.isInteger(t.h)&&t.h>0)}

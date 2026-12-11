@@ -15,4 +15,11 @@ function renderTeam(){let root=$('extra');root.replaceChildren();let h=document.
 function renderStatues(){let root=$('extra');root.replaceChildren();note(root,'Wiki statue reference. Local radius and stacking rules are not applied automatically.');for(let s of statueData){let d=document.createElement('details'),h=document.createElement('summary');h.textContent=s.name;d.append(h);note(d,()=>s.text);root.append(d)}}
 const oldStats=stats;stats=function(){oldStats();showBonuses($('stats'))};
 addTab('Statues',renderStatues);
-const oldLoad=load;load=function(data){oldLoad(data);if(data.profile)profile=cleanProfile(data.profile);change()};$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,objects,profile})],{type:'application/json'}));a.download='mini-war-base.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};const oldSave=$('save').onclick;$('save').onclick=()=>{oldSave();try{localStorage.setItem('mw23profile',JSON.stringify(profile))}catch{}};stats();
+const oldLoad=load;
+load=function(data){
+ const nextProfile=data?.profile?cleanProfile(data.profile):profile;
+ oldLoad(data);
+ profile=nextProfile;
+ change();
+};
+$('export').onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:2,objects,profile})],{type:'application/json'}));a.download='mini-war-base.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};const oldSave=$('save').onclick;$('save').onclick=()=>{oldSave();try{localStorage.setItem('mw23profile',JSON.stringify(profile))}catch{}};stats();

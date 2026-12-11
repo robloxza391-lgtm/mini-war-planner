@@ -95,3 +95,8 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 ## 3.2 RC13 — Clone Facility footprint
 - Use a 10×10 editor footprint for Clone Facility based on a top-down placement-grid screenshot. Existing version 2 layouts retain catalog IDs, coordinates and rotations.
 - Keep the Air Base footprint warning open.
+
+## 3.2 RC13 — catalog and save compatibility
+- Restore the Winter rarity for 14 entries using the bundled Wiki snapshot. Existing catalog IDs and footprints are preserved.
+- Validate an imported profile before replacing the current layout. A rejected import leaves the layout, profile and undo history intact.
+- Extend the Node regression suite to cover version 2 import/export, legacy local layouts, gallery templates and rejected profile imports.
