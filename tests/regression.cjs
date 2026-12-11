@@ -30,3 +30,15 @@ assert.equal(vm.runInContext('normalizePreferences({mapSide:"left"}).mapSide',ct
 console.log('Preferences normalization checks passed');
 
 require('./source-audit.cjs');
+
+vm.runInContext(app.slice(app.indexOf('function validateLayout('),app.indexOf('function load(data)')),ctx);
+const checkLayout=data=>vm.runInContext('validateLayout('+JSON.stringify(data)+')',ctx);
+assert.equal(checkLayout({objects:[]}).length,0);
+assert.equal(checkLayout({version:2,objects:[{t:0,x:0,y:0,r:false,extra:1}]})[0].extra,undefined);
+assert.equal(checkLayout({objects:[{t:0,x:0,y:0,r:false},{t:0,x:cat[0].w,y:0,r:false}]}).length,2);
+assert.throws(()=>checkLayout({objects:[{t:0,x:0,y:0,r:false},{t:0,x:0,y:0,r:true}]}),/overlap/);
+assert.throws(()=>checkLayout({objects:[{t:0,x:160,y:0,r:false}]}),/bounds/);
+assert.throws(()=>checkLayout({objects:[{t:99999,x:0,y:0,r:false}]}),/invalid/);
+assert.throws(()=>checkLayout({objects:[{t:0,x:0,y:0,r:0}]}),/invalid/);
+assert.throws(()=>checkLayout({objects:null}),/format/);
+console.log('Layout import validation checks passed');
