@@ -1,0 +1,6 @@
+# Roadmap
+- 2.6: optimizer with budget, space, workforce, preview and undo.
+- 2.7: gallery and templates.
+- 2.8: testing and fixes.
+- 2.9: RU/EN localization.
+- 3.0: release after validation and asset rights review.

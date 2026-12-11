@@ -1,0 +1,2 @@
+# Development rules
+Read AI_CONTEXT.md, ROADMAP.md and KNOWN_ISSUES.md before edits. Inspect actual source and data. Preserve existing save compatibility. Distinguish verified game mechanics from estimates. Test syntax and browser behavior where possible; report untested behavior. Update documentation with each release. Never commit secrets or raw private backups. Check asset licensing before broader distribution.
