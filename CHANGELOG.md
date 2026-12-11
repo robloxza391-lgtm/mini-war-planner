@@ -1,4 +1,7 @@
 # Changelog
+## 2.9
+UI localization layer, saved language preference, stable tab keys and deployment artifact polling. Partial translation; browser testing pending.
+
 ## 2.8
 Import guards, keyboard undo/redo, optimizer input handling, automated syntax/catalog/optimizer checks. Browser tests pending.
 
