@@ -7,3 +7,8 @@ vm.runInContext(read('economy.js').split('function economyPanel')[0],ctx);vm.run
 const cat=vm.runInContext('catalog',ctx);for(const t of cat){assert(Number.isInteger(t.w)&&t.w>0&&Number.isInteger(t.h)&&t.h>0);if(t.img)assert(fs.existsSync(t.img),t.img)}
 for(const goal of ['value','space','income'])for(const budget of [0,150,5000,1000000]){const p=vm.runInContext('optimizeBase([], '+budget+', 40, '+JSON.stringify(goal)+')',ctx);assert(p.spent<=budget);assert(p.additions.length<=40);if(p.additions.length)assert(p.balance>=0);const grid=new Set();for(const o of p.additions){const t=cat[o.t],w=o.r?t.h:t.w,h=o.r?t.w:t.h;assert(o.x>=0&&o.y>=0&&o.x+w<=160&&o.y+h<=128);for(let y=o.y;y<o.y+h;y++)for(let x=o.x;x<o.x+w;x++){const k=y*160+x;assert(!grid.has(k));grid.add(k)}}}
 console.log('Catalog, syntax and optimizer checks passed');
+
+// Existing occupied cells must remain free of proposed additions.
+const occupiedPlan=vm.runInContext('optimizeBase([{t:0,x:0,y:0,r:false}],1000000,40,"value")',ctx);
+const first=cat[0];for(const o of occupiedPlan.additions)assert(o.x>=first.w||o.y>=first.h);
+console.log('Existing-base overlap check passed');

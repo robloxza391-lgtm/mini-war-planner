@@ -1,4 +1,7 @@
 # Changelog
+## 3.0 RC2
+Pointer cancellation rollback, normalized imported objects, minimum fit scale, older browser hit-test compatibility, existing-base overlap regression. RC1 deployment succeeded.
+
 ## 3.0 RC1
 Bounded undo history, import size guard, optimizer placement cache, gallery preset cache, localization fixes. 2.9 deployment succeeded. Release candidate, not stable.
 
