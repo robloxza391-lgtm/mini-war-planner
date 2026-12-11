@@ -1,3 +1,10 @@
+## 3.2 RC2 — source provenance / audit safeguards
+- Show imported record sources in building details and reference-only catalog entries.
+- Flag known Air Base and Clone Facility footprint disagreements without altering editor dimensions or legacy save indices.
+- Audit 143 placeable and 78 reference-only records against the included 221-row source snapshot.
+- Run regression checks in pull requests, keeping Pages deployment limited to main.
+- Game mechanics, browser acceptance and asset rights remain unverified.
+
 # Changelog
 ## 3.0 RC2
 Pointer cancellation rollback, normalized imported objects, minimum fit scale, older browser hit-test compatibility, existing-base overlap regression. RC1 deployment succeeded.
