@@ -1,0 +1,3461 @@
+[
+  {
+    "name": "Winter Garrison",
+    "stats": {
+      "Snowflake Cost": "250",
+      "Cost": "250,000",
+      "Build Time": "5m",
+      "Produces": "Winter Soldier",
+      "Spawn Interval": "10s",
+      "Military Slots": "2"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_112320543423473.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Winter Scooter Hangar",
+    "stats": {
+      "Snowflake Cost": "750",
+      "Cost": "500,000",
+      "Build Time": "15m",
+      "Produces": "Snowscooter Quad",
+      "Spawn Interval": "10s",
+      "Military Slots": "2"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_112218717379782.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Winter Artillery Depot",
+    "stats": {
+      "Snowflake Cost": "1,500",
+      "Cost": "750,000",
+      "Build Time": "30m",
+      "Produces": "Artillery Cannon",
+      "Spawn Interval": "10s",
+      "Military Slots": "2"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_120609337628781.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Winter Small Hangar",
+    "stats": {
+      "Snowflake Cost": "2,500",
+      "Cost": "500,000",
+      "Build Time": "1h",
+      "Produces": "Winter Light Tank",
+      "Spawn Interval": "10s",
+      "Military Slots": "2"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_71640499944338.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Winter Jet Hangar",
+    "stats": {
+      "Snowflake Cost": "7,500",
+      "Cost": "1,000,000",
+      "Build Time": "3h",
+      "Produces": "Winter Jet",
+      "Spawn Interval": "10s",
+      "Military Slots": "2",
+      "Max Per Base": "5"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_75432611440242.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Winter Heavy Hangar",
+    "stats": {
+      "Snowflake Cost": "12,500",
+      "Cost": "1,000,000",
+      "Build Time": "6h",
+      "Produces": "Winter Tank",
+      "Spawn Interval": "10s",
+      "Military Slots": "2"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_138693732273991.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Winter Heavy Airfield",
+    "stats": {
+      "Snowflake Cost": "25,000",
+      "Cost": "350,000",
+      "Build Time": "9h",
+      "Produces": "Winter B2",
+      "Spawn Interval": "10s",
+      "Military Slots": "2"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_108478261395443.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Winter Heavy Helipad",
+    "stats": {
+      "Snowflake Cost": "35,000",
+      "Cost": "1,000,000",
+      "Build Time": "12h",
+      "Produces": "Osprey",
+      "Spawn Interval": "10s",
+      "Military Slots": "2",
+      "Max Per Base": "3"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_134968854274287.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Arctic Rocket Base",
+    "stats": {
+      "Snowflake Cost": "75,000",
+      "Cost": "1,000,000",
+      "Build Time": "1d",
+      "Produces": "Winter Rocket Car",
+      "Spawn Interval": "10s",
+      "Military Slots": "2",
+      "Max Per Base": "3"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_72062146946771.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Arctic Mech Factory",
+    "stats": {
+      "Snowflake Cost": "350,000",
+      "Cost": "1,000,000",
+      "Build Time": "1d 12h",
+      "Produces": "Arctic Sentinel Mech",
+      "Spawn Interval": "10s",
+      "Military Slots": "2",
+      "Max Per Base": "5"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_77304053494108.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Arctic Carrier Hangar",
+    "stats": {
+      "Snowflake Cost": "1,500,000",
+      "Cost": "1,000,000",
+      "Build Time": "2d",
+      "Produces": "Arctic Carrier",
+      "Spawn Interval": "5m",
+      "Military Slots": "2",
+      "Max Per Base": "3"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_131753874864600.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Polar Spider Base",
+    "stats": {
+      "Snowflake Cost": "5,000,000",
+      "Cost": "5,000,000",
+      "Build Time": "3d",
+      "Produces": "Polar Spider Mech",
+      "Spawn Interval": "10m",
+      "Military Slots": "2",
+      "Max Per Base": "3",
+      "Skip Cooldown": "100 Gems"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_124140556722669.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Siege Titan Cannon",
+    "stats": {
+      "Cost": "1,000,000",
+      "Build Time": "2d",
+      "Produces": "Winter Mega Cannon",
+      "Spawn Interval": "10m",
+      "Military Slots": "2",
+      "Max Per Base": "3",
+      "Skip Cooldown": "200 Gems"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_134286989994825.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Nuclear Mech Yard",
+    "stats": {
+      "Cost": "5,000,000",
+      "Build Time": "2d",
+      "Produces": "Nuclear Fallout Mech",
+      "Spawn Interval": "10m",
+      "Military Slots": "2",
+      "Max Per Base": "3",
+      "Skip Cooldown": "100 Gems"
+    },
+    "category": "Winter",
+    "image": "roblox_asset_82226591373696.png",
+    "rarity": "Winter",
+    "source": "1044_Module_BuildingData_Winter.txt"
+  },
+  {
+    "name": "Wheat Farm",
+    "stats": {
+      "Cost": "$150",
+      "Build Time": "8s",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "4×4"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_106706971138183.png",
+    "rarity": "Common",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Corn Farm",
+    "stats": {
+      "Cost": "$250",
+      "Build Time": "10s",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "4×4"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_126752780040433.png",
+    "rarity": "Common",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Coal Cave",
+    "stats": {
+      "Cost": "$500",
+      "Build Time": "14s",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "8×8"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_91937967844447.png",
+    "rarity": "Common",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Tree Farm",
+    "stats": {
+      "Cost": "$1,000",
+      "Build Time": "17s",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "8×8"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_109630859235738.png",
+    "rarity": "Common",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Windmill",
+    "stats": {
+      "Cost": "$1,800",
+      "Build Time": "20s",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "6×6"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_113505558919348.png",
+    "rarity": "Common",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Carrot Farm",
+    "stats": {
+      "Cost": "$6,500",
+      "Build Time": "22s",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "4×4"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_96806984618046.png",
+    "rarity": "Uncommon",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Library",
+    "stats": {
+      "Cost": "$9,000",
+      "Build Time": "28s",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "8×8"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_105342161282946.png",
+    "rarity": "Uncommon",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Oil Rig",
+    "stats": {
+      "Cost": "$13,000",
+      "Build Time": "5m",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "6×6"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_76511020106157.png",
+    "rarity": "Uncommon",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Wood Plant",
+    "stats": {
+      "Cost": "$15,000",
+      "Build Time": "5m",
+      "Civilian Slots": "2",
+      "Production": "+20/10s (2.0/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "10",
+      "Capacity": "1,800",
+      "Size": "12×8"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_133771928717489.png",
+    "rarity": "Uncommon",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Iron Cave",
+    "stats": {
+      "Cost": "$80,000",
+      "Build Time": "20m",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "8×8"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_86444456515267.png",
+    "rarity": "Rare",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Cement Plant",
+    "stats": {
+      "Cost": "$180,000",
+      "Build Time": "30m",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "9×9"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_83478228684326.png",
+    "rarity": "Rare",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Gold Cave",
+    "stats": {
+      "Cost": "$450,000",
+      "Build Time": "45m",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "8×8"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_73845719360570.png",
+    "rarity": "Epic",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Bank",
+    "stats": {
+      "Cost": "$1,000,000",
+      "Build Time": "1h",
+      "Civilian Slots": "3",
+      "Production": "+9/10s (0.9/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "810",
+      "Size": "12×12"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_96475437301675.png",
+    "rarity": "Epic",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Research Lab",
+    "stats": {
+      "Cost": "$5,000,000",
+      "Build Time": "1h 15m",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "9×9"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_80124915348049.png",
+    "rarity": "Legendary",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Diamond Cave",
+    "stats": {
+      "Cost": "$7,500,000",
+      "Build Time": "1h 30m",
+      "Civilian Slots": "2",
+      "Production": "+6/10s (0.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "540",
+      "Size": "8×8"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_116841821583584.png",
+    "rarity": "Legendary",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Uranium Cave",
+    "stats": {
+      "Cost": "$10,000,000",
+      "Build Time": "2h",
+      "Civilian Slots": "5",
+      "Production": "+15/10s (1.5/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "1,350",
+      "Size": "8×8"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_103376044366378.png",
+    "rarity": "Mythic",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Nuclear Reactor",
+    "stats": {
+      "Cost": "$20,000,000",
+      "Build Time": "3h",
+      "Civilian Slots": "4",
+      "Production": "+12/10s (1.2/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "1,080",
+      "Size": "13×13"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_125655149816802.png",
+    "rarity": "Mythic",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Data Center",
+    "stats": {
+      "Cost": "$50,000,000",
+      "Build Time": "3h",
+      "Civilian Slots": "4",
+      "Production": "+16/10s (1.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "4",
+      "Capacity": "1,440",
+      "Size": "12×12"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_111705097474983.png",
+    "rarity": "Mythic",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Clone Facility",
+    "stats": {
+      "Cost": "950 Gems",
+      "Build Time": "6h",
+      "Civilian Slots": "4",
+      "Clone Rate": "+27.5% per civilian",
+      "Grow Time": "10s",
+      "Capacity": "5,000",
+      "Size": "10×10"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_104107939142290.png",
+    "rarity": "Mythic",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Robo Lab",
+    "stats": {
+      "Cost": "Prototype Case Only",
+      "Build Time": "6h",
+      "Civilian Slots": "3",
+      "Production": "+9/10s (0.9/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "3",
+      "Capacity": "810",
+      "Size": "12×10"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_120182642041079.png",
+    "rarity": "Secret",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Blackhole Generator",
+    "stats": {
+      "Cost": "$1,000,000,000",
+      "Build Time": "24h",
+      "Civilian Slots": "6",
+      "Production": "+48/10s (4.8/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "8",
+      "Capacity": "4,320",
+      "Size": "12×12"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_93152492665918.png",
+    "rarity": "Secret",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Mega Drill",
+    "stats": {
+      "Cost": "Veteran Case Only",
+      "Build Time": "3h",
+      "Civilian Slots": "8",
+      "Production": "+256/10s (25.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "32",
+      "Capacity": "23,040",
+      "Size": "9×9"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_138645106176935.png",
+    "rarity": "Secret",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Area 51 Lab",
+    "stats": {
+      "Cost": "$7,500,000,000",
+      "Build Time": "48h",
+      "Civilian Slots": "6",
+      "Production": "+24/10s (2.4/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "4",
+      "Capacity": "2,160",
+      "Size": "16×16"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_77390641989533.png",
+    "rarity": "Secret",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Antimatter Reactor",
+    "stats": {
+      "Cost": "$50,000,000,000",
+      "Build Time": "48h",
+      "Civilian Slots": "4",
+      "Production": "+16/10s (1.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "4",
+      "Capacity": "1,440",
+      "Size": "10×10"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_82060124046639.png",
+    "rarity": "Secret",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Clone Facility V2",
+    "stats": {
+      "Cost": "1,200 Gems",
+      "Build Time": "6h",
+      "Requires": "1 Clone Facility",
+      "Civilian Slots": "4",
+      "Clone Rate": "+35% per civilian",
+      "Grow Time": "10s",
+      "Capacity": "5,000",
+      "Size": "10×10"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_102213925857118.png",
+    "rarity": "Secret",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Quantum Core Generator",
+    "stats": {
+      "Cost": "$250,000,000,000",
+      "Build Time": "72h",
+      "Civilian Slots": "6",
+      "Production": "+24/10s (2.4/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "4",
+      "Capacity": "2,160",
+      "Size": "10×10"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_121411927449451.png",
+    "rarity": "Divine",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Supernova Accelerator",
+    "stats": {
+      "Cost": "$1,000,000,000,000",
+      "Build Time": "96h",
+      "Civilian Slots": "4",
+      "Production": "+16/10s (1.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "4",
+      "Capacity": "1,440",
+      "Size": "18×18"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_95973937247092.png",
+    "rarity": "Divine",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Gamma Ray Generator",
+    "stats": {
+      "Cost": "$50,000,000,000,000",
+      "Build Time": "120h",
+      "Civilian Slots": "4",
+      "Production": "+16/10s (1.6/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "4",
+      "Capacity": "1,440",
+      "Size": "16×16"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_78438339517740.png",
+    "rarity": "Divine",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Prototype Facility",
+    "stats": {
+      "Cost": "2,500 Gems",
+      "Build Time": "24h",
+      "Requires": "1 Clone Facility V2",
+      "Civilian Slots": "4",
+      "Clone Rate": "+50% per civilian",
+      "Grow Time": "10s",
+      "Capacity": "10,000",
+      "Size": "10×10"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_95090204806991.png",
+    "rarity": "Divine",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Anomaly Facility",
+    "stats": {
+      "Cost": "$100,000,000,000,000",
+      "Build Time": "120h",
+      "Civilian Slots": "4",
+      "Production": "+32/10s (3.2/s)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "8",
+      "Capacity": "2,880",
+      "Size": "14×14"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_133470528580496.png",
+    "rarity": "Titan",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Fusion Generator",
+    "stats": {
+      "Cost": "$1,000,000,000,000,000",
+      "Build Time": "518,400s (6 days)",
+      "Civilian Slots": "4",
+      "Production": "Fusion Core ($843,750 each)",
+      "Grow Time": "10s",
+      "Resources Per Grow": "8",
+      "Capacity": "N/A",
+      "Size": "TBD"
+    },
+    "category": "Factories",
+    "image": "roblox_asset_103066710638392.png",
+    "rarity": "Titan",
+    "source": "951_Module_BuildingData_Factories.txt"
+  },
+  {
+    "name": "Farm House",
+    "stats": {
+      "Cost": "$150",
+      "Build Time": "5s",
+      "Civilian Slots": "+2",
+      "Size": "4x4"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_82740434031677.png",
+    "rarity": "Common",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Small House",
+    "stats": {
+      "Cost": "$300",
+      "Build Time": "10s",
+      "Civilian Slots": "+3",
+      "Size": "4×4"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_81696535332835.png",
+    "rarity": "Common",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "House",
+    "stats": {
+      "Cost": "$700",
+      "Build Time": "16s",
+      "Civilian Slots": "+4",
+      "Size": "6×4"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_127179017034437.png",
+    "rarity": "Common",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Villa",
+    "stats": {
+      "Cost": "$3,000",
+      "Build Time": "22s",
+      "Civilian Slots": "+5",
+      "Size": "8×8"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_132017418100297.png",
+    "rarity": "Uncommon",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Apartment Building",
+    "stats": {
+      "Cost": "$7,500",
+      "Build Time": "28s",
+      "Civilian Slots": "+6",
+      "Size": "8×6"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_91284346430605.png",
+    "rarity": "Uncommon",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Modern Block",
+    "stats": {
+      "Cost": "$40,000",
+      "Build Time": "10m",
+      "Civilian Slots": "+8",
+      "Size": "8×6"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_73098088330577.png",
+    "rarity": "Rare",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Skyscraper",
+    "stats": {
+      "Cost": "$400,000",
+      "Build Time": "20m",
+      "Civilian Slots": "+10",
+      "Size": "8×8"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_117702938963366.png",
+    "rarity": "Epic",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Helix Tower",
+    "stats": {
+      "Cost": "$2,500,000",
+      "Build Time": "45m",
+      "Civilian Slots": "+12",
+      "Size": "8×8"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_137679666297462.png",
+    "rarity": "Legendary",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "The Manor",
+    "stats": {
+      "Cost": "$10,000,000",
+      "Build Time": "1h",
+      "Civilian Slots": "+14",
+      "Size": "8×8"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_132539266218899.png",
+    "rarity": "Mythic",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Hotel",
+    "stats": {
+      "Cost": "$50,000,000",
+      "Build Time": "6h",
+      "Civilian Slots": "+20",
+      "Size": "14×14"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_105739544709311.png",
+    "rarity": "Mythic",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Giant Skyscraper",
+    "stats": {
+      "Cost": "$1,000,000,000",
+      "Build Time": "24h",
+      "Civilian Slots": "+30",
+      "Size": "14×14"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_72874903247631.png",
+    "rarity": "Secret",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Double Turbo Tower",
+    "stats": {
+      "Cost": "$25,000,000,000",
+      "Build Time": "48h",
+      "Civilian Slots": "+55",
+      "Size": "17×12"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_114232636913328.png",
+    "rarity": "Secret",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Grand Hotel",
+    "stats": {
+      "Cost": "$125,000,000,000",
+      "Build Time": "72h",
+      "Civilian Slots": "+75",
+      "Size": "20×15"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_124627867175498.png",
+    "rarity": "Divine",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Anomaly Skyscraper",
+    "stats": {
+      "Cost": "12,500 Anomaly Essence",
+      "Build Time": "6h",
+      "Civilian Slots": "+55",
+      "Spawn Rate": "50%",
+      "Size": "10×10"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_98388283775688.png",
+    "rarity": "Titan",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Alien Skyscraper",
+    "stats": {
+      "Cost": "Alien Case Chest Only",
+      "Build Time": "60h",
+      "Civilian Slots": "+60",
+      "Size": "12x12"
+    },
+    "category": "Houses",
+    "image": "Roblox_asset_114257341605904.png",
+    "rarity": "Cosmic",
+    "source": "957_Module_BuildingData_Houses.txt"
+  },
+  {
+    "name": "Border Tower",
+    "stats": {
+      "Cost": "$150",
+      "Build Time": "10s",
+      "Military Slots": "1",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "6x6",
+      "Strength": "5"
+    },
+    "category": "Military",
+    "image": "roblox_asset_85425382750065.png",
+    "rarity": "Common",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Barracks",
+    "stats": {
+      "Cost": "$750",
+      "Build Time": "18s",
+      "Military Slots": "2",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "8x8",
+      "Strength": "10"
+    },
+    "category": "Military",
+    "image": "roblox_asset_97507415027464.png",
+    "rarity": "Common",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Sniper Tower",
+    "stats": {
+      "Cost": "$4,000",
+      "Build Time": "22s",
+      "Military Slots": "2",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "6x6",
+      "Strength": "25"
+    },
+    "category": "Military",
+    "image": "roblox_asset_91542518504954.png",
+    "rarity": "Uncommon",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Vehicle Base",
+    "stats": {
+      "Cost": "$8,000",
+      "Build Time": "28s",
+      "Military Slots": "2",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "8x8",
+      "Strength": "35"
+    },
+    "category": "Military",
+    "image": "roblox_asset_92643994481417.png",
+    "rarity": "Uncommon",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Tank Base",
+    "stats": {
+      "Cost": "$25,000",
+      "Build Time": "5m",
+      "Military Slots": "2",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "9x9",
+      "Strength": "50"
+    },
+    "category": "Military",
+    "image": "roblox_asset_80592014568039.png",
+    "rarity": "Rare",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Helipad",
+    "stats": {
+      "Cost": "$140,000",
+      "Build Time": "15m",
+      "Military Slots": "3",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "9x9",
+      "Strength": "75"
+    },
+    "category": "Military",
+    "image": "roblox_asset_121849715124398.png",
+    "rarity": "Rare",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Elite Base",
+    "stats": {
+      "Cost": "50 Gems",
+      "Build Time": "1h",
+      "Military Slots": "3",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "10x10",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_81741124713684.png",
+    "rarity": "Rare",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Special Forces",
+    "stats": {
+      "Cost": "$300,000",
+      "Build Time": "20m",
+      "Military Slots": "3",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "9x9",
+      "Strength": "125"
+    },
+    "category": "Military",
+    "image": "roblox_asset_98789338515448.png",
+    "rarity": "Epic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Missile Hangar",
+    "stats": {
+      "Cost": "$600,000",
+      "Build Time": "30m",
+      "Military Slots": "3",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "9x9",
+      "Strength": "200"
+    },
+    "category": "Military",
+    "image": "roblox_asset_120151429208210.png",
+    "rarity": "Epic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Hangar",
+    "stats": {
+      "Cost": "$1,200,000",
+      "Build Time": "40m",
+      "Military Slots": "3",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "12x12",
+      "Strength": "300"
+    },
+    "category": "Military",
+    "image": "roblox_asset_108070775869659.png",
+    "rarity": "Epic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Drone Facility",
+    "stats": {
+      "Cost": "$1,500,000",
+      "Build Time": "1h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "12s",
+      "Size": "14x14",
+      "Strength": "400"
+    },
+    "category": "Military",
+    "image": "roblox_asset_109073770628153.png",
+    "rarity": "Epic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Special Forces Hangar",
+    "stats": {
+      "Cost": "150 Gems",
+      "Build Time": "4h",
+      "Military Slots": "2",
+      "Max Amount": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "18x12",
+      "Strength": "1,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_135934426266541.png",
+    "rarity": "Epic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Communication Center",
+    "stats": {
+      "Cost": "Crafting Only",
+      "Build Time": "48h",
+      "Cooldown": "600s",
+      "Skip Cooldown": "50 Gems",
+      "Size": "12x12",
+      "Strength": "5,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_138372949898093.png",
+    "rarity": "Epic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Big Tank Base",
+    "stats": {
+      "Cost": "$2,400,000",
+      "Build Time": "50m",
+      "Military Slots": "4",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "9x9",
+      "Strength": "750"
+    },
+    "category": "Military",
+    "image": "roblox_asset_103916322209871.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Big Hangar",
+    "stats": {
+      "Cost": "$3,000,000",
+      "Build Time": "1h",
+      "Military Slots": "4",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "12x12",
+      "Strength": "500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_133945899245107.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Missile Launcher",
+    "stats": {
+      "Cost": "$4,500,000",
+      "Build Time": "1h",
+      "Damage": "250",
+      "Explosion Radius": "100",
+      "Flight Time": "10s",
+      "Cooldown": "90s",
+      "Size": "9x9",
+      "Strength": "1,250"
+    },
+    "category": "Military",
+    "image": "roblox_asset_137183043256722.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Military Hospital",
+    "stats": {
+      "Cost": "$7,500,000",
+      "Build Time": "18m",
+      "Military Slots": "1",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "10x10",
+      "Strength": "1,750"
+    },
+    "category": "Military",
+    "image": "roblox_asset_97202858406553.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Prototype Barracks",
+    "stats": {
+      "Cost": "Invasion Case Only",
+      "Build Time": "6h",
+      "Military Slots": "3",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "11x10.5",
+      "Strength": "2,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_131231372304208.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Advanced Heli Pad",
+    "stats": {
+      "Cost": "600 Gems",
+      "Build Time": "6h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "18x18",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_139638447751342.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Camo Tank Base",
+    "stats": {
+      "Cost": "750 Gems",
+      "Build Time": "2h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "14x14",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_110646706539308.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Commander Headquarters",
+    "stats": {
+      "Cost": "1,000 Gems",
+      "Build Time": "12h",
+      "Military Slots": "1",
+      "Max Amount": "3",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "18x13",
+      "Strength": "8,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_121279953068403.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Rocket Pad",
+    "stats": {
+      "Cost": "400 Gems",
+      "Build Time": "1h",
+      "Missiles": "9",
+      "Damage": "90–120",
+      "Explosion Radius": "9",
+      "Impact Spread": "1–7",
+      "Flight Time": "10s",
+      "Cooldown": "90s",
+      "Size": "10x10",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_71765018839812.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Shield Generator",
+    "stats": {
+      "Cost": "Crafting Only",
+      "Build Time": "24h",
+      "Max Amount": "4",
+      "Shield Duration": "3m",
+      "Shield Radius": "30",
+      "Cooldown": "300s",
+      "Skip Cooldown": "50 Gems",
+      "Size": "8x8",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_107623581025043.png",
+    "rarity": "Legendary",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Bio Rocket",
+    "stats": {
+      "Cost": "$8,000,000",
+      "Build Time": "1.5h",
+      "Explosion Damage": "50",
+      "Explosion Radius": "120",
+      "Flight Time": "12s",
+      "Cooldown": "120s",
+      "Size": "12x12",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_130828157650348.png",
+    "rarity": "Mythic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "General's Base",
+    "stats": {
+      "Cost": "$10,000,000",
+      "Build Time": "1.5h",
+      "Military Slots": "5",
+      "Units Per Spawn": "2",
+      "Spawn Time": "10s",
+      "Size": "9x9",
+      "Strength": "2,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_110353354364541.png",
+    "rarity": "Mythic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Air Base",
+    "stats": {
+      "Cost": "$50,000,000",
+      "Build Time": "1.5h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "10x10",
+      "Strength": "3,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_88592599695298.png",
+    "rarity": "Mythic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Artillery Depot",
+    "stats": {
+      "Cost": "$250,000,000",
+      "Build Time": "2h 3m 20s",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "10x10",
+      "Strength": "5,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_114635006449451.png",
+    "rarity": "Mythic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Laser Drone Hive",
+    "stats": {
+      "Cost": "$1,000,000,000",
+      "Build Time": "6h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "14s",
+      "Size": "14x10",
+      "Strength": "5,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_118718415807661.png",
+    "rarity": "Mythic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Prototype Helipad",
+    "stats": {
+      "Cost": "Invasion Case Only",
+      "Build Time": "12h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "12s",
+      "Size": "11.5x10",
+      "Strength": "4,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_104310338479622.png",
+    "rarity": "Mythic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Pentagon",
+    "stats": {
+      "Cost": "Veteran Case Only",
+      "Build Time": "1.5h",
+      "Military Slots": "3",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "15x15",
+      "Strength": "15,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_80003867841607.png",
+    "rarity": "Secret",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Rocket Bunker",
+    "stats": {
+      "Cost": "$5,000,000,000",
+      "Build Time": "24h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "12x12",
+      "Strength": "7,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_99472566802315.png",
+    "rarity": "Secret",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Mech Station",
+    "stats": {
+      "Cost": "$25,000,000,000",
+      "Build Time": "48h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "12x12",
+      "Strength": "12,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_112049077306667.png",
+    "rarity": "Secret",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Spider Base",
+    "stats": {
+      "Cost": "$75,000,000,000",
+      "Build Time": "72h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "18x12",
+      "Strength": "20,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_97485025503257.png",
+    "rarity": "Secret",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Sci-Fi Tank Hangar",
+    "stats": {
+      "Cost": "Prototype Case Only",
+      "Build Time": "48h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "10x10",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_132316861638328.png",
+    "rarity": "Secret",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Prototype Citadel",
+    "stats": {
+      "Cost": "Invasion Case Only",
+      "Build Time": "24h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "12s",
+      "Size": "11.5x11.5",
+      "Strength": "10,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_132895126269763.png",
+    "rarity": "Secret",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Military Cloner",
+    "stats": {
+      "Cost": "Classified Case Only",
+      "Build Time": "12h",
+      "Military Slots": "5",
+      "Units Per Spawn": "5",
+      "Spawn Time": "10s",
+      "Size": "22x15",
+      "Strength": "1,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_110673189641938.png",
+    "rarity": "Secret",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Air Fortress",
+    "stats": {
+      "Cost": "$150,000,000,000",
+      "Build Time": "72h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "20x13",
+      "Strength": "25,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_107421871714250.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Nuclear Warhead",
+    "stats": {
+      "Cost": "Nuclear Case Only",
+      "Build Time": "1h",
+      "Damage": "1,000",
+      "Explosion Radius": "100",
+      "Flight Time": "10s",
+      "Cooldown": "120s",
+      "Size": "16x16",
+      "Strength": "2,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_75488708826240.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Plasma Rocket",
+    "stats": {
+      "Cost": "$250,000,000,000",
+      "Build Time": "72h",
+      "Damage": "1,750",
+      "Explosion Radius": "100",
+      "Flight Time": "10s",
+      "Cooldown": "90s",
+      "Size": "12x12",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_103761039768687.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Plasma Hangar",
+    "stats": {
+      "Cost": "$500,000,000,000",
+      "Build Time": "96h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "16x16",
+      "Strength": "30K"
+    },
+    "category": "Military",
+    "image": "roblox_asset_80752462349244.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Titan Assembly",
+    "stats": {
+      "Cost": "Titan Case Only",
+      "Build Time": "30h",
+      "Max Amount": "3",
+      "Titan Cooldown": "600s",
+      "Kills Per Titan": "200",
+      "Skip Cooldown": "100 Gems",
+      "Size": "15x15",
+      "Strength": "20,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_114895447461561.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Siege Artillery",
+    "stats": {
+      "Cost": "Titan Case Only",
+      "Build Time": "30h",
+      "Max Amount": "3",
+      "Barrage Count": "9",
+      "Damage": "600",
+      "Explosion Radius": "60",
+      "Flight Time": "3s",
+      "Scatter Radius": "40",
+      "Cooldown": "270s",
+      "Skip Cooldown": "50 Gems",
+      "Size": "16x18",
+      "Strength": "3,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_138530354067179.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Nuke Cannon",
+    "stats": {
+      "Cost": "Doomsday Chest Only",
+      "Build Time": "36h",
+      "Max Amount": "3",
+      "Damage": "4,000",
+      "Explosion Radius": "120",
+      "Flight Time": "4s",
+      "Cooldown": "180s",
+      "Skip Cooldown": "50 Gems",
+      "Size": "16x16",
+      "Strength": "2,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_123934321085855.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Tank Carrier Hangar",
+    "stats": {
+      "Cost": "Doomsday Chest Only",
+      "Build Time": "48h",
+      "Military Slots": "2",
+      "Max Amount": "3",
+      "Units Per Spawn": "1",
+      "Ground Spawn Time": "15s",
+      "Carrier Spawn Time": "300s",
+      "Skip Cooldown": "100 Gems",
+      "Size": "21x21",
+      "Strength": "25,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_122412940513629.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Titan Replicator",
+    "stats": {
+      "Cost": "Chaos Chest Only",
+      "Build Time": "48h",
+      "Military Slots": "3",
+      "Units Per Spawn": "3",
+      "Spawn Time": "10s",
+      "Scale Multiplier": "1.25x",
+      "Health Multiplier": "+25%",
+      "Size": "14x10",
+      "Strength": "25,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_77087414502249.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Drone Carrier Hangar",
+    "stats": {
+      "Cost": "Chaos Chest Only",
+      "Build Time": "48h",
+      "Max Amount": "3",
+      "Carrier Spawn Time": "300s",
+      "Skip Cooldown": "100 Gems",
+      "Size": "22x15",
+      "Strength": "30,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_77357395485883.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Drone Control Center",
+    "stats": {
+      "Cost": "Chaos Chest Only",
+      "Build Time": "30h",
+      "Swarm Count": "12",
+      "Damage Per Drone": "500",
+      "Total Damage": "6,000",
+      "Explosion Radius": "35",
+      "Scatter Radius": "45",
+      "Flight Time": "3.2s",
+      "Cooldown": "240s",
+      "Skip Cooldown": "60 Gems",
+      "Max Amount": "3",
+      "Size": "14x14",
+      "Strength": "2,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_72488783980703.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Drone Communication Center",
+    "stats": {
+      "Cost": "Battlepass Only",
+      "Build Time": "48h",
+      "Reinforcements": "8 Drones",
+      "Cooldown": "600s",
+      "Skip Cooldown": "100 Gems",
+      "Max Amount": "2",
+      "Size": "14x10",
+      "Strength": "25,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_108625101011257.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Aircraft Communication Center",
+    "stats": {
+      "Cost": "Battlepass Only",
+      "Build Time": "48h",
+      "Targets": "4 Highest HP Enemies",
+      "Damage Per Strike": "10,000",
+      "Pass Damage": "5,000",
+      "Explosion Radius": "45",
+      "Cooldown": "600s",
+      "Skip Cooldown": "200 Gems",
+      "Max Amount": "2",
+      "Size": "14x14",
+      "Strength": "25,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_117730083153423.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Military Cloner V2",
+    "stats": {
+      "Cost": "Elite Robot Boss Case Only",
+      "Build Time": "48h",
+      "Military Slots": "3",
+      "Units Per Spawn": "3",
+      "Spawn Time": "10s",
+      "Size": "14x10",
+      "Strength": "1,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_71274491295105.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "EMP Cannon",
+    "stats": {
+      "Cost": "1,500 Gems",
+      "Build Time": "30m",
+      "Max Amount": "3",
+      "Damage": "800",
+      "Debuff Duration": "60–300s",
+      "Cooldown": "180s",
+      "Skip Cooldown": "50 Gems",
+      "Size": "9x9",
+      "Strength": "1,200"
+    },
+    "category": "Military",
+    "image": "roblox_asset_93821625088877.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Orbital Strike",
+    "stats": {
+      "Cost": "Classified Case Only",
+      "Build Time": "24h",
+      "Max Amount": "3",
+      "Damage": "2,500",
+      "Cooldown": "210s",
+      "Skip Cooldown": "50 Gems",
+      "Size": "22x16",
+      "Strength": "1,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_123920718341246.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Titan Construction Yard",
+    "stats": {
+      "Cost": "1,000 Gems",
+      "Build Time": "24h",
+      "Max Amount": "3",
+      "Turret Build Time": "180s",
+      "Max Active Turrets": "1",
+      "Deploy Cooldown": "300s",
+      "Deploy Skip": "50 Gems",
+      "Turret Skip": "75 Gems",
+      "Size": "12x12",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_117161151014343.png",
+    "rarity": "Divine",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "War Machine Facility",
+    "stats": {
+      "Cost": "$5,000,000,000,000",
+      "Build Time": "96h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "18x11",
+      "Strength": "50,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_140604066745098.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Communication Center",
+    "stats": {
+      "Cost": "$2,500,000,000",
+      "Build Time": "48h",
+      "Cooldown": "600s",
+      "Skip Cooldown": "250 Gems",
+      "Size": "10x8",
+      "Strength": "25,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_92038509948580.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Teleport Center",
+    "stats": {
+      "Cost": "1,500 Gems",
+      "Build Time": "30m",
+      "Max Amount": "3",
+      "Teleport Cooldown": "180s",
+      "Skip Cooldown": "50 Gems",
+      "Size": "16x7.3",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_122268969789165.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Armaggedon Mortar",
+    "stats": {
+      "Cost": "$50,000,000,000",
+      "Build Time": "48h",
+      "Max Amount": "3",
+      "Fire Cooldown": "135s",
+      "Explosion Damage": "3,500",
+      "Explosion Radius": "130",
+      "Flight Time": "4s",
+      "Size": "16x16",
+      "Strength": "3,500",
+      "RAP": "800,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_127846827905356.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Titan Carrier Hangar",
+    "stats": {
+      "Cost": "$50,000,000,000",
+      "Build Time": "48h",
+      "Military Slots": "2",
+      "Max Amount": "3",
+      "Units Per Spawn": "1",
+      "Ground Spawn Time": "15s",
+      "Carrier Spawn Time": "300s",
+      "Skip Cooldown": "100 Gems",
+      "Size": "12x12",
+      "Strength": "25,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_101214298839304.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Reinforcements Hub",
+    "stats": {
+      "Cost": "$2,500,000,000",
+      "Build Time": "48h",
+      "Cooldown": "600s",
+      "Skip Cooldown": "250 Gems",
+      "Size": "6x6",
+      "Strength": "30,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_104475825983057.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Plane Carrier Hangar",
+    "stats": {
+      "Cost": "$3,000,000,000",
+      "Build Time": "48h",
+      "Max Amount": "3",
+      "Spawn Time": "300s",
+      "Skip Cooldown": "100 R$",
+      "Shop Type": "Military",
+      "Size": "16x16",
+      "Strength": "35,000",
+      "RAP": "800,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_90201970500757.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Void Colossus Facility",
+    "stats": {
+      "Cost": "$5,000,000",
+      "Build Time": "30h",
+      "Max Amount": "3",
+      "Kills Per Titan": "200",
+      "Titan Cooldown": "600s",
+      "Skip Cooldown": "100 Gems",
+      "Size": "12x12",
+      "Strength": "25,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_90945064617291.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Pumpkin Boss Facility",
+    "stats": {
+      "Cost": "Null Chest Only",
+      "Build Time": "48h",
+      "Max Amount": "3",
+      "Titan Cooldown": "600s",
+      "Skip Cooldown": "100 Gems",
+      "Strength": "30,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_108055119153488.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Fusion Tank Hangar",
+    "stats": {
+      "Cost": "$100,000,000,000,000",
+      "Build Time": "432,000s (5 days)",
+      "Military Slots": "2",
+      "Spawn Time": "10s",
+      "Size": "16 x 12 studs",
+      "Strength": "75,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_105411078963410.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Apocalypse Mega Cannon Hangar",
+    "stats": {
+      "Cost": "$10,000,000,000",
+      "Build Time": "172,800s (2 days)",
+      "Military Slots": "TBD",
+      "Spawn Time": "600s (10 min)",
+      "Max Amount": "3",
+      "Size": "TBD",
+      "Strength": "40,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_135309508340952.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Apocalypse Reinforcements Center",
+    "stats": {
+      "Cost": "$5,000,000,000",
+      "Build Time": "172,800s (2 days)",
+      "Fire Cooldown": "600s (10 min)",
+      "Max Amount": "TBD",
+      "Size": "TBD",
+      "Strength": "40,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_73022899114020.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Apocalypse Construction Yard",
+    "stats": {
+      "Cost": "$100,000,000",
+      "Build Time": "43,200s (12 hours)",
+      "Max Amount": "3",
+      "Wagon Spawn Interval": "90s",
+      "Size": "TBD",
+      "Strength": "TBD"
+    },
+    "category": "Military",
+    "image": "roblox_asset_81593324213044.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Garrison",
+    "stats": {
+      "Cost": "250 Anomaly Essence",
+      "Build Time": "30m",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "8x8",
+      "Strength": "15,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_84696390231745.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Tank Hangar",
+    "stats": {
+      "Cost": "1,500 Anomaly Essence",
+      "Build Time": "1h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "10x10",
+      "Strength": "8,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_82308834679933.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Rocket Launcher",
+    "stats": {
+      "Cost": "7,500 Anomaly Essence",
+      "Build Time": "3h",
+      "Military Slots": "0",
+      "Explosion Damage": "450–650",
+      "Explosion Radius": "11",
+      "Impact Spread": "1–22",
+      "Flight Time": "10s",
+      "Fire Cooldown": "90s",
+      "Rockets Fired": "8",
+      "Size": "12x12",
+      "Strength": "7,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_117889209312476.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Elite Anomaly Hangar",
+    "stats": {
+      "Cost": "20,000 Anomaly Essence",
+      "Build Time": "12h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "10x8",
+      "Strength": "28,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_112224124639157.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Helipad",
+    "stats": {
+      "Cost": "25,000 Anomaly Essence",
+      "Build Time": "24h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "10x10",
+      "Strength": "32,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_92494198378803.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Orbital Cannon",
+    "stats": {
+      "Cost": "175,000 Anomaly Essence",
+      "Build Time": "36h",
+      "Military Slots": "0",
+      "Explosion Damage": "1,250",
+      "Explosion Radius": "50",
+      "Fire Cooldown": "135s",
+      "Max Placed": "3",
+      "Size": "10x10",
+      "Strength": "3,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_71379433071638.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Mech Titan Factory",
+    "stats": {
+      "Cost": "750,000 Anomaly Essence",
+      "Build Time": "48h",
+      "Military Slots": "0",
+      "Max Placed": "3",
+      "Spawn Cooldown": "10m",
+      "Skip Cooldown": "100 Gems",
+      "Size": "14x10",
+      "Strength": "18,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_89558166224031.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Anomaly Rocket Hangar",
+    "stats": {
+      "Cost": "250,000 Anomaly Essence",
+      "Build Time": "36h",
+      "Max Amount": "5",
+      "Spawn Time": "10s",
+      "Military Slots": "2",
+      "Strength": "30,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_71263237800204.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Super Tank Hangar",
+    "stats": {
+      "Cost": "90,000 Anomaly Essence",
+      "Build Time": "24h",
+      "Max Amount": "1",
+      "Spawn Time": "10s",
+      "Military Slots": "2",
+      "Strength": "26,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_134166459812857.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Halloween Spider Base",
+    "stats": {
+      "Cost": "2,500,000 Anomaly Essence",
+      "Build Time": "48h",
+      "Max Amount": "3",
+      "Titan Cooldown": "600s",
+      "Skip Cooldown": "100 Gems",
+      "Strength": "20,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_102735093050905.png",
+    "rarity": "Titan",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Alien Communication Center",
+    "stats": {
+      "Cost": "Alien Case Chest Only",
+      "Build Time": "24h",
+      "Max Amount": "2",
+      "Cooldown": "600s",
+      "Skip Cooldown": "50 Gems",
+      "Size": "8.8x8.8",
+      "Strength": "8,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_136361124694483.png",
+    "rarity": "Cosmic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Alien Garrison",
+    "stats": {
+      "Cost": "100 Alien Cores",
+      "Build Time": "3h",
+      "Military Slots": "3",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "8x8",
+      "Strength": "1,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_113946688419632.png",
+    "rarity": "Cosmic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Alien Hangar",
+    "stats": {
+      "Cost": "1,000 Alien Cores",
+      "Build Time": "6h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "12x14",
+      "Strength": "3,500"
+    },
+    "category": "Military",
+    "image": "roblox_asset_82678021864818.png",
+    "rarity": "Cosmic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Alien Starport",
+    "stats": {
+      "Cost": "4,000 Alien Cores",
+      "Build Time": "12h",
+      "Military Slots": "2",
+      "Units Per Spawn": "1",
+      "Spawn Time": "10s",
+      "Size": "8x8",
+      "Strength": "4,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_111237782056752.png",
+    "rarity": "Cosmic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Alien Hive",
+    "stats": {
+      "Cost": "75,000 Alien Cores",
+      "Build Time": "30h",
+      "Military Slots": "1",
+      "Units Per Spawn": "1",
+      "Spawn Time": "600s",
+      "Max Amount": "2",
+      "Skip Cooldown": "100 Gems",
+      "Size": "18x18",
+      "Strength": "10,000"
+    },
+    "category": "Military",
+    "image": "roblox_asset_131823782825804.png",
+    "rarity": "Cosmic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Planet Destroyer",
+    "stats": {
+      "Cost": "40,000 Alien Cores",
+      "Build Time": "24h",
+      "Damage": "1,750",
+      "Cooldown": "180s",
+      "Skip Cooldown": "50 Gems",
+      "Max Amount": "3",
+      "Size": "24.8x19.8",
+      "Strength": "1,400"
+    },
+    "category": "Military",
+    "image": "roblox_asset_96623344224035.png",
+    "rarity": "Cosmic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Alien Construction Yard",
+    "stats": {
+      "Cost": "Alien Case Chest Only",
+      "Build Time": "12h",
+      "Max Amount": "3",
+      "Wagon Spawn Interval": "90s",
+      "Launcher Build Time": "120s",
+      "Max Active Launchers": "1",
+      "Rockets Fired": "9",
+      "Rocket Damage": "600",
+      "Explosion Radius": "18",
+      "Flight Time": "6s",
+      "Rocket Fire Interval": "30s",
+      "Deploy Cooldown": "300s",
+      "Deploy Skip": "75 Gems",
+      "Launcher Skip": "75 Gems",
+      "Size": "12x12",
+      "Strength": "—"
+    },
+    "category": "Military",
+    "image": "roblox_asset_123830419598640.png",
+    "rarity": "Cosmic",
+    "source": "958_Module_BuildingData_Military.txt"
+  },
+  {
+    "name": "Grass",
+    "stats": {
+      "Cost": "$200",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "20",
+      "Resell": "$20",
+      "Type": "Cosmetic"
+    },
+    "category": "Special",
+    "image": "roblox_asset_78090010148222.png",
+    "rarity": "Common",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Road",
+    "stats": {
+      "Cost": "$300",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "20",
+      "Resell": "$30",
+      "Type": "Path"
+    },
+    "category": "Special",
+    "image": "roblox_asset_72233054680368.png",
+    "rarity": "Common",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Rocks",
+    "stats": {
+      "Cost": "$400",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "20",
+      "Resell": "$40",
+      "Type": "Cosmetic"
+    },
+    "category": "Special",
+    "image": "roblox_asset_87595835809037.png",
+    "rarity": "Common",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Striped Road",
+    "stats": {
+      "Cost": "$500",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "20",
+      "Resell": "$50",
+      "Type": "Path"
+    },
+    "category": "Special",
+    "image": "roblox_asset_74867843690527.png",
+    "rarity": "Common",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Sidewalk",
+    "stats": {
+      "Cost": "$600",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "20",
+      "Resell": "$60",
+      "Type": "Path"
+    },
+    "category": "Special",
+    "image": "roblox_asset_131733023373786.png",
+    "rarity": "Common",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Road Curve",
+    "stats": {
+      "Cost": "$750",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "20",
+      "Resell": "$75",
+      "Type": "Path"
+    },
+    "category": "Special",
+    "image": "roblox_asset_121442898903346.png",
+    "rarity": "Common",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Water",
+    "stats": {
+      "Cost": "$900",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "20",
+      "Resell": "$90",
+      "Type": "Cosmetic"
+    },
+    "category": "Special",
+    "image": "roblox_asset_70385727612647.png",
+    "rarity": "Common",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Street Lamp",
+    "stats": {
+      "Cost": "$1,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "75%",
+      "Max": "4",
+      "Resell": "$100",
+      "Type": "Lighting"
+    },
+    "category": "Special",
+    "image": "roblox_asset_92690560069943.png",
+    "rarity": "Uncommon",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Pine Tree",
+    "stats": {
+      "Cost": "$1,300",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "15",
+      "Resell": "$130",
+      "Type": "Nature"
+    },
+    "category": "Special",
+    "image": "roblox_asset_110631798949594.png",
+    "rarity": "Uncommon",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Lamp",
+    "stats": {
+      "Cost": "$1,700",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "75%",
+      "Max": "4",
+      "Resell": "$170",
+      "Type": "Lighting"
+    },
+    "category": "Special",
+    "image": "roblox_asset_110735109622546.png",
+    "rarity": "Uncommon",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Wall",
+    "stats": {
+      "Cost": "$2,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "10",
+      "Resell": "$200",
+      "Type": "Wall"
+    },
+    "category": "Special",
+    "image": "roblox_asset_109939998392898.png",
+    "rarity": "Uncommon",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Tree",
+    "stats": {
+      "Cost": "$2,500",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "15",
+      "Resell": "$250",
+      "Type": "Nature"
+    },
+    "category": "Special",
+    "image": "roblox_asset_111597815458402.png",
+    "rarity": "Uncommon",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Workshop",
+    "stats": {
+      "Cost": "$10,000",
+      "Build Time": "15s",
+      "Obtainable": "🛒 Shop",
+      "Chance": "50%",
+      "Max": "1",
+      "Resell": "$1,000",
+      "Civilian Slots": "1",
+      "Effect": "+1 Builder"
+    },
+    "category": "Special",
+    "image": "roblox_asset_73614440740142.png",
+    "rarity": "Rare",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Storage Center",
+    "stats": {
+      "Cost": "$50,000",
+      "Build Time": "3m",
+      "Obtainable": "🛒 Shop",
+      "Chance": "50%",
+      "Max": "1",
+      "Resell": "$5,000",
+      "Radius": "10",
+      "Storage Limit": "5,000",
+      "Effect": "Auto-collects nearby production"
+    },
+    "category": "Special",
+    "image": "roblox_asset_86423600816369.png",
+    "rarity": "Rare",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Car",
+    "stats": {
+      "Cost": "$3,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "No limit",
+      "Resell": "$300",
+      "Type": "Road"
+    },
+    "category": "Special",
+    "image": "Car.png",
+    "rarity": "Rare",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Flowers",
+    "stats": {
+      "Cost": "$4,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "50%",
+      "Max": "No limit",
+      "Resell": "$400",
+      "Type": "Nature"
+    },
+    "category": "Special",
+    "image": "Flowers.png",
+    "rarity": "Rare",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Empty Parking",
+    "stats": {
+      "Cost": "$5,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "No limit",
+      "Resell": "$500",
+      "Type": "Road"
+    },
+    "category": "Special",
+    "image": "Empty Parking.png",
+    "rarity": "Rare",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Full Parking",
+    "stats": {
+      "Cost": "$5,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "No limit",
+      "Resell": "$500",
+      "Type": "Road"
+    },
+    "category": "Special",
+    "image": "Full Parking.png",
+    "rarity": "Rare",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Bench",
+    "stats": {
+      "Cost": "$6,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "50%",
+      "Max": "No limit",
+      "Resell": "$600",
+      "Type": "Sitting"
+    },
+    "category": "Special",
+    "image": "Bench.png",
+    "rarity": "Rare",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Traffic Lights",
+    "stats": {
+      "Cost": "$7,500",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "No limit",
+      "Resell": "$750",
+      "Type": "Lights"
+    },
+    "category": "Special",
+    "image": "Traffic Lights.png",
+    "rarity": "Rare",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Soldier Statue",
+    "stats": {
+      "Cost": "$100,000",
+      "Build Time": "8m",
+      "Obtainable": "🛒 Shop",
+      "Chance": "50%",
+      "Max": "1",
+      "Resell": "$10,000",
+      "Radius": "15",
+      "Effect": "+20% Military Unit Damage"
+    },
+    "category": "Special",
+    "image": "roblox_asset_91179964089325.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Worker Statue",
+    "stats": {
+      "Cost": "$100,000",
+      "Build Time": "8m",
+      "Obtainable": "🛒 Shop",
+      "Chance": "50%",
+      "Max": "1",
+      "Resell": "$10,000",
+      "Radius": "10",
+      "Effect": "+10% Worker Speed"
+    },
+    "category": "Special",
+    "image": "roblox_asset_76846825592036.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Worker Statue V2",
+    "stats": {
+      "Cost": "KOTH Rewards Only",
+      "Build Time": "8m",
+      "Obtainable": "📦 KOTH Rewards",
+      "Chance": "5%",
+      "Max": "—",
+      "Resell": "$10,000",
+      "Radius": "20",
+      "Effect": "+20% Worker Speed"
+    },
+    "category": "Special",
+    "image": "roblox_asset_100104057037600.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Tank Statue",
+    "stats": {
+      "Cost": "$50,000,000",
+      "Build Time": "1,800s (30m)",
+      "Radius": "15",
+      "Vehicle HP Boost": "+10%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_92960347443435.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Helicopter Statue",
+    "stats": {
+      "Cost": "$50,000,000",
+      "Build Time": "1,800s (30m)",
+      "Radius": "15",
+      "Helicopter HP Boost": "+10%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_98154477785262.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Fountain",
+    "stats": {
+      "Cost": "$10,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "25%",
+      "Max": "No limit",
+      "Resell": "$1,000",
+      "Type": "Liquids"
+    },
+    "category": "Special",
+    "image": "Fountain.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Saluting Statue",
+    "stats": {},
+    "category": "Special",
+    "image": "Saluting Statue.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Cross Intersection",
+    "stats": {
+      "Cost": "$15,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "70%",
+      "Max": "No limit",
+      "Resell": "$1,500",
+      "Type": "Road"
+    },
+    "category": "Special",
+    "image": "Cross Intersection.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "T-Intersection",
+    "stats": {
+      "Cost": "$17,500",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "70%",
+      "Max": "No limit",
+      "Resell": "$1,750",
+      "Type": "Road"
+    },
+    "category": "Special",
+    "image": "T-Intersection.png",
+    "rarity": "Epic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Statue",
+    "stats": {
+      "Cost": "$20,000",
+      "Build Time": "Instant",
+      "Worker Speed Boost": "+30%",
+      "Attack Boost": "+20%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_112043665332324.png",
+    "rarity": "Legendary",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Clans Hub",
+    "stats": {
+      "Cost": "$250,000",
+      "Build Time": "1h",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "1",
+      "Resell": "$25,000"
+    },
+    "category": "Special",
+    "image": "roblox_asset_95570440423333.png",
+    "rarity": "Legendary",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "General Residence",
+    "stats": {
+      "Cost": "$1,000,000",
+      "Build Time": "30m",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "1",
+      "Resell": "$100,000"
+    },
+    "category": "Special",
+    "image": "roblox_asset_73006617296105.png",
+    "rarity": "Legendary",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Shopping Center",
+    "stats": {
+      "Cost": "$5,000,000",
+      "Build Time": "30m",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "1",
+      "Resell": "$500,000"
+    },
+    "category": "Special",
+    "image": "roblox_asset_120911940016567.png",
+    "rarity": "Legendary",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Manager Statue",
+    "stats": {
+      "Cost": "$25,000,000",
+      "Build Time": "3,600s (1h)",
+      "Radius": "15",
+      "Worker Speed Boost": "+25%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_110953621334486.png",
+    "rarity": "Legendary",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Minigun Statue",
+    "stats": {
+      "Cost": "$250,000",
+      "Build Time": "480s (8m)",
+      "Radius": "15",
+      "Damage & HP Boost": "+35% / +35%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_111144577733329.png",
+    "rarity": "Legendary",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Roundabout",
+    "stats": {
+      "Cost": "$25,000",
+      "Build Time": "Instant",
+      "Obtainable": "🛒 Shop",
+      "Chance": "50%",
+      "Max": "No limit",
+      "Resell": "$2,500",
+      "Type": "Road"
+    },
+    "category": "Special",
+    "image": "Roundabout.png",
+    "rarity": "Legendary",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Builder Control",
+    "stats": {
+      "Cost": "$25,000,000",
+      "Build Time": "24h",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "1",
+      "Resell": "$2,500,000"
+    },
+    "category": "Special",
+    "image": "roblox_asset_103300428598062.png",
+    "rarity": "Mythic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Command Center",
+    "stats": {
+      "Cost": "$10,000,000",
+      "Build Time": "24h",
+      "Obtainable": "🛒 Shop",
+      "Chance": "100%",
+      "Max": "1",
+      "Resell": "$1,000,000"
+    },
+    "category": "Special",
+    "image": "roblox_asset_104803177363280.png",
+    "rarity": "Mythic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Drone Research Station",
+    "stats": {
+      "Cost": "$500,000,000",
+      "Build Time": "12h",
+      "Radius": "25",
+      "Scan Interval": "60s"
+    },
+    "category": "Special",
+    "image": "roblox_asset_109227867325849.png",
+    "rarity": "Secret",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Drone Hub",
+    "stats": {
+      "Cost": "Battlepass Only",
+      "Build Time": "6h",
+      "Obtainable": "🎟️ Battlepass",
+      "Max": "—",
+      "Resell": "—",
+      "Ticket Capacity": "50",
+      "Ticket Interval": "60s",
+      "Resource Capacity": "5,000",
+      "Resource Interval": "60s",
+      "Resource Percent": "10%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_99595950978550.png",
+    "rarity": "Mythic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Colossus Workshop",
+    "stats": {
+      "Cost": "Void Crate Only",
+      "Build Time": "4h",
+      "Civilian Slots": "1",
+      "Build Speed": "6x"
+    },
+    "category": "Special",
+    "image": "roblox_asset_129347930203899.png",
+    "rarity": "Secret",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Anomaly Laboratory",
+    "stats": {
+      "Cost": "$1,000,000",
+      "Build Time": "12h",
+      "Radius": "25",
+      "Scan Interval": "60s",
+      "Supercharge Chance": "+25%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_138830147050474.png",
+    "rarity": "Titan",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Super Worker Statue",
+    "stats": {},
+    "category": "Special",
+    "image": "roblox_asset_98309345751783.png",
+    "rarity": "Titan",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Titan Workshop",
+    "stats": {
+      "Cost": "Titan Crate Only",
+      "Build Time": "4h",
+      "Civilian Slots": "1",
+      "Build Speed": "4x"
+    },
+    "category": "Special",
+    "image": "roblox_asset_72633806471359.png",
+    "rarity": "Divine",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Anomaly Builder Workshop",
+    "stats": {
+      "Cost": "Null Chest Only",
+      "Build Time": "48h",
+      "Civilian Slots": "1",
+      "Build Speed": "7x"
+    },
+    "category": "Special",
+    "image": "roblox_asset_92206401429617.png",
+    "rarity": "Divine",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "UFO Research Lab",
+    "stats": {
+      "Cost": "$15,000,000",
+      "Build Time": "12h",
+      "Radius": "25",
+      "Scan Interval": "60s"
+    },
+    "category": "Special",
+    "image": "roblox_asset_79529508881751.png",
+    "rarity": "Cosmic",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Halloween Statue",
+    "stats": {
+      "Cost": "Pumpkin Hunt Reward",
+      "Build Time": "7,200s (2h)",
+      "Radius": "20",
+      "Mutation Chance": "+25%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_108019269118377.png",
+    "rarity": "Event",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Silver Halloween Statue",
+    "stats": {
+      "Cost": "Pumpkin Hunt Reward",
+      "Build Time": "14,400s (4h)",
+      "Radius": "20",
+      "Mutation Chance": "+100%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_133520557486801.png",
+    "rarity": "Event",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Golden Halloween Statue",
+    "stats": {
+      "Cost": "Pumpkin Hunt Reward",
+      "Build Time": "28,800s (8h)",
+      "Radius": "20",
+      "Mutation Chance": "+200%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_114690244364239.png",
+    "rarity": "Event",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Silver Pumpkin Boss Statue",
+    "stats": {
+      "Cost": "Event Reward",
+      "Build Time": "14,400s (4h)",
+      "Radius": "14",
+      "Damage & HP Boost": "+20% / +20%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_109918036342803.png",
+    "rarity": "Event",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Golden Pumpkin Boss Statue",
+    "stats": {
+      "Cost": "Event Reward",
+      "Build Time": "28,800s (8h)",
+      "Radius": "14",
+      "Damage & HP Boost": "+40% / +40%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_76442956449984.png",
+    "rarity": "Event",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Alien Statue",
+    "stats": {
+      "Cost": "250 Alien Cores",
+      "Build Time": "7,200s (2h)",
+      "Radius": "40",
+      "Mutation Chance": "+50%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_106910130084932.png",
+    "rarity": "Event",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Statue Of Snow",
+    "stats": {
+      "Type": "Decor",
+      "Cost": "Advent Calendar Day 6 Reward",
+      "Radius": "20",
+      "Mutation Chance": "+25%"
+    },
+    "category": "Special",
+    "image": "roblox_asset_84031367512472.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Christmas Tank",
+    "stats": {
+      "Snowflake Cost": "750",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_136276930379170.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Snow",
+    "stats": {
+      "Snowflake Cost": "5",
+      "Cash Price": "1,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_100012334745791.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Ice",
+    "stats": {
+      "Snowflake Cost": "5",
+      "Cash Price": "1,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_104061139598248.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Candy Cane",
+    "stats": {
+      "Snowflake Cost": "25",
+      "Cash Price": "5,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_92973468035849.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Soldier Snowman",
+    "stats": {
+      "Snowflake Cost": "75",
+      "Cash Price": "15,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_110805232479103.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Christmas Tree",
+    "stats": {
+      "Snowflake Cost": "125",
+      "Cash Price": "25,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_128104098233451.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Christmas Booth",
+    "stats": {
+      "Snowflake Cost": "250",
+      "Cash Price": "50,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_71398490716032.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Winter Gate",
+    "stats": {
+      "Snowflake Cost": "500",
+      "Cash Price": "100,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_78327088043577.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Winter Wall",
+    "stats": {
+      "Snowflake Cost": "50",
+      "Cash Price": "10,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_133533875436759.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Winter Corner Wall",
+    "stats": {
+      "Snowflake Cost": "50",
+      "Cash Price": "10,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_114636749367102.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Snowy Tree",
+    "stats": {
+      "Snowflake Cost": "45",
+      "Cash Price": "9,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_78423548721644.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Snowy Pine Tree",
+    "stats": {
+      "Snowflake Cost": "35",
+      "Cash Price": "7,000",
+      "Build Time": "Instant"
+    },
+    "category": "Special",
+    "image": "roblox_asset_90107771364079.png",
+    "rarity": "Winter",
+    "source": "959_Module_BuildingData_Special.txt"
+  },
+  {
+    "name": "Fireworks Barrel",
+    "stats": {
+      "Cost": "10 Gems",
+      "Build Time": "Instant",
+      "Resell": "$30,000",
+      "Effect": "Fireworks",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_136011185636267.png",
+    "rarity": "Rare",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Flag Pole",
+    "stats": {
+      "Cost": "25 Gems",
+      "Build Time": "Instant",
+      "Resell": "$20,000",
+      "Effect": "Displays Flag",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_126105343215730.png",
+    "rarity": "Rare",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Gem Mine",
+    "stats": {
+      "Base Cost": "220 Gems",
+      "Build Time": "8m",
+      "Resell": "$10,000,000",
+      "Output": "Gems",
+      "Production": "+4 / 30m",
+      "Capacity": "20",
+      "Civilian Slots": "4",
+      "Price Limit": "5,000 Gems",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_111647953939345.png",
+    "rarity": "Epic",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Big Magnet",
+    "stats": {
+      "Cost": "75 Gems",
+      "Build Time": "3h",
+      "Resell": "$50,000",
+      "Radius": "25",
+      "Storage Limit": "10,000",
+      "Effect": "2x Storage Capacity",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_96181544540709.png",
+    "rarity": "Epic",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Reflector",
+    "stats": {
+      "Cost": "35 Gems",
+      "Build Time": "Instant",
+      "Resell": "$10,000",
+      "Effect": "Searchlight",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_117104377862419.png",
+    "rarity": "Epic",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Billboard",
+    "stats": {
+      "Cost": "40 Gems",
+      "Build Time": "Instant",
+      "Resell": "$10,000",
+      "Effect": "Random Image",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_75628442663486.png",
+    "rarity": "Epic",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Ferris Wheel",
+    "stats": {
+      "Cost": "50 Gems",
+      "Build Time": "Instant",
+      "Resell": "$30,000",
+      "Effect": "Animated Decoration",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_135828504103181.png",
+    "rarity": "Epic",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Research Booster",
+    "stats": {
+      "Cost": "125 Gems",
+      "Build Time": "6h",
+      "Resell": "$10,000,000",
+      "Civilian Slots": "4",
+      "Boost": "+4% per civilian",
+      "Max Boost": "36%",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_115599442935050.png",
+    "rarity": "Legendary",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Transport Pad",
+    "stats": {
+      "Cost": "180 Gems",
+      "Build Time": "1h",
+      "Resell": "$1,000,000",
+      "Transport Rate": "24 Resources",
+      "Gem Chance": "1% (Base)",
+      "Lucky Trader": "1.25%",
+      "Cargo Fortune": "1.75%",
+      "Requires": "Alliance",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_101852770636020.png",
+    "rarity": "Legendary",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Player Statue",
+    "stats": {
+      "Cost": "100 Gems",
+      "Build Time": "Instant",
+      "Resell": "N/A",
+      "Effect": "Custom Player Statue",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_112043665332324.png",
+    "rarity": "Legendary",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Logistics Center",
+    "stats": {
+      "Cost": "300 Gems",
+      "Build Time": "12h",
+      "Resell": "$200,000",
+      "Radius": "30",
+      "Storage Limit": "20,000",
+      "Effect": "4x Storage Capacity",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_130533208582988.png",
+    "rarity": "Mythic",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Construction Yard",
+    "stats": {
+      "1st Cost": "300 Gems",
+      "Build Time": "12h",
+      "2nd Cost": "1,000 Gems",
+      "3rd Cost": "2,500 Gems",
+      "Resell": "$5,000,000",
+      "Effect": "Territory Defense",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_98957687918990.png",
+    "rarity": "Mythic",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  },
+  {
+    "name": "Upgraded Workshop",
+    "stats": {
+      "1st Cost": "500 Gems",
+      "Build Time": "4h",
+      "2nd Cost": "1,000 Gems",
+      "3rd Cost": "2,500 Gems",
+      "4th Cost": "4,000 Gems",
+      "5th Cost": "5,000 Gems",
+      "6th Cost": "10,000 Gems",
+      "Resell": "—",
+      "Civilian Slots": "1",
+      "Builder Speed": "2x Normal",
+      "Obtainable": "🕶️ Black Market"
+    },
+    "category": "BlackMarket",
+    "image": "roblox_asset_101919854335117.png",
+    "rarity": "Secret",
+    "source": "988_Module_BuildingData_BlackMarket.txt"
+  }
+]

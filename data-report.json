@@ -1,0 +1,31 @@
+{
+  "catalog": 143,
+  "matched": 143,
+  "recovered": 33,
+  "images": 143,
+  "moduleRows": 221,
+  "sizeConflicts": [
+    [
+      "Air Base",
+      [
+        17,
+        13
+      ],
+      [
+        10,
+        10
+      ]
+    ],
+    [
+      "Clone Facility",
+      [
+        12,
+        12
+      ],
+      [
+        10,
+        10
+      ]
+    ]
+  ]
+}
