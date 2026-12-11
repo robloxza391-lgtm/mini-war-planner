@@ -1,6 +1,6 @@
 // Greedy expansion planner. All costs and revenue use the existing catalog model.
 function optimizeBase(base,budget,limit,goal){
- const occupied=new Uint8Array(W*H), additions=[];
+ const occupied=new Uint8Array(W*H), additions=[];const unavailable=new Set();
  const mark=(o,v)=>{const [w,h]=dims(o);for(let y=o.y;y<o.y+h;y++)occupied.fill(v,y*W+o.x,y*W+o.x+w)};
  base.forEach(o=>mark(o,1));
  function place(t){const a=catalog[t];for(const r of [false,true]){if(r&&a.w===a.h)continue;const w=r?a.h:a.w,h=r?a.w:a.h;for(let y=0;y<=H-h;y++)for(let x=0;x<=W-w;x++){let ok=true;for(let j=y;j<y+h&&ok;j++)for(let i=x;i<x+w;i++)if(occupied[j*W+i]){ok=false;break}if(ok)return {t,x,y,r}}}return null}
@@ -14,7 +14,7 @@ function optimizeBase(base,budget,limit,goal){
   let accepted=false;
   for(const {f} of ranked){
    if(spent+f.cost>budget)continue;
-   const fo=place(f.i);if(!fo)continue;mark(fo,1);
+   if(unavailable.has(f.i))continue;const fo=place(f.i);if(!fo){unavailable.add(f.i);continue;}mark(fo,1);
    const batch=[fo];let cost=f.cost,bal=balance-f.slots;
    while(bal<0&&additions.length+batch.length<limit){
     let found=false;for(const h of houses){if(spent+cost+h.cost>budget)continue;const o=place(h.i);if(!o)continue;mark(o,1);batch.push(o);cost+=h.cost;bal+=h.slots;found=true;break}if(!found)break;

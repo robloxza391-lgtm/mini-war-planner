@@ -10,14 +10,15 @@ function galleryPreset(name,kind,budget){
  return {name,objects:a};
 }
 function galleryPersist(next){try{localStorage.setItem('mwGallery',JSON.stringify(next));gallerySaved=next;return true}catch(e){alert('Не удалось сохранить шаблоны');return false}}
+let galleryPresetCache=null,galleryPriceKey='';
 function galleryPanel(){
  const root=$('extra');root.replaceChildren();const h=document.createElement('h3');h.textContent='ГАЛЕРЕЯ БАЗ';root.append(h);
  note(root,'Готовые схемы — примеры, не проверенные игровые стратегии. Собственные шаблоны хранятся только в этом браузере.');
  const input=document.createElement('input');input.placeholder='Название своей базы';input.maxLength=80;root.append(input);
  const save=document.createElement('button');save.textContent='Сохранить текущую базу';save.onclick=()=>{const name=input.value.trim();if(!name){alert('Введите название');return}if(galleryPersist([...gallerySaved,{name,objects:clone(objects)}]))galleryPanel()};root.append(save);
- const presets=[galleryPreset('Стартовая экономика','economy',5000),galleryPreset('Развитая экономика','economy',1000000),galleryPreset('Военная база','military',0),galleryPreset('Сбалансированная база','balanced',50000)];
+ const priceKey=JSON.stringify(econPrices);if(!galleryPresetCache||galleryPriceKey!==priceKey){galleryPriceKey=priceKey;galleryPresetCache=[galleryPreset('Стартовая экономика','economy',5000),galleryPreset('Развитая экономика','economy',1000000),galleryPreset('Военная база','military',0),galleryPreset('Сбалансированная база','balanced',50000)];}const presets=galleryPresetCache;
  function card(p,index){
- const d=document.createElement('div');d.style.cssText='border:1px solid #42536b;padding:8px;margin:8px 0;border-radius:6px';const title=document.createElement('b');title.textContent=p.name;d.append(title);
+ const d=document.createElement('div');d.style.cssText='border:1px solid #42536b;padding:8px;margin:8px 0;border-radius:6px';const title=document.createElement('b');title.textContent=p.name;if(index!==undefined)title.dataset.noTranslate='1';d.append(title);
  const cv=document.createElement('canvas');cv.width=W;cv.height=H;cv.style.cssText='display:block;width:100%;height:auto;margin:8px 0;background:#172437';const ctx=cv.getContext('2d');
  for(const o of p.objects){if(!o||!catalog[o.t]||!Number.isInteger(o.x)||!Number.isInteger(o.y))continue;ctx.fillStyle=catalog[o.t].color;ctx.fillRect(o.x,o.y,...dims(o))}d.append(cv);
  metric(d,'Постройки',p.objects.length);

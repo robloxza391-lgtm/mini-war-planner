@@ -1,4 +1,7 @@
 # Changelog
+## 3.0 RC1
+Bounded undo history, import size guard, optimizer placement cache, gallery preset cache, localization fixes. 2.9 deployment succeeded. Release candidate, not stable.
+
 ## 2.9
 UI localization layer, saved language preference, stable tab keys and deployment artifact polling. Partial translation; browser testing pending.
 

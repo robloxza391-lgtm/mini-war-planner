@@ -11,3 +11,5 @@
 - 2.8 automated checks added; full browser regression still pending.
 
 - Some dynamic messages and Wiki data remain untranslated. 2.8 automated checks passed; browser checks pending.
+
+- Stable release blocked on browser regression, game-data validation and asset rights review.
