@@ -28,3 +28,7 @@ RC3 automated checks and deployment succeeded. User checks are functional smoke 
 - [ ] Verify conflicting footprints in-game (Air Base, Clone Facility).
 - [ ] Confirm updated GitHub Actions regression workflow and deployment after merge.
 - [ ] Repeat 3.1 browser acceptance on real desktop and narrow screens.
+
+## 3.2 RC3
+- [ ] Confirm regression CI and deployment.
+- [ ] Browser-test valid legacy import, invalid/oversized import, gallery load and undo.
