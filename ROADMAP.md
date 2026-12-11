@@ -28,3 +28,6 @@ Extended browser tests added. Next: confirm CI, manual acceptance, game-data and
 
 ## 3.2 Beta
 RC5 CI and deployment passed. Consolidated beta pending CI/deployment. Next: mobile and cross-browser acceptance, verify game dimensions/formulas against evidence, review asset redistribution rights before stable release.
+
+## 3.2 RC6 — Statue Update
+18 statue records appended after original 143 IDs; 161 placeable and 60 reference-only. Explicit 4×4 placeholder footprints, not game measurements. Existing radius preview and limit warnings apply; radius scale and bonus stacking unverified, no automatic bonus calculation. No new third-party images; initials used pending rights review. CI and deployment pending.

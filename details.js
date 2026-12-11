@@ -19,6 +19,7 @@ function renderBuildingDetails(){
  if(t.img){const img=detailsNode('img','buildingDetailImage');img.src=t.img;img.alt=t.name;img.style.background=t.color;img.onerror=()=>img.remove();top.append(img)}
  const labels=detailsNode('div','buildingDetailLabels');labels.append(detailsNode('strong','',t.name));const rarity=detailsNode('span','buildingRarity',t.rarity);rarity.style.borderColor=t.color;labels.append(rarity,detailsNode('small','',t.category));top.append(labels);detailsPanel.append(top);
  const dimsRow=detailsNode('div','buildingDimensions');dimsRow.append(detailsNode('span','',t.w+' × '+t.h),detailsNode('span','',t.w*t.h+(ru?' кл.²':' cells²')));detailsPanel.append(dimsRow);
+ if(t.provisionalFootprint)detailsPanel.append(detailsNode('p','note auditWarning',ru?'Условный размер 4 × 4 для планирования; не измерен в игре. Радиус приблизительный, бонусы не суммируются автоматически.':'Placeholder 4 × 4 planning footprint; not measured in game. Radius approximate; bonuses not applied automatically.'));
  if(t.source)detailsPanel.append(detailsNode('p','note',(ru?'Источник записи: ':'Record source: ')+t.source));
  const sizeConflict=reportedSizeConflicts[t.name];
  if(sizeConflict){

@@ -82,6 +82,16 @@ const assert=require('node:assert/strict');
   page.once('dialog',d=>d.accept());
   await card.locator('button').last().click();
   assert.equal(await page.evaluate(()=>gallerySaved.length),0);
+  await page.locator('[data-mode="select"]').click();
+  await page.locator('#search').fill('Soldier Statue');
+  await page.locator('#catalog .tile').filter({hasText:'Soldier Statue'}).click();
+  assert.equal(await page.evaluate(()=>catalog[type].provisionalFootprint),true);
+  await page.locator('#fit').click();
+  const statuePos=await page.evaluate(()=>({x:ox+scale*100.5,y:oy+scale*80.5}));
+  await page.locator('#board').click({position:statuePos});
+  assert.equal(await page.evaluate(()=>objects.some(o=>catalog[o.t].name==='Soldier Statue')),true);
+  await page.locator('#save').click();await page.reload({waitUntil:'load'});
+  assert.equal(await page.evaluate(()=>objects.some(o=>catalog[o.t].name==='Soldier Statue')),true);
   assert.deepEqual(errors,[]);
   console.log('Chromium smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
  }finally{await browser.close()}

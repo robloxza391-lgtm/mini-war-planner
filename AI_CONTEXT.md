@@ -1,5 +1,5 @@
 # Mini War Planner — context
-Browser-based unofficial Roblox Mini War base planner. Current baseline: 3.2 Beta candidate. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: 3.2 source verification, browser regression, and asset rights review. Optimizer and local gallery implemented; RC5 Chromium smoke checks passed, broader acceptance pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
+Browser-based unofficial Roblox Mini War base planner. Current baseline: 3.2 RC6 candidate. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: 3.2 source verification, browser regression, and asset rights review. Optimizer and local gallery implemented; RC5 Chromium smoke checks passed, broader acceptance pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
 
 
 ## 3.0 Beta status
@@ -16,3 +16,6 @@ RC5 extends browser coverage; no editor or game-data changes.
 
 ## 3.2 Beta handoff
 RC5 regression, extended Chromium checks and deployment passed ([run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48862188685)). Beta consolidates RC1–RC5 without changing game data, assets, catalog indices or save schema. Beta CI/deployment pending. Next: manual cross-browser/mobile acceptance, in-game evidence for footprint conflicts and asset rights inventory.
+
+## 3.2 RC6 — Statue Update
+18 statue records appended after original 143 IDs; 161 placeable and 60 reference-only. Explicit 4×4 placeholder footprints, not game measurements. Existing radius preview and limit warnings apply; radius scale and bonus stacking unverified, no automatic bonus calculation. No new third-party images; initials used pending rights review. CI and deployment pending.

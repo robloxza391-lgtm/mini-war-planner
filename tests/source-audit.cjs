@@ -42,3 +42,7 @@ for(const [name,sizes] of Object.entries(expected)){
  assert(sizes.some(([w,h])=>w===t.w&&h===t.h),'editor dimensions absent from reported conflict');
 }
 console.log('Source consistency OK: '+catalog.length+' placeable, '+pending.length+' reference-only, '+Object.keys(expected).length+' conflicts.');
+
+assert.deepEqual(catalog.filter(t=>t.provisionalFootprint).map(t=>t.name),report.provisionalFootprints);
+assert.equal(report.provisionalFootprints.length,18);
+assert(catalog.slice(143).every(t=>t.category==='Statues'&&t.provisionalFootprint&&t.w===4&&t.h===4));

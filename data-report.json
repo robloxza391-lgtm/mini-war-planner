@@ -1,6 +1,6 @@
 {
-  "catalog": 143,
-  "matched": 143,
+  "catalog": 161,
+  "matched": 161,
   "recovered": 33,
   "images": 143,
   "moduleRows": 221,
@@ -27,5 +27,25 @@
         10
       ]
     ]
+  ],
+  "provisionalFootprints": [
+    "Soldier Statue",
+    "Worker Statue",
+    "Worker Statue V2",
+    "Tank Statue",
+    "Helicopter Statue",
+    "Saluting Statue",
+    "Statue",
+    "Manager Statue",
+    "Minigun Statue",
+    "Super Worker Statue",
+    "Halloween Statue",
+    "Silver Halloween Statue",
+    "Golden Halloween Statue",
+    "Silver Pumpkin Boss Statue",
+    "Golden Pumpkin Boss Statue",
+    "Alien Statue",
+    "Statue Of Snow",
+    "Player Statue"
   ]
 }

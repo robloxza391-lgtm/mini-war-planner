@@ -48,3 +48,6 @@ RC3 automated checks and deployment succeeded. User checks are functional smoke 
 - [ ] Manual desktop/mobile and cross-browser acceptance.
 - [ ] Resolve footprint conflicts and validate game formulas using evidence.
 - [ ] Review asset redistribution rights.
+
+## 3.2 RC6 — Statue Update
+18 statue records appended after original 143 IDs; 161 placeable and 60 reference-only. Explicit 4×4 placeholder footprints, not game measurements. Existing radius preview and limit warnings apply; radius scale and bonus stacking unverified, no automatic bonus calculation. No new third-party images; initials used pending rights review. CI and deployment pending.

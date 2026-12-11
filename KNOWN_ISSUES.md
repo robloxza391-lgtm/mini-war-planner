@@ -40,3 +40,6 @@ Extended Chromium checks passed; mobile and other browsers, game-data and asset 
 
 ## 3.2 Beta
 RC5 Pages deployment and automated checks passed. Beta deployment pending. Remaining blockers: live game-data verification, asset rights, broader browser/mobile acceptance and incomplete localization. No footprint conflict resolved by this release.
+
+## 3.2 RC6 — Statue Update
+18 statue records appended after original 143 IDs; 161 placeable and 60 reference-only. Explicit 4×4 placeholder footprints, not game measurements. Existing radius preview and limit warnings apply; radius scale and bonus stacking unverified, no automatic bonus calculation. No new third-party images; initials used pending rights review. CI and deployment pending.
