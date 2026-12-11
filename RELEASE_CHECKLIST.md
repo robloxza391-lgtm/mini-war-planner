@@ -21,3 +21,10 @@
 - [ ] Repeat browser smoke tests after any functional changes.
 
 RC3 automated checks and deployment succeeded. User checks are functional smoke tests, not proof of game accuracy.
+
+## 3.2 RC2 release-candidate checks
+- [x] Display imported source file in building details and reference-only records.
+- [x] Preserve editor footprints and saved-object IDs while flagging conflicts.
+- [ ] Verify conflicting footprints in-game (Air Base, Clone Facility).
+- [ ] Confirm updated GitHub Actions regression workflow and deployment after merge.
+- [ ] Repeat 3.1 browser acceptance on real desktop and narrow screens.
