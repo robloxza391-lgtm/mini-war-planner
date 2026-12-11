@@ -70,3 +70,5 @@ body.hideCatalog main{grid-template-columns:minmax(0,1fr) minmax(235px,290px)}
 body.hideStats main{grid-template-columns:minmax(210px,290px) minmax(0,1fr)}
 body.hideCatalog.hideStats main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
 @media(max-width:760px){body.hideCatalog main{grid-template-columns:minmax(0,1fr)}body.hideStats main{grid-template-columns:160px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}body.hideCatalog.hideStats main{grid-template-columns:minmax(0,1fr)}}
+
+@media(max-width:760px){body.hideCatalog:not(.hideStats) main{grid-template-rows:minmax(0,1fr) minmax(110px,28vh)}}

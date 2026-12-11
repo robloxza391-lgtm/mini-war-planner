@@ -42,3 +42,6 @@ Group alignment, arrow-key movement, Shift+arrow movement by five cells, Ctrl+D 
 
 ## 3.1 RC5
 Persistent interface preferences: density, panel visibility, grid, minimap visibility, size and position. Reset defaults and bilingual settings. Preferences normalization tests added; browser verification pending.
+
+## 3.1 BETA
+Consolidated RC1–RC5. Fixed minimap navigation coordinates when CSS changes its size. RC5 automated checks and deployment succeeded. Final browser acceptance pending.

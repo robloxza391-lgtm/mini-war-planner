@@ -1,4 +1,4 @@
-# Mini War Planner 3.1 RC1
+# Mini War Planner 3.1 BETA
 
 Unofficial browser-based planner for Roblox Mini War.
 
@@ -7,8 +7,11 @@ Unofficial browser-based planner for Roblox Mini War.
 ## Features
 143 catalog entries, interactive editor, economy estimates, research and territory bonuses, shield radius preview, optimizer, local gallery, JSON import/export and RU/EN interface.
 
+## 3.1 features
+Refreshed interface, rarity and category filters, name and area sorting, building details, group alignment and duplication, keyboard movement, persistent display preferences.
+
 ## Status
-All 12 functional groups were reported working by the user after RC3. Automated checks and RC3 deployment succeeded. Game accuracy and asset redistribution rights are not verified; this is a beta, not a certified stable release.
+All 12 functional groups were reported working by the user in 3.0 RC3. The 3.1 RC5 automated checks and deployment succeeded; new browser interaction checks remain pending. Game accuracy and asset redistribution rights are not verified; this is a beta, not a certified stable release.
 
 ## Data and privacy
 Saved layouts and preferences are stored in the browser. Export JSON backups before clearing browser data. No account or paid backend is required.

@@ -6,7 +6,7 @@ function normalizePreferences(raw){
 // UI
 let preferences=normalizePreferences(null);
 try{preferences=normalizePreferences(JSON.parse(localStorage.getItem('mwPreferences')))}catch{}
-const prefPanel=$('settingsPanel'),prefToggle=$('settingsToggle'),prefControls={};
+const prefPanel=$('settingsPanel'),prefToggle=$('settingsToggle'),prefControls={};prefToggle.dataset.noTranslate='';
 const prefDefinitions=[
  ['density','Размер интерфейса','Interface size',[['compact','Компактный','Compact'],['normal','Обычный','Normal'],['large','Крупный','Large']]],
  ['left','Каталог','Catalog'],['right','Статистика','Statistics'],['grid','Сетка','Grid'],['minimap','Мини-карта','Minimap'],

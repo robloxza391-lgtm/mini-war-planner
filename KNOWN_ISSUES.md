@@ -19,3 +19,6 @@
 
 ## 3.0 Beta status
 All 12 user functional checks reported passing. Stable release remains blocked by game-data validation and asset rights review. See RELEASE_CHECKLIST.md.
+
+## 3.1 Beta
+RC5 automated checks passed. Browser checks of new features and old save compatibility remain pending. Minimap navigation scaling corrected in 3.1 Beta; verify all sizes.
