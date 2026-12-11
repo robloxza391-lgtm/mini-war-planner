@@ -1,7 +1,9 @@
-const { chromium }=require('playwright');
+const playwright=require('playwright');
+const engine=process.env.BROWSER_ENGINE||'chromium';
+if(!['chromium','firefox','webkit'].includes(engine))throw Error('Unsupported browser engine');
 const assert=require('node:assert/strict');
 (async()=>{
- const browser=await chromium.launch({headless:true});
+ const browser=await playwright[engine].launch({headless:true});
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -101,6 +103,7 @@ const assert=require('node:assert/strict');
   assert.equal(await page.evaluate(()=>catalog.length),221);
   assert.equal(await page.evaluate(()=>catalog.filter(t=>t.category==='BlackMarket').length),12);
   assert.deepEqual(errors,[]);
+  if(engine==='chromium'){
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   try{
    const phone=await mobile.newPage();await phone.goto(page.url(),{waitUntil:'load'});
@@ -126,7 +129,8 @@ const assert=require('node:assert/strict');
    assert.equal(await phone.evaluate(()=>objects.length),before.count);
    await session.detach();
   }finally{await mobile.close()}
+  }
 
-  console.log('Chromium smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
+  console.log(engine+' smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
