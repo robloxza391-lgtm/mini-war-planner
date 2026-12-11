@@ -1,17 +1,17 @@
-# Mini War Planner 3.2 BETA
+# Mini War Planner 3.2 RC6
 
 Unofficial browser-based planner for Roblox Mini War.
 
 [Open planner](https://robloxza391-lgtm.github.io/mini-war-planner/)
 
 ## Features
-143 catalog entries, interactive editor, economy estimates, research and territory bonuses, shield radius preview, optimizer, local gallery, JSON import/export and RU/EN interface.
+161 catalog entries, interactive editor, economy estimates, research and territory bonuses, shield radius preview, optimizer, local gallery, JSON import/export and RU/EN interface.
 
 ## 3.1 features
 Refreshed interface, rarity and category filters, name and area sorting, building details, group alignment and duplication, keyboard movement, persistent display preferences.
 
 ## 3.2 source audit
-Building details display the imported source file. Air Base and Clone Facility show conflicting-footprint warnings without changing existing editor dimensions or saved layout indices. 78 additional records remain reference-only until footprints are verified. Automated provenance checks compare 221 records with the included snapshot, not with live game behavior.
+Building details display the imported source file. Air Base and Clone Facility show conflicting-footprint warnings without changing existing editor dimensions or saved layout indices. 60 additional records remain reference-only until footprints are verified. Automated provenance checks compare 221 records with the included snapshot, not with live game behavior.
 
 ## Status
 All 12 functional groups were reported working by the user in 3.0 RC3. RC5 regression and extended Chromium tests and Pages deployment passed. Beta consolidates RC1–RC5; beta CI and deployment are pending. Manual cross-browser acceptance and in-game validation remain pending. Game accuracy and asset redistribution rights are not verified; this is a beta, not a certified stable release.
@@ -29,3 +29,6 @@ RC3 validates imported layouts before replacing the current base and limits JSON
 RC4 adds headless Chromium smoke tests in CI; manual acceptance and game-data verification remain separate.
 
 RC5 extends Chromium coverage to construction tools, settings persistence and custom gallery templates.
+
+## 3.2 RC6 — Statue Update
+18 statue records appended after original 143 IDs; 161 placeable and 60 reference-only. Explicit 4×4 placeholder footprints, not game measurements. Existing radius preview and limit warnings apply; radius scale and bonus stacking unverified, no automatic bonus calculation. No new third-party images; initials used pending rights review. CI and deployment pending.
