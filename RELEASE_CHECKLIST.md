@@ -60,3 +60,6 @@ RC6 deployment succeeded (run 48864415152). RC8 extends RC7 with source effect r
 
 ## 3.2 RC9 — Catalog expansion
 221 placeable records; 78 provisional 4×4 footprints. CI pending.
+
+## 3.2 RC10 — Mobile gestures
+RC9 and mobile foundation PR checks passed (48865887776, 48865980626); both merged. RC10 adds deferred touch tap placement, one-finger camera pan and two-finger pinch zoom with placement suppression. Mouse controls unchanged. Chromium CDP pinch regression added. Touch object dragging and area selection gestures not implemented; use construction controls. Physical devices, tablet layouts, Safari and deployment remain unverified. CI pending.
