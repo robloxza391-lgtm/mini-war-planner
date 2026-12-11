@@ -50,3 +50,5 @@ section{min-height:0}
 @media(max-width:1150px){main{grid-template-columns:210px minmax(0,1fr) 235px}.right{display:block}.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){main{grid-template-columns:160px minmax(0,1fr);grid-template-rows:minmax(0,1fr) minmax(110px,28vh)}aside.right{display:block;grid-column:1/-1;border-top:1px solid var(--edge)}aside{padding:8px}.tiles{gap:4px}.thumb,.thumb img{height:46px}.mini canvas{width:100px;height:80px}.mini{bottom:5px;right:5px}header{padding:6px;gap:4px}header button{min-height:28px;padding:4px 6px}header b{font-size:15px}#tabs{top:-8px}}
 @media(prefers-reduced-motion:reduce){button{transition:none}.tile:hover{transform:none}}
+
+.catalogTools{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center;margin:8px 0 12px}.catalogTools select{min-width:0;width:100%;font:inherit;font-size:11px;color:inherit;background:#1c2b40;border:1px solid #344760;border-radius:5px;padding:7px 3px}.catalogTools span{color:#91a5bf;font-size:11px;font-variant-numeric:tabular-nums}.catalogTools button{font-size:11px;padding:5px}.catalogTools select:focus-visible{outline:2px solid #f4ab50}

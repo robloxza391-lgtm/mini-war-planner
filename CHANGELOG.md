@@ -30,3 +30,6 @@ All 12 user functional checks reported passing. Stable release remains blocked b
 
 ## 3.1 RC1
 Visual refresh: toolbar, catalog cards, statistics, minimap, keyboard focus and responsive panels. No editor logic changes. Browser visual verification pending.
+
+## 3.1 RC2
+Catalog rarity filter, multi-word search, global name/area sorting, result count and reset. Added Pages metadata propagation delay. Browser verification pending.
