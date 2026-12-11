@@ -114,6 +114,17 @@ const assert=require('node:assert/strict');
    await phone.locator('#board').tap({position:pos});
    assert.equal(await phone.evaluate(()=>objects.length),1);
    await phone.locator('#save').tap();
+   await phone.locator('#board').scrollIntoViewIfNeeded();
+   const session=await mobile.newCDPSession(phone);
+   const rect=await phone.locator('#board').boundingBox();
+   const x=rect.x+rect.width/2,y=rect.y+rect.height/2;
+   const before=await phone.evaluate(()=>({scale,count:objects.length}));
+   await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:x-25,y,id:1},{x:x+25,y,id:2}]});
+   await session.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:x-65,y,id:1},{x:x+65,y,id:2}]});
+   await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+   assert(await phone.evaluate(()=>scale)>before.scale);
+   assert.equal(await phone.evaluate(()=>objects.length),before.count);
+   await session.detach();
   }finally{await mobile.close()}
 
   console.log('Chromium smoke: catalog, placement, undo/redo, save, legacy import, export, rejected import, language persistence passed');
