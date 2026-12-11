@@ -75,8 +75,17 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 
 - [x] Measure Clone Facility on the placement grid and check layouts saved with its previous 12×12 footprint.
 - [ ] Measure Air Base on the placement grid and check affected legacy layouts before changing its footprint.
-- [ ] Confirm version 2 JSON import and export and compatibility with saved layouts, profiles and local templates.
+- [x] Verify version 2 export and re-import, legacy local layouts, profiles and templates in Node.js. Include rotated edge placements and rejected imports with both undo and redo history.
+- [x] Audit the 221 catalog records, historical indices, image IDs and footprint differences against the bundled Wiki snapshot.
+- [ ] At 1280×720 and larger, check the toolbar and View menu, filter labels and card wrapping, the visible map area, selection actions, panel scrolling, and focus/disabled styles in RU and EN. Check normal, compact and large interface sizes and panel visibility settings.
 - [ ] Complete the game mechanics and asset redistribution rights review.
 - [ ] Confirm the existing CI and GitHub Pages deployment for the release.
 
 Manual cross-browser acceptance and testing on phones and tablets are deferred. See the [roadmap](ROADMAP.md) for the current desktop scope.
+
+### RC13 Node.js verification
+
+- `node tests/regression.cjs` covers syntax, data consistency, construction, optimizer, preferences, export/re-import and atomic rejection. Test layouts contain synthetic data.
+- `node tests/source-audit.cjs --history` compares the catalog with Git revisions `693f918`, `0ca2fb6` and `09eaf1d`. Run with repository history available.
+- `node tests/catalog-performance.cjs` compares search against `76df766`. On Node.js v24.22.3, the median of seven samples for 3,000 filters over 221 entries was 641.7 ms before and 18.5 ms after. The placement-selection check counted 442 tile creations before and zero after. This measurement covers filtering and simulated DOM node creation, with browser rendering outside its scope.
+- A separate Node DOM check loaded the actual HTML and scripts. It exercised RU/EN search, focus on a selected tile, rotation, view settings, keyboard movement, delete, undo and redo. It also checked the generated Wiki paths for all records in scope.
