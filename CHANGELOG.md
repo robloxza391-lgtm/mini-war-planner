@@ -67,3 +67,6 @@ Extend Chromium smoke tests with selection, keyboard movement, rotation, duplica
 
 ## 3.2 BETA
 Consolidate RC1–RC5: 78 reference-only records, source provenance and footprint warnings, atomic layout validation and 5 MiB import guard, Chromium regression coverage for editor, saves, language, construction, preferences and gallery. RC5 CI and deployment passed ([run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48862188685)); beta CI and deployment pending. No new game values or save format changes.
+
+## 3.2 RC6 — Statue Update
+18 statue records appended after original 143 IDs; 161 placeable and 60 reference-only. Explicit 4×4 placeholder footprints, not game measurements. Existing radius preview and limit warnings apply; radius scale and bonus stacking unverified, no automatic bonus calculation. No new third-party images; initials used pending rights review. CI and deployment pending.
