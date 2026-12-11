@@ -1,4 +1,4 @@
-# Mini War Planner 3.2 RC7
+# Mini War Planner 3.2 RC8
 
 Unofficial browser-based planner for Roblox Mini War.
 
@@ -35,3 +35,9 @@ RC5 extends Chromium coverage to construction tools, settings persistence and cu
 
 ## 3.2 RC7 — Statue coverage
 RC6 PR checks passed (run 48863914688) and merged; deployment not yet confirmed. RC7 adds gold statue rings, center-based geometric building highlights and Coverage tab listing placed statues and nearby buildings. Unknown radii show no coverage. No automatic bonus eligibility or stacking; footprints remain provisional 4×4. No new images pending rights review. Regression and Chromium checks added; CI pending.
+
+## 3.2 RC8 — Statue effect scenarios
+RC6 deployment succeeded (run 48864415152). RC8 extends RC7 with source effect rows and an explicit hypothetical single percentage multiplier calculator. No automatic application to economy, military, mutation chance or stacking. No catalog IDs, footprints or save schema changes. Tests added; RC7 dependency and CI pending.
+
+## 3.2 RC9 — Catalog expansion
+RC8 PR checks passed (48865099867) and merged. RC9 appends 48 Special and 12 BlackMarket records, preserving all previous IDs. All 221 snapshot records now placeable; 78 provisional 4×4 footprints total. No new images or verified game mechanics. CI pending.
