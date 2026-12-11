@@ -11,3 +11,8 @@ All 12 user functional checks reported passing. Stable release remains blocked b
 
 ## 3.1 Beta
 Interface refresh, catalog, building details, construction tools and preferences implemented. Browser acceptance pending. Next: 3.2 game data audit and source verification.
+
+## 3.2 RC2 — data provenance (candidate)
+- Imported source provenance visible in details and reference-only entries; two known footprint conflicts flagged, not automatically changed.
+- Automated source coverage checks and pull-request regression workflow added.
+- Next: verify Air Base and Clone Facility footprints in-game, complete browser acceptance and asset rights review before stable release.
