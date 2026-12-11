@@ -63,4 +63,7 @@ Atomic layout validation with occupancy grid, 5 MiB file import limit, bilingual
 Add Playwright Chromium smoke coverage for catalog search, canvas placement, undo/redo, save/reload, legacy import/export, invalid import and language persistence. Gate deployment on browser checks.
 
 ## 3.2 RC5
-Extend Chromium smoke tests with selection, keyboard movement, rotation, duplication, deletion, preferences persistence/reset and custom gallery save/load/delete. CI pending.
+Extend Chromium smoke tests with selection, keyboard movement, rotation, duplication, deletion, preferences persistence/reset and custom gallery save/load/delete. RC5 CI and deployment passed.
+
+## 3.2 BETA
+Consolidate RC1–RC5: 78 reference-only records, source provenance and footprint warnings, atomic layout validation and 5 MiB import guard, Chromium regression coverage for editor, saves, language, construction, preferences and gallery. RC5 CI and deployment passed ([run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48862188685)); beta CI and deployment pending. No new game values or save format changes.
