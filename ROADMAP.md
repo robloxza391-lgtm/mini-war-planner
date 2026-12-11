@@ -16,3 +16,6 @@ Interface refresh, catalog, building details, construction tools and preferences
 - Imported source provenance visible in details and reference-only entries; two known footprint conflicts flagged, not automatically changed.
 - Automated source coverage checks and pull-request regression workflow added.
 - Next: verify Air Base and Clone Facility footprints in-game, complete browser acceptance and asset rights review before stable release.
+
+## 3.2 RC3
+Import validation hardened; next: browser acceptance, live game-data validation and asset rights review.
