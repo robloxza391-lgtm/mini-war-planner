@@ -22,3 +22,6 @@ Import validation hardened; next: browser acceptance, live game-data validation 
 
 ## 3.2 RC4
 Chromium smoke tests added; CI results pending. Next: broader manual acceptance, game-data and asset rights verification.
+
+## 3.2 RC5
+Extended browser tests added. Next: confirm CI, manual acceptance, game-data and asset rights review.

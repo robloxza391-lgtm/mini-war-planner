@@ -34,3 +34,6 @@ Import guard and occupancy validation added; real-browser import, gallery and un
 
 ## 3.2 RC4
 Chromium smoke coverage is limited; mobile, other browsers, gallery, settings and full editor acceptance remain pending.
+
+## 3.2 RC5
+Extended Chromium checks pending CI; mobile and other browsers, game-data and asset rights remain unverified.
