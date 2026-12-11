@@ -25,7 +25,7 @@ RC5 automated checks passed. Browser checks of new features and old save compati
 
 ## 3.2 RC2 open verification
 - **Air Base:** editor 17×13; conflicting measurement 10×10. Unresolved — do not silently change existing layouts.
-- **Clone Facility:** editor 12×12; conflicting measurement 10×10. Unresolved — do not silently change existing layouts.
+- **Clone Facility:** editor 12×12 at RC2; conflicting measurement 10×10. Resolved in RC13.
 - 78 Special/BlackMarket source entries remain reference-only without verified footprints.
 - Automated consistency checks cover the bundled historical snapshot, not live game verification. Browser regression and asset permissions are still outstanding.
 
@@ -66,4 +66,4 @@ Original Wiki excerpts, source values and game item names retain their source la
 
 A user-supplied in-game screenshot shows Clone Facility (Mythic) with a 100M cash price, a 10-second production interval, ×70 per worker, 4 worker slots, a separate 0/4 Super counter, and a 6-hour base build time. Oil was the currently cloned resource in this example. The screenshot agrees with the bundled 10-second interval, 4 worker slots and 6-hour base build time.
 
-The bundled Wiki snapshot lists 950 Gems and +27.5% per civilian. The observed price and per-worker display need follow-up before updating catalog stats or using them in calculations. The placement grid is needed to resolve the 12×12 editor footprint and 10×10 snapshot measurement. Keep the existing editor footprint pending a grid measurement and a legacy layout compatibility check.
+The bundled Wiki snapshot lists 950 Gems and +27.5% per civilian. The observed price and per-worker display need follow-up before updating catalog stats or using them in calculations. A second screenshot in placement mode shows a 10×10 contour on the grid, matching the bundled snapshot. The editor now uses 10×10. The smaller footprint keeps version 2 saves valid with their original object IDs, positions and rotations. Air Base still needs a grid measurement. [Data report](data-report.json)

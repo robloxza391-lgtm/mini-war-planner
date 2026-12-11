@@ -2,7 +2,7 @@
 const detailsPanel=$('buildingDetails');
 function detailsNode(tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=String(value);return el}
 // Source-footprint disagreements from data-report.json. No automatic dimension overrides.
-const reportedSizeConflicts={"Air Base":[[17,13],[10,10]],"Clone Facility":[[12,12],[10,10]]};
+const reportedSizeConflicts={"Air Base":[[17,13],[10,10]]};
 let detailsKey='';
 function renderBuildingDetails(){
  const chosen=type!==null?[type]:[...selected].map(o=>o.t);

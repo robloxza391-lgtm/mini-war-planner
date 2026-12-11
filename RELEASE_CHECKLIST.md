@@ -73,7 +73,8 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 
 ## 3.2 RC13 and stable release for PC
 
-- [ ] Verify the Air Base and Clone Facility footprints in-game. Record unresolved measurements and check affected legacy layouts before changing footprints.
+- [x] Measure Clone Facility on the placement grid and check layouts saved with its previous 12×12 footprint.
+- [ ] Measure Air Base on the placement grid and check affected legacy layouts before changing its footprint.
 - [ ] Confirm version 2 JSON import and export and compatibility with saved layouts, profiles and local templates.
 - [ ] Complete the game mechanics and asset redistribution rights review.
 - [ ] Confirm the existing CI and GitHub Pages deployment for the release.

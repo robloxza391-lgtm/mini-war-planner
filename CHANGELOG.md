@@ -91,3 +91,7 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 - Keep searches, inputs and open sections during language changes. Format derived values in the chosen locale.
 - Keep the Calc summary visible after edits and hide the empty reference catalog.
 - Preserve version 2 JSON, local templates and profiles, and all 221 catalog IDs.
+
+## 3.2 RC13 — Clone Facility footprint
+- Use a 10×10 editor footprint for Clone Facility based on a top-down placement-grid screenshot. Existing version 2 layouts retain catalog IDs, coordinates and rotations.
+- Keep the Air Base footprint warning open.

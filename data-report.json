@@ -15,17 +15,6 @@
         10,
         10
       ]
-    ],
-    [
-      "Clone Facility",
-      [
-        12,
-        12
-      ],
-      [
-        10,
-        10
-      ]
     ]
   ],
   "provisionalFootprints": [
@@ -107,5 +96,19 @@
     "Logistics Center",
     "Construction Yard",
     "Upgraded Workshop"
+  ],
+  "resolvedSizeConflicts": [
+    {
+      "name": "Clone Facility",
+      "previousEditorSize": [
+        12,
+        12
+      ],
+      "editorSize": [
+        10,
+        10
+      ],
+      "evidence": "Counted 10 cells along each axis on a user-supplied top-down in-game placement screenshot. The result matches the bundled Wiki snapshot."
+    }
   ]
 }
