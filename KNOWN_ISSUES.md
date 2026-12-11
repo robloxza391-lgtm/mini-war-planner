@@ -31,3 +31,6 @@ RC5 automated checks passed. Browser checks of new features and old save compati
 
 ## 3.2 RC3
 Import guard and occupancy validation added; real-browser import, gallery and undo acceptance pending. Game data and licensing blockers remain.
+
+## 3.2 RC4
+Chromium smoke coverage is limited; mobile, other browsers, gallery, settings and full editor acceptance remain pending.
