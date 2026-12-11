@@ -72,3 +72,6 @@ body.hideCatalog.hideStats main{grid-template-columns:minmax(0,1fr);grid-templat
 @media(max-width:760px){body.hideCatalog main{grid-template-columns:minmax(0,1fr)}body.hideStats main{grid-template-columns:160px minmax(0,1fr);grid-template-rows:minmax(0,1fr)}body.hideCatalog.hideStats main{grid-template-columns:minmax(0,1fr)}}
 
 @media(max-width:760px){body.hideCatalog:not(.hideStats) main{grid-template-rows:minmax(0,1fr) minmax(110px,28vh)}}
+
+/* 3.2 source-audit: visibly mark records with conflicting footprint evidence. */
+.auditWarning{border-left:3px solid #e6aa50;padding:7px 10px;background:rgba(230,170,80,.11)}
