@@ -98,5 +98,6 @@ Manual cross-browser acceptance and testing on phones and tablets are deferred. 
 - [x] Match 143 WebP files to their Wiki snapshot entries and Roblox asset IDs. [Image inventory](ASSET_RIGHTS.md)
 - [ ] Verify the Clone Facility purchase price and per-worker display in game.
 - [ ] Measure the six legacy footprints on the placement grid.
-- [ ] Confirm redistribution permission for the images or replace the affected assets.
+- [x] Replace the unverified images on the RC14 site with text markers and stage Pages without the archived WebP files.
+- [ ] Review the status of archived files in the repository. See the [image inventory](ASSET_RIGHTS.md).
 - [ ] Review the new building details on desktop.

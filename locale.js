@@ -84,7 +84,6 @@ const localeRU = {
   "Helicopter HP Boost": "Бонус к здоровью вертолётов",
   "Houses": "Жильё",
   "Housing slots": "Жилые места",
-  "Image unavailable": "Изображение недоступно",
   "Impact Spread": "Разброс попаданий",
   "Kills Per Titan": "Убийств на титана",
   "Known housing + bonuses": "Жильё и бонусы",
