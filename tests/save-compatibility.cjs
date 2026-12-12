@@ -42,7 +42,7 @@ const ctx = vm.createContext({
   return controls.get(id);
  },
  addTab: () => {},
- document: {createElement: element},
+ document: {createElement: element, addEventListener() {}},
  localize: (node, label) => { if (typeof label === 'string') node.textContent = label; },
  setMode: () => {},
  confirm: () => true,
@@ -149,6 +149,29 @@ async function run(){
  // Gallery uses the same layout validator, and stores layouts without profiles.
  assert.throws(() => evaluate('load({objects: [{t: 0, x: 0, y: 0}]})'), /invalid/);
  assert.deepEqual(state('{objects, profile, history, future, selected: [...selected]}'), before);
- console.log('Version 2 round-trip, edge rotation, local layout, gallery and atomic file rejection checks passed');
+ evaluate(`let type=49,language='ru'; function createBuildingMark(){return document.createElement('span')}`);
+ vm.runInContext(read('footprints.js')+'\n'+read('details.js'),ctx);
+ evaluate('load({objects:[{t:49,x:150,y:118,r:true}]})');
+ const detail = controls.get('buildingDetails').children.find(node => node.className === 'footprintCheck');
+ const form = detail.children.find(node => node.tag === 'form');
+ const result = detail.children.find(node => node.tag === 'p');
+ const [width,height] = form.children.filter(node => node.tag === 'label').map(label => label.children[0]);
+ const snapshot = state('{objects, profile, history, future, catalog}');
+ const submit = (w,h) => {
+  width.valueAsNumber=w;
+  height.valueAsNumber=h;
+  form.onsubmit({preventDefault(){}});
+  return result.textContent;
+ };
+ assert.match(submit(12,10),/X 150, Y 118.*за карту/);
+ assert.match(submit(10,10),/Проверено экземпляров: 1/);
+ assert.match(submit(11.5,10),/целые размеры/);
+ assert.deepEqual(state('{objects, profile, history, future, catalog}'),snapshot);
+ evaluate('load({objects:[{t:49,x:0,y:0,r:false},{t:0,x:10,y:0,r:false}]})');
+ assert.equal(result.textContent,'','clear the result after the layout changes');
+ assert.match(submit(11,10),/X 10, Y 0: Clone Facility и Barracks/);
+ evaluate('load({objects:[]})');
+ assert.match(submit(10,10),/пока нет/);
+ console.log('Version 2 round-trip, gallery, atomic rejection and read-only footprint form checks passed');
 }
 run().catch(error => { console.error(error); process.exitCode = 1; });

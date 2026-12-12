@@ -30,4 +30,27 @@ function validateLayout(data,records=catalog){
  return next;
 }
 
-if(typeof module!=='undefined'&&module.exports)module.exports={W,H,validateLayout};
+// Test a proposed size without editing catalog records or placed objects.
+function checkFootprintChange(objects,buildingId,width,height,records=catalog){
+ if(!records[buildingId]||!Number.isInteger(width)||!Number.isInteger(height)||
+    width<1||width>W||height<1||height>H)throw Error('dimensions');
+ const candidate=records.slice();
+ candidate[buildingId]={...records[buildingId],w:width,h:height};
+ const instances=objects.filter(object=>object.t===buildingId).length;
+ try{
+  validateLayout({objects},candidate);
+  return {status:'compatible',instances};
+ }catch(error){
+  if(error.message!=='bounds'&&error.message!=='overlap')throw error;
+  const {objectIndex,otherIndex,cell}=error;
+  const result={status:'would-reject',instances,reason:error.message,
+   object:{index:objectIndex,...objects[objectIndex]}};
+  if(otherIndex!==undefined){
+   result.otherObject={index:otherIndex,...objects[otherIndex]};
+   result.cell=cell;
+  }
+  return result;
+ }
+}
+
+if(typeof module!=='undefined'&&module.exports)module.exports={W,H,validateLayout,checkFootprintChange};

@@ -20,12 +20,59 @@ function cloneFacilityObservation(ru){
  return section;
 }
 
-let detailsKey='';
+let detailsKey='',footprintCheckResult=null;
+
+function renderFootprintCheck(buildingId,ru){
+ const building=catalog[buildingId], section=detailsNode('details','footprintCheck');
+ section.append(detailsNode('summary','',ru?'Проверить размер на схеме':'Check footprint on the layout'));
+ const form=detailsNode('form','footprintCheckForm');
+ const inputs=[];
+ for(const [caption,value,max] of [
+  [ru?'Ширина, клеток':'Width, cells',building.w,W],
+  [ru?'Высота, клеток':'Height, cells',building.h,H],
+ ]){
+  const label=detailsNode('label','',caption);
+  const input=detailsNode('input','');
+  input.type='number';input.min=1;input.max=max;input.step=1;input.required=true;input.value=value;
+  label.append(input);form.append(label);inputs.push(input);
+ }
+ const submit=detailsNode('button','',ru?'Проверить':'Check');
+ submit.type='submit';form.append(submit);
+ const result=detailsNode('p','note');
+ result.setAttribute('role','status');
+ footprintCheckResult=result;
+ form.oninput=()=>{result.textContent=''};
+ form.onsubmit=event=>{
+  event.preventDefault();
+  const [width,height]=inputs.map(input=>input.valueAsNumber);
+  if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||width>W||height<1||height>H){
+   result.textContent=ru?'Укажите целые размеры в пределах карты.':'Enter whole-cell dimensions within the map.';
+   return;
+  }
+  const check=checkFootprintChange(objects,buildingId,width,height);
+  if(!check.instances){
+   result.textContent=ru?'На схеме пока нет этой постройки.':'This building is not on the layout yet.';
+  }else if(check.status==='compatible'){
+   result.textContent=ru?`Размер подходит. Проверено экземпляров: ${check.instances}.`
+    :`The footprint fits. Buildings checked: ${check.instances}.`;
+  }else if(check.reason==='bounds'){
+   const {x,y}=check.object;
+   result.textContent=ru?`Постройка в точке X ${x}, Y ${y} выйдет за карту.`
+    :`The building at X ${x}, Y ${y} would extend beyond the map.`;
+  }else{
+   const {x,y}=check.cell, first=catalog[check.otherObject.t].name, second=catalog[check.object.t].name;
+   result.textContent=ru?`Пересечение в клетке X ${x}, Y ${y}: ${first} и ${second}.`
+    :`Overlap at X ${x}, Y ${y}: ${first} and ${second}.`;
+  }
+ };
+ section.append(form,result);
+ return section;
+}
 function renderBuildingDetails(){
  const chosen=type!==null?[type]:[...selected].map(o=>o.t);
  const unique=[...new Set(chosen)];
  const key=language+':'+unique.join(',')+':'+chosen.length;
- if(key===detailsKey)return;detailsKey=key;
+ if(key===detailsKey)return;detailsKey=key;footprintCheckResult=null;
  detailsPanel.replaceChildren();detailsPanel.hidden=!unique.length;
  if(!unique.length)return;
  const ru=language==='ru';
@@ -52,10 +99,12 @@ function renderBuildingDetails(){
    ?`Сетка редактора: ${editor}. Размер в архиве Wiki: ${wiki}. Границы размещения ещё предстоит проверить в игре.`
    :`Editor grid: ${editor}. Wiki snapshot size: ${wiki}. In-game placement bounds still need measurement.`));
  }
- if(footprintStatus(t)==='missing')detailsPanel.append(detailsNode('p','note',ru
+ const status=footprintStatus(t);
+ if(status==='missing')detailsPanel.append(detailsNode('p','note',ru
   ?'В архиве Wiki размер не указан. Для редактора используется размер из старых версий.'
   :'The Wiki snapshot has no dimensions. The editor uses the footprint from earlier versions.'));
  if(t.name==='Clone Facility')detailsPanel.append(cloneFacilityObservation(ru));
+ if(status!=='listed'||t.name==='Clone Facility')detailsPanel.append(renderFootprintCheck(unique[0],ru));
 
  if(chosen.length>1)detailsPanel.append(detailsNode('p','note',(ru?'Выбрано: ':'Selected: ')+chosen.length));
  const list=detailsNode('dl','buildingStatList');
@@ -66,6 +115,6 @@ function renderBuildingDetails(){
  link.target='_blank';link.rel='noopener';detailsPanel.append(link);
  detailsPanel.append(detailsNode('p','note',ru?'Характеристики из архива Wiki.':'Statistics from the bundled Wiki snapshot.'));
 }
-const detailsOldStats=stats;stats=function(){detailsOldStats();renderBuildingDetails()};
+const detailsOldStats=stats;stats=function(){detailsOldStats();if(footprintCheckResult)footprintCheckResult.textContent='';renderBuildingDetails()};
 renderBuildingDetails();
 document.addEventListener('languagechange',renderBuildingDetails);
