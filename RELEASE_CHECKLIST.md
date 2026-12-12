@@ -106,3 +106,10 @@ Manual cross-browser acceptance and testing on phones and tablets are deferred. 
 - [x] Verify in Node that the footprint form identifies overlaps and out-of-bounds placements and leaves the layout and history intact.
 - [x] Confirm RC14 browser CI and GitHub Pages deployment. Verify that the public bundle uses text markers and the private preview serves all 143 images. [Deployment run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48959699685)
 - [ ] Review the new building details on desktop. For the map check, place Clone Facility (10×10) against Barracks, try width 11 and use **Show on map**. Then enter 10 and confirm the warning clears.
+
+## 3.2 RC15 — Prototype Helipad
+
+- [x] Verify catalog ID 55, inherited editor size 5×10 and the Wiki snapshot string `11.5x10`.
+- [x] Check rotated edge and adjacent-building fixtures with illustrative 11×10 and 12×10 sizes.
+- [ ] Measure the full placement outline in-game and verify the rotated footprint.
+- [ ] Check affected legacy saves against the measured footprint before any catalog update.

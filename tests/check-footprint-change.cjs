@@ -41,7 +41,39 @@ try {
  assert.equal(run('11.5', '10', [clean]).status, 2);
  for (const [path, data] of fixtures) assert.equal(fs.readFileSync(path,'utf8'), JSON.stringify(data));
 
- console.log('Footprint impact check passed for rotated map edges, overlap, and read-only legacy files.');
+ // Baseline layouts for the unresolved Prototype Helipad discrepancy.
+ const helipadEdgePath = join(temp, 'helipad-rotated-edge.json');
+ const helipadOverlapPath = join(temp, 'helipad-next-to-barracks.json');
+ const helipadEdge = {t: 55, x: 150, y: 123, r: true};
+ const helipad = {t: 55, x: 0, y: 0, r: false};
+ const barracks = {t: 0, x: 5, y: 0, r: false};
+ const helipadFixtures = new Map([
+  [helipadEdgePath, {version: 2, objects: [helipadEdge]}],
+  [helipadOverlapPath, {version: 2, objects: [helipad,barracks]}],
+ ]);
+ for (const [path, data] of helipadFixtures) fs.writeFileSync(path,JSON.stringify(data));
+ const checkHelipad = width => spawnSync(process.execPath, [
+  'scripts/check-footprint-change.cjs', 'Prototype Helipad', width, '10', ...helipadFixtures.keys(),
+ ], {encoding:'utf8'});
+
+ const baseline = checkHelipad('5');
+ assert.equal(baseline.status,0,baseline.stderr);
+ assert.deepEqual(JSON.parse(baseline.stdout).layouts.map(row=>row.status),['compatible','compatible']);
+ for (const width of ['11','12']) {
+  const change = checkHelipad(width);
+  assert.equal(change.status,1,change.stderr);
+  const proposed = JSON.parse(change.stdout);
+  assert.equal(proposed.catalogId,55);
+  assert.deepEqual(proposed.currentSize,[5,10]);
+  assert.deepEqual(proposed.layouts,[
+   {path:helipadEdgePath,status:'would-reject',instances:1,reason:'bounds',object:{index:0,...helipadEdge}},
+   {path:helipadOverlapPath,status:'would-reject',instances:1,reason:'overlap',
+    object:{index:1,...barracks},otherObject:{index:0,...helipad},cell:{x:5,y:0}},
+  ]);
+ }
+ for (const [path,data] of helipadFixtures) assert.equal(fs.readFileSync(path,'utf8'),JSON.stringify(data));
+
+ console.log('Footprint impact checks passed for Clone Facility and Prototype Helipad.');
 } finally {
  fs.rmSync(temp, {recursive: true, force: true});
 }
