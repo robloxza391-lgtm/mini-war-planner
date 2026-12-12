@@ -39,6 +39,7 @@ const assert=require('node:assert/strict');
   assert.equal(await dialog,'Неверный файл схемы или файл больше 5 МБ');assert.equal(await page.evaluate(()=>objects[0].x),20);
   await page.locator('#save').click();
   assert.equal(await page.locator('#hint').textContent(),'Сохранено');
+  await page.locator('#viewOptions > summary').click();
   await page.locator('#rings').click();
   const researchTab=page.locator('#tabs [data-tab-key="Research"]');
   await researchTab.click();

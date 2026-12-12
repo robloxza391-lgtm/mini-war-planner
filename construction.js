@@ -32,7 +32,7 @@ function duplicateGroup(){
 }
 $('copy').onclick=duplicateGroup;
 const constructionButtons=[];
-for(const [label,action] of [['← Align L',()=>alignSelection('left')],['Align R →',()=>alignSelection('right')],['↑ Align T',()=>alignSelection('top')],['Align B ↓',()=>alignSelection('bottom')],['← Move',()=>nudgeGroup(-1,0)],['Move →',()=>nudgeGroup(1,0)],['↑ Move',()=>nudgeGroup(0,-1)],['Move ↓',()=>nudgeGroup(0,1)],['Duplicate',duplicateGroup]]){
+for(const [label,action] of [['← Align L',()=>alignSelection('left')],['Align R →',()=>alignSelection('right')],['↑ Align T',()=>alignSelection('top')],['Align B ↓',()=>alignSelection('bottom')],['← Move',()=>nudgeGroup(-1,0)],['Move →',()=>nudgeGroup(1,0)],['↑ Move',()=>nudgeGroup(0,-1)],['Move ↓',()=>nudgeGroup(0,1)]]){
  const b=document.createElement('button');localize(b,label);b.onclick=action;constructionButtons.push(b);constructionRoot.append(b);
 }
 constructionRoot.append(constructionMessage);

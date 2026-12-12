@@ -100,3 +100,11 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 - Restore the Winter rarity for 14 entries using the bundled Wiki snapshot. Existing catalog IDs and footprints are preserved.
 - Validate an imported profile before replacing the current layout. A rejected import leaves the layout, profile and undo history intact.
 - Extend the Node regression suite to cover version 2 import/export, legacy local layouts, gallery templates and rejected profile imports.
+
+## 3.2 RC13 — проверка сохранений и рабочий экран ПК
+
+- Импорт принимает экспорт JSON версии 2 и прежние схемы без поля версии. Неподдерживаемая версия и неверные типы полей профиля отклоняются до обновления схемы, выделения, профиля или истории.
+- Галерея показывает ошибку на карточке повреждённого шаблона. Такой шаблон можно удалить, соседние карточки доступны для загрузки.
+- Верхняя панель компактнее, а сетка, мини-карта и радиусы собраны в меню «Вид». Сохранение, импорт, отмена и повтор доступны с панели. Фильтры и число результатов закреплены над компактным каталогом. Правая панель начинается с выделения и его действий.
+- Поиск использует заранее подготовленный текст карточек на RU/EN. При выборе постройки обновляются кнопки размещения без пересоздания списка.
+- Дополнен аудит каталога. Сохранены игровые значения, размеры, индексы и порядок записей. [Отчёт по данным](data-report.json)

@@ -19,7 +19,7 @@ function syncPreferences(){
  document.body.dataset.density=preferences.density;document.body.dataset.mapSize=preferences.mapSize;document.body.dataset.mapSide=preferences.mapSide;
  document.body.classList.toggle('hideCatalog',!preferences.left);document.body.classList.toggle('hideStats',!preferences.right);
  grid=preferences.grid;mini.hidden=!preferences.minimap;
- $('grid').classList.toggle('active',grid);$('mapToggle').classList.toggle('active',!mini.hidden);
+ setPressed($('grid'),grid);setPressed($('mapToggle'),!mini.hidden);
  for(const [key,control] of Object.entries(prefControls)){if(control.type==='checkbox')control.checked=preferences[key];else control.value=preferences[key]}
  draw();
 }

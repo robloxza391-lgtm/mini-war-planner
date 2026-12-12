@@ -1,8 +1,8 @@
 // Audits bundled records, not live game mechanics.
 const fs=require('node:fs'),assert=require('node:assert/strict');
+const {execFileSync}=require('node:child_process');
 const read=p=>fs.readFileSync(p,'utf8');
-function parseAssignedArray(path,variable){
- const src=read(path);
+function parseAssignedArray(src,variable){
  const prefix='const '+variable+'=';
  const start=src.indexOf(prefix);
  assert(start>=0,variable+' not found');
@@ -11,11 +11,11 @@ function parseAssignedArray(path,variable){
  assert(begin>=0&&end>begin,variable+' is not an array literal');
  return JSON.parse(src.slice(begin,end+1));
 }
-const catalog=parseAssignedArray('catalog.js','catalog');
-const pending=parseAssignedArray('catalog-audit.js','pendingCatalog');
+const catalog=parseAssignedArray(read('catalog.js'),'catalog');
+const pending=parseAssignedArray(read('catalog-audit.js'),'pendingCatalog');
 const source=JSON.parse(read('wiki-data.json'));
 const report=JSON.parse(read('data-report.json'));
-const seen=new Set(),sourceRecords=new Map(source.map(x=>[x.name+'::'+x.source,x]));
+const imageFiles=new Set(),seen=new Set(),sourceRecords=new Map(source.map(x=>[x.name+'::'+x.source,x]));
 assert.equal(sourceRecords.size,source.length,'duplicate module source key');
 assert.equal(catalog.length,report.catalog);
 assert.equal(source.length,report.moduleRows);
@@ -28,8 +28,24 @@ for(const t of [...catalog,...pending]){
  assert(record,'not in module snapshot: '+t.name);
  assert.equal(t.rarity,record.rarity,'rarity differs from snapshot: '+t.name);
  assert.deepEqual(t.stats,record.stats,'stats differ from snapshot: '+t.name);
+ assert.match(t.source,/^\d+_Module_BuildingData_[A-Za-z]+\.txt$/);
+ assert.equal(t.category==='Statues'&&t.provisionalFootprint
+  ? (t.name==='Player Statue'?'BlackMarket':'Special') : t.category,
+  record.category,'category differs from snapshot: '+t.name);
+ if(t.img){
+  assert.match(t.img,/^assets\/[\w]+\.webp$/);
+  assert(!imageFiles.has(t.img),'image reused: '+t.img);
+  imageFiles.add(t.img);
+  const localId=t.img.match(/\d{10,}/)?.[0];
+  assert(localId,'missing local asset ID: '+t.name);
+  assert.equal(localId,record.image?.match(/\d{10,}/)?.[0],'image ID differs from snapshot: '+t.name);
+  const image=fs.readFileSync(t.img);
+  assert.equal(image.toString('ascii',8,12),'WEBP','invalid WebP header: '+t.img);
+ }
+ if(t.provisionalFootprint)assert(!t.img,'unexpected provisional catalog image: '+t.name);
 }
 assert.equal(catalog.length,report.matched);
+assert.equal(imageFiles.size,report.images);
 for(const t of catalog){assert(Number.isInteger(t.w)&&t.w>0);assert(Number.isInteger(t.h)&&t.h>0)}
 for(const t of pending)assert(!('w' in t)&&!('h' in t),'unverified footprint: '+t.name);
 const details=read('details.js');
@@ -44,7 +60,6 @@ for(const [name,sizes] of Object.entries(expected)){
  assert(sizes.length>1&&new Set(sizes.map(x=>x.join('x'))).size>1,'invalid conflict');
  assert(sizes.some(([w,h])=>w===t.w&&h===t.h),'editor dimensions absent from reported conflict');
 }
-console.log('Source consistency OK: '+catalog.length+' placeable, '+pending.length+' reference-only, '+Object.keys(expected).length+' conflicts.');
 for(const {name,previousEditorSize,editorSize,evidence} of report.resolvedSizeConflicts){
  const record=catalog.find(t=>t.name===name);
  assert(record,'resolved footprint references missing record: '+name);
@@ -61,3 +76,39 @@ assert(catalog.slice(143,161).every(t=>t.category==='Statues'&&t.provisionalFoot
 assert.equal(pending.length,0);
 assert.equal(catalog.length,221);
 assert(catalog.slice(161).every(t=>['Special','BlackMarket'].includes(t.category)&&t.provisionalFootprint&&t.w===4&&t.h===4));
+
+// Compare source dimensions separately from the editor footprints written into saves.
+const reportedNames=new Set(report.sizeConflicts.map(([name])=>name));
+const legacyDifferences=[], missingSize=[], tbdSize=[];
+for(const t of catalog){
+ if(t.provisionalFootprint||reportedNames.has(t.name))continue;
+ const size=t.stats.Size;
+ if(size===undefined){missingSize.push(t.name);continue}
+ if(size==='TBD'){tbdSize.push(t.name);continue}
+ const match=size.match(/^(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)(?:\s+studs)?$/i);
+ assert(match,'unrecognized Wiki size: '+t.name+' '+size);
+ const snapshotSize=match.slice(1).map(Number);
+ if(t.w!==snapshotSize[0]||t.h!==snapshotSize[1]){
+  legacyDifferences.push({name:t.name,editorSize:[t.w,t.h],snapshotSize});
+ }
+}
+assert.deepEqual(legacyDifferences,report.legacyFootprintDifferences);
+assert.deepEqual({missing:missingSize.length,tbd:tbdSize},report.legacyFootprintsWithoutSnapshotSize);
+
+if(process.argv.includes('--history')){
+ // A shallow CI checkout can run the snapshot checks without these revisions.
+ for(const [revision,count] of [['693f918',143],['0ca2fb6',161],['09eaf1d',221]]){
+  const historical=parseAssignedArray(execFileSync('git',['show',revision+':catalog.js'],{encoding:'utf8'}),'catalog');
+  assert.equal(historical.length,count);
+  for(const [id,t] of historical.entries()){
+   const current=catalog[id];
+   assert.equal(current.name,t.name,revision+' changed catalog ID '+id);
+   if(reportedNames.has(t.name))continue;
+   const resolved=report.resolvedSizeConflicts.find(item=>item.name===t.name);
+   assert.deepEqual([current.w,current.h],resolved?.editorSize??[t.w,t.h],revision+' changed footprint: '+t.name);
+   if(resolved)assert.deepEqual([t.w,t.h],resolved.previousEditorSize);
+  }
+ }
+ console.log('Catalog IDs and legacy footprints verified across 143, 161 and 221-entry revisions.');
+}
+console.log('Source consistency OK: '+catalog.length+' records, '+imageFiles.size+' local images, '+legacyDifferences.length+' additional legacy footprint differences.');

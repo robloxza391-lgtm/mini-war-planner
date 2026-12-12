@@ -31,9 +31,11 @@ function renderBuildingDetails(){
  const list=detailsNode('dl','buildingStatList');
  for(const [k,v] of Object.entries(t.stats||{})){if(k==='Size'||v===null||v==='')continue;list.append(detailsNode('dt','',tr(k)),detailsNode('dd','',v))}
  if(list.children.length)detailsPanel.append(list);else detailsPanel.append(detailsNode('p','note',ru?'Характеристики отсутствуют':'No statistics available'));
+ const link=detailsNode('a','wikiLink','Wiki / '+t.name);
+ link.href='https://mini-war-roblox.fandom.com/wiki/'+encodeURIComponent(t.name.replace(/ /g,'_'));
+ link.target='_blank';link.rel='noopener';detailsPanel.append(link);
  detailsPanel.append(detailsNode('p','note',ru?'Данные каталога; точность в игре не подтверждена.':'Catalog data; in-game accuracy not verified.'));
 }
 const detailsOldStats=stats;stats=function(){detailsOldStats();renderBuildingDetails()};
-const detailsOldMode=setMode;setMode=function(v){detailsOldMode(v);renderBuildingDetails()};
 renderBuildingDetails();
 document.addEventListener('languagechange',renderBuildingDetails);
