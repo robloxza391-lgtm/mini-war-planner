@@ -8,7 +8,13 @@ const $=id=>document.getElementById(id), c=$('board'),g=c.getContext('2d'),m=$('
  g.strokeStyle=selected.has(o)?'#ffb34e':'#101827';
  g.lineWidth=selected.has(o)?2:1;
  g.strokeRect(0,0,width,height);
- if(width>=12&&height>=10){
+ const image=getMapArtwork(t);
+ if(image?.complete&&image.naturalWidth){
+  g.translate(width/2,height/2);
+  if(o.r)g.rotate(Math.PI/2);
+  const artWidth=t.w*scale, artHeight=t.h*scale;
+  g.drawImage(image,-artWidth/2,-artHeight/2,artWidth,artHeight);
+ }else if(width>=12&&height>=10){
   const label=buildingInitials(t.name);
   const fontSize=Math.min(13,Math.floor(height-4));
   g.font=`700 ${fontSize}px system-ui`;
@@ -85,6 +91,38 @@ function buildingInitials(name){
  const words=name.split(/\s+/);
  return (words.length===1?words[0].slice(0,3):words.slice(0,3).map(word=>word[0]).join('')).toUpperCase();
 }
+const previewArtwork=document.documentElement.dataset?.previewArtwork==='true';
+const mapArtwork=new Map();
+
+function getMapArtwork(building){
+ if(!previewArtwork||!building.img)return null;
+ if(!mapArtwork.has(building.img)){
+  const image=new Image();
+  image.onload=()=>draw();
+  image.src=building.img;
+  mapArtwork.set(building.img,image);
+ }
+ return mapArtwork.get(building.img);
+}
+
+function createBuildingMark(building,className){
+ const mark=document.createElement('div');
+ mark.className=className+' buildingMark';
+ mark.style.borderColor=building.color;
+ mark.setAttribute('aria-hidden','true');
+ const initials=buildingInitials(building.name);
+ if(previewArtwork&&building.img){
+  const image=document.createElement('img');
+  image.alt='';
+  image.loading='lazy';
+  image.onerror=()=>mark.textContent=initials;
+  image.src=building.img;
+  mark.append(image);
+ }else{
+  mark.textContent=initials;
+ }
+ return mark;
+}
 const catalogSearchIndex=buildCatalogSearchIndex();
 function matchCatalog(query,rarity,category){
  const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -135,11 +173,7 @@ function renderCatalog(){
    catalogButtons.set(i,button);
    setPressed(button,type===i);
    localize(button,()=>Object.entries(t.stats||{}).map(([k,v])=>tr(k)+': '+v).join('\n'),'title');
-   const thumb=document.createElement('div');
-   thumb.className='thumb buildingMark';
-   thumb.textContent=buildingInitials(t.name);
-   thumb.style.borderColor=t.color;
-   thumb.setAttribute('aria-hidden','true');
+   const thumb=createBuildingMark(t,'thumb');
    const name=document.createElement('div');name.className='name';name.textContent=t.name;
    const size=document.createElement('div');size.className='size';size.textContent=(t.provisionalFootprint?'~ ':'')+t.w+' × '+t.h;
    if(t.provisionalFootprint){

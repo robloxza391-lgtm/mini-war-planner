@@ -100,4 +100,5 @@ Manual cross-browser acceptance and testing on phones and tablets are deferred. 
 - [ ] Measure the six legacy footprints on the placement grid.
 - [x] Replace the unverified images on the RC14 site with text markers and stage Pages without the archived WebP files.
 - [ ] Review the status of archived files in the repository. See the [image inventory](ASSET_RIGHTS.md).
+- [x] Verify that the optional private preview includes the artwork and the default Pages bundle excludes it.
 - [ ] Review the new building details on desktop.
