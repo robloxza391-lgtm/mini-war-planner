@@ -77,6 +77,7 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 - [ ] Measure Air Base on the placement grid and check affected legacy layouts before changing its footprint.
 - [x] Verify version 2 export and re-import, legacy local layouts, profiles and templates in Node.js. Include rotated edge placements and rejected imports with both undo and redo history.
 - [x] Audit the 221 catalog records, historical indices, image IDs and footprint differences against the bundled Wiki snapshot.
+- [x] User approved the desktop redesign in the RC13 preview.
 - [ ] At 1280×720 and larger, check the toolbar and View menu, filter labels and card wrapping, the visible map area, selection actions, panel scrolling, and focus/disabled styles in RU and EN. Check normal, compact and large interface sizes and panel visibility settings.
 - [ ] Complete the game mechanics and asset redistribution rights review.
 - [ ] Confirm the existing CI and GitHub Pages deployment for the release.
