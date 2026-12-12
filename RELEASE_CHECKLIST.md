@@ -80,7 +80,7 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 - [x] User approved the desktop redesign in the RC13 preview.
 - [ ] At 1280×720 and larger, check the toolbar and View menu, filter labels and card wrapping, the visible map area, selection actions, panel scrolling, and focus/disabled styles in RU and EN. Check normal, compact and large interface sizes and panel visibility settings.
 - [ ] Complete the game mechanics and asset redistribution rights review.
-- [ ] Confirm the existing CI and GitHub Pages deployment for the release.
+- [x] Confirm RC13 CI and GitHub Pages deployment ([run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48955054968)).
 
 Manual cross-browser acceptance and testing on phones and tablets are deferred. See the [roadmap](ROADMAP.md) for the current desktop scope.
 
@@ -90,3 +90,18 @@ Manual cross-browser acceptance and testing on phones and tablets are deferred. 
 - `node tests/source-audit.cjs --history` compares the catalog with Git revisions `693f918`, `0ca2fb6` and `09eaf1d`. Run with repository history available.
 - `node tests/catalog-performance.cjs` compares search against `76df766`. On Node.js v24.22.3, the median of seven samples for 3,000 filters over 221 entries was 641.7 ms before and 18.5 ms after. The placement-selection check counted 442 tile creations before and zero after. This measurement covers filtering and simulated DOM node creation, with browser rendering outside its scope.
 - A separate Node DOM check loaded the actual HTML and scripts. It exercised RU/EN search, focus on a selected tile, rotation, view settings, keyboard movement, delete, undo and redo. It also checked the generated Wiki paths for all records in scope.
+
+## 3.2 RC14 — Data provenance
+
+- [x] Show the Clone Facility observation separately from archived stats.
+- [x] Expose the six unmatched legacy footprints and verify the warnings against the source audit.
+- [x] Match 143 WebP files to their Wiki snapshot entries and Roblox asset IDs. [Image inventory](ASSET_RIGHTS.md)
+- [ ] Verify the Clone Facility purchase price and per-worker display in game.
+- [ ] Measure the six legacy footprints on the placement grid.
+- [x] Add a read-only save compatibility check for proposed dimensions. The checker shares the editor’s layout validation.
+- [x] Replace the unverified images on the RC14 site with text markers and stage Pages without the archived WebP files.
+- [ ] Review the status of archived files in the repository. See the [image inventory](ASSET_RIGHTS.md).
+- [x] Verify that the optional private preview includes the artwork and the default Pages bundle excludes it.
+- [x] Verify the footprint filter against all catalog records and combine it with search and category.
+- [x] Verify in Node that the footprint form identifies overlaps and out-of-bounds placements and leaves the layout and history intact.
+- [ ] Review the new building details on desktop. For the map check, place Clone Facility (10×10) against Barracks, try width 11 and use **Show on map**. Then enter 10 and confirm the warning clears.

@@ -1,4 +1,4 @@
-# Mini War Planner 3.2 RC12
+# Mini War Planner 3.2
 
 Unofficial browser-based planner for Roblox Mini War.
 
@@ -11,10 +11,10 @@ Unofficial browser-based planner for Roblox Mini War.
 Refreshed interface, rarity and category filters, name and area sorting, building details, group alignment and duplication, keyboard movement, persistent display preferences.
 
 ## 3.2 source audit
-Building details display the imported source file. Air Base shows a conflicting-footprint warning. Clone Facility uses a 10×10 footprint based on a placement-grid screenshot. Legacy layouts retain their saved indices and positions. All 221 imported records can be placed. Of these, 78 have provisional footprints. Automated provenance checks compare records with the bundled snapshot.
+Building details display the imported source file. The editor flags the footprint conflict for Air Base and six additional legacy records. Clone Facility uses a 10×10 footprint based on a placement-grid screenshot. Legacy layouts retain their saved indices and positions. All 221 imported records can be placed. Of these, 78 have provisional footprints. Automated provenance checks compare records with the bundled snapshot. See the [image rights inventory](ASSET_RIGHTS.md) for asset provenance.
 
 ## Status
-3.2 RC12 is a release candidate. In-game verification of dimensions and formulas, manual Safari and physical-device testing, and asset rights review are still open.
+3.2 RC13 is the published release candidate. RC14 prepares data provenance and an image rights inventory. In-game verification of dimensions and formulas, manual Safari and physical-device testing, and asset rights review are still open.
 
 ## Data and privacy
 Saved layouts and preferences are stored in the browser. Export JSON backups before clearing browser data. No account or paid backend is required.
@@ -50,3 +50,15 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 
 ## 3.2 RC12 — Localization & Fixes
 Use the EN/RU button to switch the interface and number formatting. The planner keeps open panels, search text, entered values and the selected options when the language changes. Catalog search accepts Russian and English categories and rarities. Building names and quoted Wiki data use the original source text.
+
+## Проверка нового размера постройки
+
+В редакторе откройте карточку Clone Facility или постройки со спорным, условным либо отсутствующим в архиве размером. В разделе **«Проверить размер на схеме»** введите ширину и высоту в клетках. Форма проверяет расстановку на карте с учётом поворота каждого экземпляра. Если есть конфликт, кнопка **«Показать на карте»** наведёт камеру на него и выделит предполагаемый контур.
+
+Для пакетной проверки перед изменением каталога передайте название постройки, предполагаемую ширину и высоту в клетках и один или несколько JSON-файлов:
+
+```sh
+node scripts/check-footprint-change.cjs "Prototype Helipad" 11 10 path/to/layout.json
+```
+
+Размер `11 × 10` в примере условный. Команда использует тот же валидатор размещения, что и редактор. Для каждой схемы она показывает число экземпляров постройки, совместимость и причину отказа. Для пересечения указываются обе постройки и клетка. Невалидная исходная схема отмечается отдельно. При проверке учитывается поворот. Файлы и каталог сохраняются в исходном виде. Код выхода 0 означает, что все схемы совместимы, 1 — что есть отказ, 2 — неверные аргументы.

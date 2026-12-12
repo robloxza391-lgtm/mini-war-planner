@@ -13,6 +13,14 @@ const assert=require('node:assert/strict');
   await page.locator('#search').fill('заводы');
   assert(await page.locator('#catalog .tile').count()>0);
   assert(await page.evaluate(()=>[...document.querySelectorAll('#catalog .tile')].every(b=>catalog[b.dataset.buildingIndex].category==='Factories')));
+  await page.locator('#catalogReset').click();
+  await page.locator('#footprintFilter').selectOption('conflict');
+  assert.equal(await page.locator('#catalog .tile').count(),7);
+  await page.locator('#search').fill('Prototype Helipad');
+  assert.equal(await page.locator('#catalog .tile').count(),1);
+  await page.locator('#catalogReset').click();
+  assert.equal(await page.locator('#footprintFilter').inputValue(),'');
+  assert.equal(await page.locator('#catalog .tile').count(),221);
   await page.locator('#search').fill('Barracks');
   await page.locator('#catalog .tile').filter({hasText:'Barracks'}).first().click();
   await page.locator('#fit').click();
@@ -150,6 +158,32 @@ const assert=require('node:assert/strict');
   assert.match(await scenario.textContent(),/Условный результат: 120,6/);
   assert.equal(await page.evaluate(()=>catalog.length),221);
   assert.equal(await page.evaluate(()=>catalog.filter(t=>t.category==='BlackMarket').length),12);
+  // A proposed footprint can focus the map without changing a saved layout.
+  const conflictingLayout={version:2,objects:[
+   {t:49,x:0,y:0,r:false},
+   {t:0,x:10,y:0,r:false},
+  ]};
+  await page.locator('#file').setInputFiles({
+   name:'footprint-conflict.json',mimeType:'application/json',
+   buffer:Buffer.from(JSON.stringify(conflictingLayout)),
+  });
+  await page.waitForFunction(()=>objects.length===2&&objects[0].t===49);
+  await page.locator('#tabs [data-tab-key="Stats"]').click();
+  await page.locator('#search').fill('Clone Facility');
+  await page.locator('#catalog .tile').filter({has:page.getByText('Clone Facility',{exact:true})}).click();
+  const check=page.locator('.footprintCheck');
+  await check.locator('summary').click();
+  await check.locator('input').first().fill('11');
+  await check.locator('button[type="submit"]').click();
+  assert.match(await check.locator('[role="status"]').textContent(),/X 10, Y 0/);
+  const stateBeforeFocus=await page.evaluate(()=>JSON.stringify({objects,history,future,profile}));
+  await check.locator('button[type="button"]').click();
+  assert.deepEqual(await page.evaluate(()=>footprintPreview.cell),{x:10,y:0});
+  assert.equal(await page.evaluate(()=>JSON.stringify({objects,history,future,profile})),stateBeforeFocus);
+  await check.locator('input').first().fill('10');
+  assert.equal(await page.evaluate(()=>footprintPreview),null);
+  await check.locator('button[type="submit"]').click();
+  assert.match(await check.locator('[role="status"]').textContent(),/Проверено экземпляров: 1/);
   assert.deepEqual(errors,[]);
   if(engine==='chromium'){
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});

@@ -1,6 +1,7 @@
 // Audits bundled records, not live game mechanics.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
+const vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
 function parseAssignedArray(src,variable){
  const prefix='const '+variable+'=';
@@ -48,8 +49,8 @@ assert.equal(catalog.length,report.matched);
 assert.equal(imageFiles.size,report.images);
 for(const t of catalog){assert(Number.isInteger(t.w)&&t.w>0);assert(Number.isInteger(t.h)&&t.h>0)}
 for(const t of pending)assert(!('w' in t)&&!('h' in t),'unverified footprint: '+t.name);
-const details=read('details.js');
-const match=details.match(/const reportedSizeConflicts=([^;]+);/);
+const footprints=read('footprints.js');
+const match=footprints.match(/const reportedSizeConflicts=([^;]+);/);
 assert(match,'UI conflict ledger missing');
 const displayed=JSON.parse(match[1]);
 const expected=Object.fromEntries(report.sizeConflicts.map(([name,...sizes])=>[name,sizes]));
@@ -93,7 +94,30 @@ for(const t of catalog){
  }
 }
 assert.deepEqual(legacyDifferences,report.legacyFootprintDifferences);
+const uiFootprintContext=vm.createContext({catalog,tr:value=>value,document:{documentElement:{}}});
+vm.runInContext(footprints,uiFootprintContext);
+const visibleDifferences=vm.runInContext(`JSON.stringify(catalog.flatMap(building=>{
+ const snapshotSize=snapshotFootprintDifference(building);
+ return snapshotSize?[{name:building.name,editorSize:[building.w,building.h],snapshotSize}]:[];
+}))`,uiFootprintContext);
+assert.deepEqual(JSON.parse(visibleDifferences),report.legacyFootprintDifferences,'footprint warnings differ from audit');
 assert.deepEqual({missing:missingSize.length,tbd:tbdSize},report.legacyFootprintsWithoutSnapshotSize);
+
+const app=read('app.js');
+vm.runInContext(app.slice(app.indexOf('function buildCatalogSearchIndex('),app.indexOf('const catalogButtons=')),uiFootprintContext);
+const matchNames=(query,rarity,category,status)=>JSON.parse(vm.runInContext(
+ 'JSON.stringify(matchCatalog(...'+JSON.stringify([query,rarity,category,status])+').map(({t})=>t.name))',
+ uiFootprintContext,
+));
+assert.deepEqual(matchNames('','','All','conflict'),catalog.filter(t=>
+ reportedNames.has(t.name)||legacyDifferences.some(row=>row.name===t.name)).map(t=>t.name));
+assert.deepEqual(matchNames('','','All','provisional'),report.provisionalFootprints);
+assert.deepEqual(matchNames('','','All','missing').sort(),[...missingSize,...tbdSize].sort());
+assert.deepEqual(matchNames('Prototype Helipad','','All','conflict'),['Prototype Helipad']);
+assert.deepEqual(matchNames('Soldier','','Statues','provisional'),['Soldier Statue']);
+assert.deepEqual(matchNames('Clone Facility','','All','conflict'),[]);
+assert.equal(matchNames('','','All','').length,catalog.length);
+
 
 if(process.argv.includes('--history')){
  // A shallow CI checkout can run the snapshot checks without these revisions.

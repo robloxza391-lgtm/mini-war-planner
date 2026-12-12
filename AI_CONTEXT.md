@@ -1,5 +1,5 @@
 # Mini War Planner — context
-Browser-based unofficial Roblox Mini War base planner. Published baseline: 3.2 RC12. The RC13 desktop changes are on a separate development branch. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: game-data verification, legacy-save compatibility and asset rights review for the PC release. Manual cross-browser and physical mobile-device testing are deferred. See the current scope in ROADMAP.md. Optimizer and local gallery implemented; RC5 Chromium smoke checks passed, broader acceptance pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
+Browser-based unofficial Roblox Mini War base planner. Published baseline: 3.2 RC13 (014f5a6). RC14 data provenance changes are on a development branch. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: game-data verification, legacy-save compatibility and asset rights review for the PC release. Manual cross-browser and physical mobile-device testing are deferred. See the current scope in ROADMAP.md. Optimizer and local gallery implemented; RC5 Chromium smoke checks passed, broader acceptance pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
 
 
 ## 3.0 Beta status
@@ -41,3 +41,7 @@ Use explicit UI localization bindings in locale.js. Use stable tab keys and keep
 ## 3.2 RC13 desktop handoff
 
 The compatibility pass started from main at 76df766. Historical layouts use numeric catalog indices, integer x/y, boolean r, version 2 exports and unversioned local layouts or gallery entries. Profiles may omit sections. Import validates both layout and any supplied profile before changing state. Keep profile normalization for recognized names and limits. Catalog history checks cover the 143-, 161- and 221-entry revisions. See the release checklist for Node commands and pending desktop visual acceptance.
+
+## 3.2 RC14 data provenance
+
+Clone Facility observations appear separately from the bundled snapshot values. The observed price and per-worker display need additional in-game evidence before changing calculations. The six historical footprint differences now appear in building details. The image inventory tracks provenance; redistribution permission remains unconfirmed. See ASSET_RIGHTS.md.

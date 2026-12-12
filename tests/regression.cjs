@@ -3,9 +3,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 for(const p of fs.readdirSync('.').filter(p=>p.endsWith('.js')))new vm.Script(read(p),{filename:p});
 const ctx=vm.createContext({});
 const app=read('app.js');
-const dimensions=app.slice(app.indexOf('const W='),app.indexOf('let objects='))
- +app.slice(app.indexOf('const dims='),app.indexOf('const clone='));
-vm.runInContext(read('catalog.js')+'\n'+dimensions,ctx);
+vm.runInContext(read('catalog.js')+'\n'+read('layout.js'),ctx);
 vm.runInContext(app.slice(app.indexOf('function numeric('),app.indexOf('function totals(')),ctx);
 vm.runInContext(read('economy.js').split('function economyPanel')[0],ctx);vm.runInContext(read('optimizer.js').split('let optPlan=')[0],ctx);
 const cat=vm.runInContext('catalog',ctx);for(const t of cat){assert(Number.isInteger(t.w)&&t.w>0&&Number.isInteger(t.h)&&t.h>0);if(t.img)assert(fs.existsSync(t.img),t.img)}
@@ -35,7 +33,6 @@ console.log('Preferences normalization checks passed');
 
 require('./source-audit.cjs');
 
-vm.runInContext(app.slice(app.indexOf('function validateLayout('),app.indexOf('function applyLayout(')),ctx);
 const checkLayout=data=>vm.runInContext('validateLayout('+JSON.stringify(data)+')',ctx);
 assert.equal(checkLayout({objects:[]}).length,0);
 assert.equal(checkLayout({version:2,objects:[{t:0,x:0,y:0,r:false,extra:1}]})[0].extra,undefined);
@@ -67,6 +64,11 @@ assert.equal(vm.runInContext('valid('+JSON.stringify(adjacentClone)+')',ctx),tru
 assert.equal(vm.runInContext('valid('+JSON.stringify(overlappingClone)+')',ctx),false);
 console.log('Clone Facility legacy layout and placement checks passed');
 
+const cloneEconomy=vm.runInContext('economyModel([{t:49}],100,{farm:0,market:0},{})',ctx);
+assert.equal(cloneEconomy.income,0);
+assert.deepEqual([...cloneEconomy.unknown],['Clone Facility']);
+
+
 vm.runInContext(read('military.js').match(/function radiusOf[^\n]+/)[0],ctx);
 vm.runInContext(read('statues.js').split('// UI')[0],ctx);
 assert.equal(vm.runInContext("statueCoverage({t:catalog.findIndex(t=>t.name==='Soldier Statue'),x:0,y:0},[{t:0,x:8,y:0},{t:0,x:30,y:0}]).length",ctx),1);
@@ -78,3 +80,7 @@ assert.equal(vm.runInContext('statueScenario(100,Infinity)',ctx),null);
 assert.equal(vm.runInContext("statueEffectRows(catalog.find(t=>t.name==='Soldier Statue'))[0].value",ctx),'+20% Military Unit Damage');
 
 require('./save-compatibility.cjs');
+
+require('./site-bundle.cjs');
+
+require('./check-footprint-change.cjs');

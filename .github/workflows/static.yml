@@ -41,11 +41,13 @@ jobs:
         run: |
           npm install --no-save --package-lock=false playwright@1.51.1
           npx playwright install --with-deps ${{ matrix.browser }}
+      - name: Stage website files
+        run: node scripts/stage-pages.cjs "$RUNNER_TEMP/mini-war-pages"
       - name: Browser smoke tests
         env:
           BROWSER_ENGINE: ${{ matrix.browser }}
         run: |
-          python3 -m http.server 8765 --bind 127.0.0.1 &
+          python3 -m http.server 8765 --bind 127.0.0.1 --directory "$RUNNER_TEMP/mini-war-pages" &
           server=$!
           trap 'kill "$server"' EXIT
           for i in $(seq 1 30); do curl -fsS http://127.0.0.1:8765/ >/dev/null && break; sleep 1; done
@@ -63,11 +65,12 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Pages
         uses: actions/configure-pages@v5
+      - name: Stage website files
+        run: node scripts/stage-pages.cjs "$RUNNER_TEMP/mini-war-pages"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          # Upload entire repository
-          path: '.'
+          path: ${{ runner.temp }}/mini-war-pages
           name: github-pages-${{ github.run_attempt }}
       - name: Wait for artifact metadata
         env:
