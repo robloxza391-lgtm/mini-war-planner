@@ -8,28 +8,56 @@ const $=id=>document.getElementById(id), c=$('board'),g=c.getContext('2d'),m=$('
  g.strokeStyle=selected.has(o)?'#ffb34e':'#101827';
  g.lineWidth=selected.has(o)?2:1;
  g.strokeRect(0,0,width,height);
- const image=getMapArtwork(t);
- if(image?.complete&&image.naturalWidth){
-  g.translate(width/2,height/2);
-  if(o.r)g.rotate(Math.PI/2);
-  const square=Math.min(t.w,t.h)*scale;
-  const archived=previewArtwork&&t.img;
-  const artWidth=archived?t.w*scale:square, artHeight=archived?t.h*scale:square;
-  g.drawImage(image,-artWidth/2,-artHeight/2,artWidth,artHeight);
- }else if(width>=12&&height>=10){
-  const label=buildingInitials(t.name);
-  const fontSize=Math.min(13,Math.floor(height-4));
-  g.font=`700 ${fontSize}px system-ui`;
-  g.textAlign='center';
-  g.textBaseline='middle';
-  g.strokeStyle='#101827';
-  g.lineWidth=2;
-  g.strokeText(label,width/2,height/2,width-4);
-  g.fillStyle='#f8fafc';
-  g.fillText(label,width/2,height/2,width-4);
- }
+ paintBuildingLabel(t.name,width,height);
  g.restore();
 }
+
+const buildingLabelCache=new Map();
+let buildingLabelScale;
+function paintBuildingLabel(name,width,height){
+ if(width<12||height<12)return;
+ if(scale!==buildingLabelScale){
+  buildingLabelCache.clear();
+  buildingLabelScale=scale;
+ }
+ const key=name+':'+width+':'+height;
+ if(!buildingLabelCache.has(key))buildingLabelCache.set(key,fitBuildingLabel(name,width-6,height-6));
+ const label=buildingLabelCache.get(key);
+ if(!label)return;
+
+ g.font=label.font;
+ g.textAlign='center';
+ g.textBaseline='middle';
+ g.strokeStyle='#101827';
+ g.lineWidth=1.6;
+ g.lineJoin='round';
+ g.fillStyle='#fff';
+ for(const [index,line] of label.lines.entries()){
+  const y=height/2+(index-(label.lines.length-1)/2)*label.lineHeight;
+  g.strokeText(line,width/2,y);
+  g.fillText(line,width/2,y);
+ }
+}
+
+function fitBuildingLabel(name,width,height){
+ const words=name.split(/\s+/);
+ for(let size=Math.min(18,Math.floor(height));size>=7;size--){
+  const font=`700 ${size}px system-ui`;
+  g.font=font;
+  const lineHeight=Math.ceil(size*1.15);
+  if(words.some(word=>g.measureText(word).width>width))continue;
+  const lines=[words[0]];
+  for(const word of words.slice(1)){
+   const last=lines.length-1;
+   const candidate=lines[last]+' '+word;
+   if(g.measureText(candidate).width<=width)lines[last]=candidate;
+   else lines.push(word);
+  }
+  if(lines.length*lineHeight<=height)return {font,lineHeight,lines};
+ }
+ return null;
+}
+
 function draw(){g.clearRect(0,0,c.width,c.height);g.fillStyle='#172437';g.fillRect(ox,oy,W*scale,H*scale);if(grid){g.strokeStyle='#34435a';g.lineWidth=.5;g.beginPath();let step=scale<3?8:1;g.strokeStyle='#253448';for(let x=0;x<=W;x+=step){g.moveTo(ox+x*scale,oy);g.lineTo(ox+x*scale,oy+H*scale)}for(let y=0;y<=H;y+=step){g.moveTo(ox,oy+y*scale);g.lineTo(ox+W*scale,oy+y*scale)}g.stroke();g.beginPath();g.strokeStyle='#42536b';g.lineWidth=.8;for(let x=0;x<=W;x+=8){g.moveTo(ox+x*scale,oy);g.lineTo(ox+x*scale,oy+H*scale)}for(let y=0;y<=H;y+=8){g.moveTo(ox,oy+y*scale);g.lineTo(ox+W*scale,oy+y*scale)}g.stroke()}g.strokeStyle='#63728c';g.strokeRect(ox,oy,W*scale,H*scale);objects.forEach(o=>paint(o));if(type!==null&&hover&&mode==='select'&&hover.x>=0&&hover.y>=0&&hover.x<W&&hover.y<H){let o={t:type,x:hover.x,y:hover.y,r:rot};let [w,h]=dims(o);g.save();g.beginPath();g.rect(ox,oy,W*scale,H*scale);g.clip();paint(o,.55);g.strokeStyle=valid(o)?'#7df0ad':'#ff6262';g.strokeRect(ox+o.x*scale,oy+o.y*scale,w*scale,h*scale);g.restore()}if(drag?.kind==='area'&&hover){g.strokeStyle='#ffb34e';g.strokeRect(ox+drag.x*scale,oy+drag.y*scale,(hover.x-drag.x)*scale,(hover.y-drag.y)*scale)}m.fillStyle='#101b2c';m.fillRect(0,0,W,H);for(let o of objects){m.fillStyle=catalog[o.t].color;m.fillRect(o.x,o.y,...dims(o))}m.strokeStyle='#fff';m.strokeRect(-ox/scale,-oy/scale,c.width/scale,c.height/scale);$('zoom').textContent=Math.round(scale/4*100)+'%'}function numeric(v){if(typeof v!=='string')return null;let m=v.trim().match(/^\+?\$?([0-9][0-9,]*(?:\.[0-9]+)?)\s*([KMBT])?$/i);return m?Number(m[1].replace(/,/g,''))*({K:1e3,M:1e6,B:1e9,T:1e12}[m[2]?.toUpperCase()]||1):null}
 function totals(){let a={cost:0,unknown:0,housing:0,jobs:0,military:0,strength:0};for(let o of objects){let t=catalog[o.t],s=t.stats||{},cost=typeof s.Cost==='string'&&s.Cost.startsWith('$')?numeric(s.Cost):null;if(cost===null)a.unknown++;else a.cost+=cost;let slots=numeric(s['Civilian Slots']);if(t.category==='Houses'&&slots!==null)a.housing+=slots;if(t.category==='Factories'&&slots!==null)a.jobs+=slots;if(t.category==='Military'){a.military+=numeric(s['Military Slots'])||0;a.strength+=numeric(s.Strength)||0}}return a}
 function metric(root,k,v){let d=document.createElement('div');d.className='metric';localizeCaption(d,k);let b=document.createElement('b');if(typeof v==='function')localize(b,v);else b.textContent=v;d.append(b);root.append(d)}
@@ -95,30 +123,8 @@ function buildingInitials(name){
 }
 const previewArtwork=document.documentElement.dataset?.previewArtwork==='true';
 const originalArtwork=new Map(catalog.map((building,id)=>[building,`artwork/${id}.webp`]));
-const mapArtwork=new Map();
-let artworkRedrawPending=false;
-
 function buildingArtworkPath(building){
  return previewArtwork&&building.img?building.img:originalArtwork.get(building);
-}
-
-function getMapArtwork(building){
- const path=buildingArtworkPath(building);
- if(!path)return null;
- if(!mapArtwork.has(path)){
-  const image=new Image();
-  image.onload=()=>{
-   if(artworkRedrawPending)return;
-   artworkRedrawPending=true;
-   requestAnimationFrame(()=>{
-    artworkRedrawPending=false;
-    draw();
-   });
-  };
-  image.src=path;
-  mapArtwork.set(path,image);
- }
- return mapArtwork.get(path);
 }
 
 function createBuildingMark(building,className){

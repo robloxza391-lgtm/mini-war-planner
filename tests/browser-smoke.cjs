@@ -35,7 +35,31 @@ const assert=require('node:assert/strict');
   const pos=await page.evaluate(()=>({x:ox+scale*2.5,y:oy+scale*2.5}));
   await page.locator('#board').click({position:pos});
   assert.equal(await page.evaluate(()=>objects.length),1);
-  await page.waitForFunction(path=>mapArtwork.get(path)?.naturalWidth>0,artworkPath);
+  const mapLabels=await page.evaluate(()=>{
+   const calls=[];
+   const fillText=g.fillText, savedScale=scale;
+   g.fillText=function(text,x,y){
+    calls.push({text,x,y,rotation:g.getTransform().b});
+    fillText.call(this,text,x,y);
+   };
+   try {
+    scale=10;
+    paint(objects[0]);
+    paint({t:55,x:10,y:15,r:false});
+    paint({t:55,x:10,y:25,r:true});
+   } finally {
+    g.fillText=fillText;
+    scale=savedScale;
+    draw();
+   }
+   return calls;
+  });
+  assert.deepEqual(mapLabels.filter(label=>label.x===40).map(label=>label.text),['Barracks']);
+  const narrow=mapLabels.filter(label=>label.x===25);
+  assert.deepEqual(narrow.map(label=>label.text),['Prototype','Helipad']);
+  assert.ok(narrow[0].y<50&&narrow[1].y>50);
+  assert.equal(mapLabels.filter(label=>label.x===50).map(label=>label.text).join(' '),'Prototype Helipad');
+  assert.ok(mapLabels.every(label=>label.rotation===0));
   await page.locator('#undo').click();
   assert.equal(await page.evaluate(()=>objects.length),0);
   await page.locator('#redo').click();

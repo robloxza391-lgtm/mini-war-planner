@@ -53,3 +53,5 @@ The footprint preview marks a cell just outside the map when an expanded footpri
 Standard RC16 builds use original isometric artwork for each catalog ID. Regenerate it with `python3 scripts/draw-building-art.py`. The built-in private comparison flag also includes the archived material. GitHub Pages must use the standard build. See ASSET_RIGHTS.md.
 
 Grid Planner is a read-only secondary catalog of 122 entries, with 114 exact name matches and three possible aliases. The snapshot is local and has no live service dependency. The source defaults to 8×8 for unrecorded footprints. Placement, save IDs and economy calculations continue to use our catalog. See CATALOG_GRID_AUDIT.md.
+
+The board renders full building names on colored footprints. Names wrap within the available space and stay horizontal when a footprint rotates. Artwork remains in the catalog and building cards.
