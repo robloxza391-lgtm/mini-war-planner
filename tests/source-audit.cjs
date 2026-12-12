@@ -1,6 +1,7 @@
 // Audits bundled records, not live game mechanics.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process');
+const vm=require('node:vm');
 const read=p=>fs.readFileSync(p,'utf8');
 function parseAssignedArray(src,variable){
  const prefix='const '+variable+'=';
@@ -93,6 +94,16 @@ for(const t of catalog){
  }
 }
 assert.deepEqual(legacyDifferences,report.legacyFootprintDifferences);
+const uiFootprintContext=vm.createContext({catalog});
+vm.runInContext(
+ details.slice(details.indexOf('const reportedSizeConflicts='),details.indexOf('function cloneFacilityObservation(')),
+ uiFootprintContext,
+);
+const visibleDifferences=vm.runInContext(`JSON.stringify(catalog.flatMap(building=>{
+ const snapshotSize=snapshotFootprintDifference(building);
+ return snapshotSize?[{name:building.name,editorSize:[building.w,building.h],snapshotSize}]:[];
+}))`,uiFootprintContext);
+assert.deepEqual(JSON.parse(visibleDifferences),report.legacyFootprintDifferences,'footprint warnings differ from audit');
 assert.deepEqual({missing:missingSize.length,tbd:tbdSize},report.legacyFootprintsWithoutSnapshotSize);
 
 if(process.argv.includes('--history')){

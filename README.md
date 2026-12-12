@@ -1,4 +1,4 @@
-# Mini War Planner 3.2 RC12
+# Mini War Planner 3.2
 
 Unofficial browser-based planner for Roblox Mini War.
 
@@ -11,10 +11,10 @@ Unofficial browser-based planner for Roblox Mini War.
 Refreshed interface, rarity and category filters, name and area sorting, building details, group alignment and duplication, keyboard movement, persistent display preferences.
 
 ## 3.2 source audit
-Building details display the imported source file. Air Base shows a conflicting-footprint warning. Clone Facility uses a 10×10 footprint based on a placement-grid screenshot. Legacy layouts retain their saved indices and positions. All 221 imported records can be placed. Of these, 78 have provisional footprints. Automated provenance checks compare records with the bundled snapshot.
+Building details display the imported source file. The editor flags the footprint conflict for Air Base and six additional legacy records. Clone Facility uses a 10×10 footprint based on a placement-grid screenshot. Legacy layouts retain their saved indices and positions. All 221 imported records can be placed. Of these, 78 have provisional footprints. Automated provenance checks compare records with the bundled snapshot. See the [image rights inventory](ASSET_RIGHTS.md) for asset provenance.
 
 ## Status
-3.2 RC12 is a release candidate. In-game verification of dimensions and formulas, manual Safari and physical-device testing, and asset rights review are still open.
+3.2 RC13 is the published release candidate. RC14 prepares data provenance and an image rights inventory. In-game verification of dimensions and formulas, manual Safari and physical-device testing, and asset rights review are still open.
 
 ## Data and privacy
 Saved layouts and preferences are stored in the browser. Export JSON backups before clearing browser data. No account or paid backend is required.

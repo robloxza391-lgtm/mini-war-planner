@@ -67,6 +67,11 @@ assert.equal(vm.runInContext('valid('+JSON.stringify(adjacentClone)+')',ctx),tru
 assert.equal(vm.runInContext('valid('+JSON.stringify(overlappingClone)+')',ctx),false);
 console.log('Clone Facility legacy layout and placement checks passed');
 
+const cloneEconomy=vm.runInContext('economyModel([{t:49}],100,{farm:0,market:0},{})',ctx);
+assert.equal(cloneEconomy.income,0);
+assert.deepEqual([...cloneEconomy.unknown],['Clone Facility']);
+
+
 vm.runInContext(read('military.js').match(/function radiusOf[^\n]+/)[0],ctx);
 vm.runInContext(read('statues.js').split('// UI')[0],ctx);
 assert.equal(vm.runInContext("statueCoverage({t:catalog.findIndex(t=>t.name==='Soldier Statue'),x:0,y:0},[{t:0,x:8,y:0},{t:0,x:30,y:0}]).length",ctx),1);
