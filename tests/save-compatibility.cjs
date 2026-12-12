@@ -173,8 +173,9 @@ async function run(){
  assert.match(submit(12,10),/X 150, Y 118.*за карту/);
  assert.equal(locate.hidden,false);
  locate.onclick();
- assert.deepEqual(state('outlineCalls.at(-1)'),[300,236,40,48]);
- assert.deepEqual(state('[ox,oy]'),[-300,-236]);
+ assert.deepEqual(state('footprintPreview.cell'),{x:155,y:128});
+ assert.deepEqual(state('outlineCalls.slice(-2)'),[[298,214,40,48],[318,254,4,4]]);
+ assert.deepEqual(state('[ox,oy]'),[-302,-258]);
  assert.deepEqual(state('{objects, profile, history, future, catalog}'),snapshot);
  assert.match(submit(10,10),/Проверено экземпляров: 1/);
  assert.equal(locate.hidden,true);

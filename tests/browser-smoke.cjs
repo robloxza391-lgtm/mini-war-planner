@@ -3,7 +3,9 @@ const engine=process.env.BROWSER_ENGINE||'chromium';
 if(!['chromium','firefox','webkit'].includes(engine))throw Error('Unsupported browser engine');
 const assert=require('node:assert/strict');
 (async()=>{
- const browser=await playwright[engine].launch({headless:true});
+ const browser=await playwright[engine].launch({
+  headless:true,executablePath:process.env.BROWSER_EXECUTABLE_PATH||undefined,
+ });
  try{
   const page=await browser.newPage({viewport:{width:1440,height:900}});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -179,13 +181,45 @@ const assert=require('node:assert/strict');
   const stateBeforeFocus=await page.evaluate(()=>JSON.stringify({objects,history,future,profile}));
   await check.locator('button[type="button"]').click();
   assert.deepEqual(await page.evaluate(()=>footprintPreview.cell),{x:10,y:0});
+  const board=await page.locator('#board').boundingBox();
+  const startX=board.x+board.width/2,startY=board.y+board.height/2;
+  const cameraBeforePan=await page.evaluate(()=>({ox,oy}));
+  await page.mouse.move(startX,startY);
+  await page.mouse.down({button:'middle'});
+  await page.mouse.move(startX+24,startY+16);
+  await page.mouse.up({button:'middle'});
+  const cameraAfterPan=await page.evaluate(()=>({ox,oy}));
+  assert.ok(Math.abs(cameraAfterPan.ox-cameraBeforePan.ox-24)<.01);
+  assert.ok(Math.abs(cameraAfterPan.oy-cameraBeforePan.oy-16)<.01);
+  assert.deepEqual(await page.evaluate(()=>footprintPreview.cell),{x:10,y:0});
+  assert.match(await check.locator('[role="status"]').textContent(),/X 10, Y 0/);
   assert.equal(await page.evaluate(()=>JSON.stringify({objects,history,future,profile})),stateBeforeFocus);
   await check.locator('input').first().fill('10');
   assert.equal(await page.evaluate(()=>footprintPreview),null);
   await check.locator('button[type="submit"]').click();
   assert.match(await check.locator('[role="status"]').textContent(),/Проверено экземпляров: 1/);
+  for(const [object,expected] of [
+   [{t:49,x:150,y:0,r:false},{x:160,y:5}],
+   [{t:49,x:0,y:118,r:true},{x:5,y:128}],
+  ]){
+   await page.locator('#file').setInputFiles({
+    name:'footprint-edge.json',mimeType:'application/json',
+    buffer:Buffer.from(JSON.stringify({version:2,objects:[object]})),
+   });
+   await page.waitForFunction(({x,y})=>objects.length===1&&objects[0].x===x&&objects[0].y===y,object);
+   assert.equal(await check.locator('[role="status"]').textContent(),'');
+   await check.locator('input').first().fill('11');
+   await check.locator('button[type="submit"]').click();
+   assert.match(await check.locator('[role="status"]').textContent(),/выйдет за карту/);
+   await check.locator('button[type="button"]').click();
+   assert.deepEqual(await page.evaluate(()=>footprintPreview.cell),expected);
+   assert.equal(await page.evaluate(()=>{
+    const {x,y}=footprintPreview.cell;
+    return Math.abs(ox+(x+.5)*scale-c.width/2)<.01&&Math.abs(oy+(y+.5)*scale-c.height/2)<.01;
+   }),true);
+  }
   assert.deepEqual(errors,[]);
-  if(engine==='chromium'){
+  if(engine==='chromium'&&process.env.DESKTOP_ONLY!=='1'){
   const mobile=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true});
   try{
    const phone=await mobile.newPage();await phone.goto(page.url(),{waitUntil:'load'});

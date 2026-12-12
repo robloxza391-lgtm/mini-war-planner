@@ -125,3 +125,8 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 - Documented the difference between the 5×10 editor footprint and `11.5x10` in the bundled Wiki snapshot.
 - Added legacy-save compatibility checks for a rotated Helipad at the map edge and a Helipad adjacent to another building.
 - Preserved the editor footprint and catalog ID pending a measurement of the in-game placement grid.
+
+## 3.2 RC16 — проверка размещения на ПК
+
+- «Показать на карте» выделяет клетку за границей карты при проверке предложенного размера, учитывая поворот постройки.
+- Перемещение карты средней кнопкой мыши сохраняет результат проверки и её подсветку.

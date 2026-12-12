@@ -36,15 +36,21 @@ function resetFootprintCheck(){
 
 function showFootprintConflict(check,buildingId,width,height){
  const object=check.object.t===buildingId?check.object:check.otherObject;
- const [currentWidth,currentHeight]=dims(object);
- const focusX=check.cell?check.cell.x+.5:object.x+currentWidth/2;
- const focusY=check.cell?check.cell.y+.5:object.y+currentHeight/2;
+ const proposedWidth=object.r?height:width,proposedHeight=object.r?width:height;
+ let cell=check.cell;
+ if(check.reason==='bounds'){
+  if(object.x+proposedWidth>W){
+   cell={x:W,y:Math.min(H-1,object.y+Math.floor(proposedHeight/2))};
+  }else{
+   cell={x:Math.min(W-1,object.x+Math.floor(proposedWidth/2)),y:H};
+  }
+ }
  footprintPreview={
   x:object.x,y:object.y,
-  width:object.r?height:width,height:object.r?width:height,cell:check.cell,
+  width:proposedWidth,height:proposedHeight,cell,
  };
- ox=c.width/2-focusX*scale;
- oy=c.height/2-focusY*scale;
+ ox=c.width/2-(cell.x+.5)*scale;
+ oy=c.height/2-(cell.y+.5)*scale;
  draw();
 }
 

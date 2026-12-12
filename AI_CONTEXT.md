@@ -45,3 +45,7 @@ The compatibility pass started from main at 76df766. Historical layouts use nume
 ## 3.2 RC14 data provenance
 
 Clone Facility observations appear separately from the bundled snapshot values. The observed price and per-worker display need additional in-game evidence before changing calculations. The six historical footprint differences now appear in building details. The image inventory tracks provenance; redistribution permission remains unconfirmed. See ASSET_RIGHTS.md.
+
+## 3.2 RC16 PC development
+
+The footprint preview marks a cell just outside the map when an expanded footprint crosses the right or bottom edge. Middle-button panning preserves the result. A layout edit clears it. Run the existing smoke suite with `DESKTOP_ONLY=1` for desktop checks only. RC15 is the published release while RC16 is in development.

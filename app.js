@@ -187,7 +187,22 @@ function renderCatalog(){
   }
  }
 }
-function fit(){scale=Math.max(.5,Math.min((c.width-40)/W,(c.height-40)/H));ox=(c.width-W*scale)/2;oy=(c.height-H*scale)/2;draw()}function resize(){c.width=c.clientWidth;c.height=c.clientHeight;fit()}function point(e){let r=c.getBoundingClientRect();return {x:Math.floor((e.clientX-r.left-ox)/scale),y:Math.floor((e.clientY-r.top-oy)/scale)}}function hit(p){for(let i=objects.length-1;i>=0;i--){const o=objects[i],[w,h]=dims(o);if(p.x>=o.x&&p.x<o.x+w&&p.y>=o.y&&p.y<o.y+h)return o}}c.oncontextmenu=e=>e.preventDefault();c.onpointerdown=e=>{let p=point(e);hover=p;c.setPointerCapture(e.pointerId);if(mode==='pan'||e.button===1){drag={kind:'pan',x:e.clientX,y:e.clientY,ox,oy};return}if(e.button===2){let o=hit(p);if(o){snapshot();objects=objects.filter(a=>a!==o);selected.delete(o);stats()}return}if(mode==='area'){drag={kind:'area',...p};return}if(type!==null){let o={t:type,...p,r:rot};if(valid(o)){snapshot();objects.push(o);stats()}return}let o=hit(p);selected.clear();if(o){selected.add(o);drag={kind:'move',o,x:p.x,y:p.y,old:clone(o),before:clone(objects)}}stats()};c.onpointermove=e=>{hover=point(e);$('coords').textContent=hover.x>=0&&hover.y>=0&&hover.x<W&&hover.y<H?`X ${hover.x} / Y ${hover.y}`:'X — / Y —';if(drag?.kind==='pan'){ox=drag.ox+e.clientX-drag.x;oy=drag.oy+e.clientY-drag.y}else if(drag?.kind==='move'){let o={...drag.old,x:drag.old.x+hover.x-drag.x,y:drag.old.y+hover.y-drag.y};if(valid(o,new Set([drag.o])))Object.assign(drag.o,o)}draw()};c.onpointercancel=()=>{if(drag?.kind==='move')Object.assign(drag.o,drag.old);drag=null;hover=null;stats()};c.onpointerleave=()=>{if(!drag){hover=null;draw()}};c.onpointerup=()=>{if(drag?.kind==='area'&&hover){selected=new Set(objects.filter(o=>{let [w,h]=dims(o);return o.x<Math.max(drag.x,hover.x)&&o.x+w>Math.min(drag.x,hover.x)&&o.y<Math.max(drag.y,hover.y)&&o.y+h>Math.min(drag.y,hover.y)}))}if(drag?.kind==='move'&&(drag.o.x!==drag.old.x||drag.o.y!==drag.old.y)){history.push(drag.before);if(history.length>100)history.shift();future=[]}drag=null;stats()};
+function fit(){scale=Math.max(.5,Math.min((c.width-40)/W,(c.height-40)/H));ox=(c.width-W*scale)/2;oy=(c.height-H*scale)/2;draw()}function resize(){c.width=c.clientWidth;c.height=c.clientHeight;fit()}function point(e){let r=c.getBoundingClientRect();return {x:Math.floor((e.clientX-r.left-ox)/scale),y:Math.floor((e.clientY-r.top-oy)/scale)}}function hit(p){for(let i=objects.length-1;i>=0;i--){const o=objects[i],[w,h]=dims(o);if(p.x>=o.x&&p.x<o.x+w&&p.y>=o.y&&p.y<o.y+h)return o}}c.oncontextmenu=e=>e.preventDefault();c.onpointerdown=e=>{let p=point(e);hover=p;c.setPointerCapture(e.pointerId);if(mode==='pan'||e.button===1){drag={kind:'pan',x:e.clientX,y:e.clientY,ox,oy};return}if(e.button===2){let o=hit(p);if(o){snapshot();objects=objects.filter(a=>a!==o);selected.delete(o);stats()}return}if(mode==='area'){drag={kind:'area',...p};return}if(type!==null){let o={t:type,...p,r:rot};if(valid(o)){snapshot();objects.push(o);stats()}return}let o=hit(p);selected.clear();if(o){selected.add(o);drag={kind:'move',o,x:p.x,y:p.y,old:clone(o),before:clone(objects)}}stats()};c.onpointermove=e=>{hover=point(e);$('coords').textContent=hover.x>=0&&hover.y>=0&&hover.x<W&&hover.y<H?`X ${hover.x} / Y ${hover.y}`:'X — / Y —';if(drag?.kind==='pan'){ox=drag.ox+e.clientX-drag.x;oy=drag.oy+e.clientY-drag.y}else if(drag?.kind==='move'){let o={...drag.old,x:drag.old.x+hover.x-drag.x,y:drag.old.y+hover.y-drag.y};if(valid(o,new Set([drag.o])))Object.assign(drag.o,o)}draw()};
+c.onpointercancel=()=>{
+ const wasPanning=drag?.kind==='pan';
+ if(drag?.kind==='move')Object.assign(drag.o,drag.old);
+ drag=null;
+ hover=null;
+ if(wasPanning)draw();
+ else stats();
+};c.onpointerleave=()=>{if(!drag){hover=null;draw()}};
+c.onpointerup=()=>{
+ if(drag?.kind==='pan'){
+  drag=null;
+  draw();
+  return;
+ }
+ if(drag?.kind==='area'&&hover){selected=new Set(objects.filter(o=>{let [w,h]=dims(o);return o.x<Math.max(drag.x,hover.x)&&o.x+w>Math.min(drag.x,hover.x)&&o.y<Math.max(drag.y,hover.y)&&o.y+h>Math.min(drag.y,hover.y)}))}if(drag?.kind==='move'&&(drag.o.x!==drag.old.x||drag.o.y!==drag.old.y)){history.push(drag.before);if(history.length>100)history.shift();future=[]}drag=null;stats()};
 // Touch input defers editing until a single-finger tap is confirmed.
 const touchPoints=new Map();
 let touchStart=null,touchPinch=null,touchBlocked=false;
