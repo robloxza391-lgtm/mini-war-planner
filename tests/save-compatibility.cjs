@@ -156,7 +156,7 @@ async function run(){
   function draw(){}
   function createBuildingMark(){return document.createElement('span')}
  `);
- vm.runInContext(read('footprints.js')+'\n'+read('details.js'),ctx);
+ vm.runInContext(['footprints.js','grid-reference-data.js','grid-reference.js','details.js'].map(read).join('\n'),ctx);
  evaluate('load({objects:[{t:49,x:150,y:118,r:true}]})');
  const detail = controls.get('buildingDetails').children.find(node => node.className === 'footprintCheck');
  const form = detail.children.find(node => node.tag === 'form');

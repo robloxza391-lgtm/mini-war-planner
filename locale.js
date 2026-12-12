@@ -80,6 +80,7 @@ const localeRU = {
   "Flight Time": "Время полёта",
   "Free cells": "Свободно клеток",
   "Gallery": "Галерея",
+  "Grid Planner": "Внешний каталог",
   "Garrison": "Гарнизон",
   "Gem Chance": "Шанс самоцветов",
   "General civilians": "Население от генералов",
