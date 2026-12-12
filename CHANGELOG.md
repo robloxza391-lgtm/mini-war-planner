@@ -119,3 +119,9 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 - Добавлена проверка, которая заранее выявляет пересечения и выход за край карты при замене размера в старых схемах. Она использует валидатор редактора и оставляет файлы сохранений без изменений.
 - В карточке спорной или условной постройки можно ввести размер и проверить его на открытой схеме. Форма показывает выход за край или координаты пересечения без изменения схемы.
 - Кнопка «Показать на карте» наводит камеру на конфликт при проверке размера и выделяет предполагаемый контур постройки и клетку пересечения.
+
+## 3.2 RC15 — Prototype Helipad
+
+- Documented the difference between the 5×10 editor footprint and `11.5x10` in the bundled Wiki snapshot.
+- Added legacy-save compatibility checks for a rotated Helipad at the map edge and a Helipad adjacent to another building.
+- Preserved the editor footprint and catalog ID pending a measurement of the in-game placement grid.

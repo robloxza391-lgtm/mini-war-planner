@@ -14,7 +14,7 @@ Refreshed interface, rarity and category filters, name and area sorting, buildin
 Building details display the imported source file. The editor flags the footprint conflict for Air Base and six additional legacy records. Clone Facility uses a 10×10 footprint based on a placement-grid screenshot. Legacy layouts retain their saved indices and positions. All 221 imported records can be placed. Of these, 78 have provisional footprints. Automated provenance checks compare records with the bundled snapshot. See the [image rights inventory](ASSET_RIGHTS.md) for asset provenance.
 
 ## Status
-3.2 RC14 is the published release candidate. It adds catalog footprint filters and a read-only footprint check on the map. The public website uses text markers for buildings. In-game verification of dimensions and formulas, manual Safari and physical-device testing, and asset rights review are still open.
+3.2 RC15 is the current release candidate. It adds save-compatibility scenarios for Prototype Helipad and retains the current 5×10 editor footprint while the in-game measurement is pending. The public website uses text markers for buildings. In-game verification of dimensions and formulas, manual Safari and physical-device testing, and asset rights review are still open.
 
 ## Data and privacy
 Saved layouts and preferences are stored in the browser. Export JSON backups before clearing browser data. No account or paid backend is required.
