@@ -104,4 +104,5 @@ Manual cross-browser acceptance and testing on phones and tablets are deferred. 
 - [x] Verify that the optional private preview includes the artwork and the default Pages bundle excludes it.
 - [x] Verify the footprint filter against all catalog records and combine it with search and category.
 - [x] Verify in Node that the footprint form identifies overlaps and out-of-bounds placements and leaves the layout and history intact.
+- [x] Confirm RC14 browser CI and GitHub Pages deployment. Verify that the public bundle uses text markers and the private preview serves all 143 images. [Deployment run](https://github.com/robloxza391-lgtm/mini-war-planner/actions/runs/48959699685)
 - [ ] Review the new building details on desktop. For the map check, place Clone Facility (10×10) against Barracks, try width 11 and use **Show on map**. Then enter 10 and confirm the warning clears.
