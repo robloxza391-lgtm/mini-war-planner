@@ -103,4 +103,5 @@ Manual cross-browser acceptance and testing on phones and tablets are deferred. 
 - [ ] Review the status of archived files in the repository. See the [image inventory](ASSET_RIGHTS.md).
 - [x] Verify that the optional private preview includes the artwork and the default Pages bundle excludes it.
 - [x] Verify the footprint filter against all catalog records and combine it with search and category.
-- [ ] Review the new building details on desktop.
+- [x] Verify in Node that the footprint form identifies overlaps and out-of-bounds placements and leaves the layout and history intact.
+- [ ] Review the new building details on desktop. For the map check, place Clone Facility (10×10) against Barracks, try width 11 and use **Show on map**. Then enter 10 and confirm the warning clears.
