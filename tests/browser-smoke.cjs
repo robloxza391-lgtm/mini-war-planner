@@ -170,7 +170,7 @@ const assert=require('node:assert/strict');
   await page.waitForFunction(()=>objects.length===2&&objects[0].t===49);
   await page.locator('#tabs [data-tab-key="Stats"]').click();
   await page.locator('#search').fill('Clone Facility');
-  await page.locator('#catalog .tile').filter({hasText:'Clone Facility'}).click();
+  await page.locator('#catalog .tile').filter({has:page.getByText('Clone Facility',{exact:true})}).click();
   const check=page.locator('.footprintCheck');
   await check.locator('summary').click();
   await check.locator('input').first().fill('11');
