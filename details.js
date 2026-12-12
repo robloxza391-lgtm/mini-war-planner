@@ -20,7 +20,53 @@ function cloneFacilityObservation(ru){
  return section;
 }
 
-let detailsKey='',footprintCheckResult=null;
+let detailsKey='',footprintCheckFeedback=null,footprintPreview=null;
+
+function resetFootprintCheck(){
+ if(footprintCheckFeedback){
+  const {result,locate}=footprintCheckFeedback;
+  result.textContent='';
+  locate.hidden=true;
+  locate.onclick=null;
+ }
+ const wasShown=footprintPreview!==null;
+ footprintPreview=null;
+ return wasShown;
+}
+
+function showFootprintConflict(check,buildingId,width,height){
+ const object=check.object.t===buildingId?check.object:check.otherObject;
+ const [currentWidth,currentHeight]=dims(object);
+ const focusX=check.cell?check.cell.x+.5:object.x+currentWidth/2;
+ const focusY=check.cell?check.cell.y+.5:object.y+currentHeight/2;
+ footprintPreview={
+  x:object.x,y:object.y,
+  width:object.r?height:width,height:object.r?width:height,cell:check.cell,
+ };
+ ox=c.width/2-focusX*scale;
+ oy=c.height/2-focusY*scale;
+ draw();
+}
+
+const drawBeforeFootprintPreview=draw;
+draw=function(){
+ drawBeforeFootprintPreview();
+ if(!footprintPreview)return;
+ const {x,y,width,height,cell}=footprintPreview;
+ g.save();
+ g.strokeStyle='#ff6767';
+ g.lineWidth=2;
+ g.setLineDash([6,3]);
+ g.strokeRect(ox+x*scale,oy+y*scale,width*scale,height*scale);
+ if(cell){
+  const x=ox+cell.x*scale,y=oy+cell.y*scale;
+  g.setLineDash([]);
+  g.fillStyle='#ff676766';
+  g.fillRect(x,y,scale,scale);
+  g.strokeRect(x,y,scale,scale);
+ }
+ g.restore();
+};
 
 function renderFootprintCheck(buildingId,ru){
  const building=catalog[buildingId], section=detailsNode('details','footprintCheck');
@@ -40,10 +86,13 @@ function renderFootprintCheck(buildingId,ru){
  submit.type='submit';form.append(submit);
  const result=detailsNode('p','note');
  result.setAttribute('role','status');
- footprintCheckResult=result;
- form.oninput=()=>{result.textContent=''};
+ const locate=detailsNode('button','',ru?'Показать на карте':'Show on map');
+ locate.type='button';locate.hidden=true;
+ footprintCheckFeedback={result,locate};
+ form.oninput=()=>{if(resetFootprintCheck())draw()};
  form.onsubmit=event=>{
   event.preventDefault();
+  if(resetFootprintCheck())draw();
   const [width,height]=inputs.map(input=>input.valueAsNumber);
   if(!Number.isInteger(width)||!Number.isInteger(height)||width<1||width>W||height<1||height>H){
    result.textContent=ru?'Укажите целые размеры в пределах карты.':'Enter whole-cell dimensions within the map.';
@@ -64,15 +113,22 @@ function renderFootprintCheck(buildingId,ru){
    result.textContent=ru?`Пересечение в клетке X ${x}, Y ${y}: ${first} и ${second}.`
     :`Overlap at X ${x}, Y ${y}: ${first} and ${second}.`;
   }
+  if(check.status==='would-reject'){
+   locate.hidden=false;
+   locate.onclick=()=>showFootprintConflict(check,buildingId,width,height);
+  }
  };
- section.append(form,result);
+ section.append(form,result,locate);
  return section;
 }
 function renderBuildingDetails(){
  const chosen=type!==null?[type]:[...selected].map(o=>o.t);
  const unique=[...new Set(chosen)];
  const key=language+':'+unique.join(',')+':'+chosen.length;
- if(key===detailsKey)return;detailsKey=key;footprintCheckResult=null;
+ if(key===detailsKey)return;
+ detailsKey=key;
+ if(resetFootprintCheck())draw();
+ footprintCheckFeedback=null;
  detailsPanel.replaceChildren();detailsPanel.hidden=!unique.length;
  if(!unique.length)return;
  const ru=language==='ru';
@@ -115,6 +171,7 @@ function renderBuildingDetails(){
  link.target='_blank';link.rel='noopener';detailsPanel.append(link);
  detailsPanel.append(detailsNode('p','note',ru?'Характеристики из архива Wiki.':'Statistics from the bundled Wiki snapshot.'));
 }
-const detailsOldStats=stats;stats=function(){detailsOldStats();if(footprintCheckResult)footprintCheckResult.textContent='';renderBuildingDetails()};
+const detailsOldStats=stats;
+stats=function(){resetFootprintCheck();detailsOldStats();renderBuildingDetails()};
 renderBuildingDetails();
 document.addEventListener('languagechange',renderBuildingDetails);

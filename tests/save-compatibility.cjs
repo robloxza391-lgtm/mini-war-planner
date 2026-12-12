@@ -149,12 +149,19 @@ async function run(){
  // Gallery uses the same layout validator, and stores layouts without profiles.
  assert.throws(() => evaluate('load({objects: [{t: 0, x: 0, y: 0}]})'), /invalid/);
  assert.deepEqual(state('{objects, profile, history, future, selected: [...selected]}'), before);
- evaluate(`let type=49,language='ru'; function createBuildingMark(){return document.createElement('span')}`);
+ evaluate(`
+  let type=49,language='ru',ox=0,oy=0,scale=4;
+  const c={width:640,height:512}, outlineCalls=[];
+  const g={save(){},restore(){},setLineDash(){},fillRect(){},strokeRect(...args){outlineCalls.push(args)}};
+  function draw(){}
+  function createBuildingMark(){return document.createElement('span')}
+ `);
  vm.runInContext(read('footprints.js')+'\n'+read('details.js'),ctx);
  evaluate('load({objects:[{t:49,x:150,y:118,r:true}]})');
  const detail = controls.get('buildingDetails').children.find(node => node.className === 'footprintCheck');
  const form = detail.children.find(node => node.tag === 'form');
  const result = detail.children.find(node => node.tag === 'p');
+ const locate = detail.children.find(node => node.tag === 'button');
  const [width,height] = form.children.filter(node => node.tag === 'label').map(label => label.children[0]);
  const snapshot = state('{objects, profile, history, future, catalog}');
  const submit = (w,h) => {
@@ -164,12 +171,24 @@ async function run(){
   return result.textContent;
  };
  assert.match(submit(12,10),/X 150, Y 118.*за карту/);
+ assert.equal(locate.hidden,false);
+ locate.onclick();
+ assert.deepEqual(state('outlineCalls.at(-1)'),[300,236,40,48]);
+ assert.deepEqual(state('[ox,oy]'),[-300,-236]);
+ assert.deepEqual(state('{objects, profile, history, future, catalog}'),snapshot);
  assert.match(submit(10,10),/Проверено экземпляров: 1/);
+ assert.equal(locate.hidden,true);
+ assert.equal(state('footprintPreview'),null);
  assert.match(submit(11.5,10),/целые размеры/);
  assert.deepEqual(state('{objects, profile, history, future, catalog}'),snapshot);
  evaluate('load({objects:[{t:49,x:0,y:0,r:false},{t:0,x:10,y:0,r:false}]})');
  assert.equal(result.textContent,'','clear the result after the layout changes');
  assert.match(submit(11,10),/X 10, Y 0: Clone Facility и Barracks/);
+ locate.onclick();
+ assert.deepEqual(state('footprintPreview'),{x:0,y:0,width:11,height:10,cell:{x:10,y:0}});
+ assert.deepEqual(state('outlineCalls.at(-1)'),[318,254,4,4]);
+ form.oninput();
+ assert.equal(state('footprintPreview'),null);
  evaluate('load({objects:[]})');
  assert.match(submit(10,10),/пока нет/);
  console.log('Version 2 round-trip, gallery, atomic rejection and read-only footprint form checks passed');
