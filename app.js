@@ -12,7 +12,9 @@ const $=id=>document.getElementById(id), c=$('board'),g=c.getContext('2d'),m=$('
  if(image?.complete&&image.naturalWidth){
   g.translate(width/2,height/2);
   if(o.r)g.rotate(Math.PI/2);
-  const artWidth=t.w*scale, artHeight=t.h*scale;
+  const square=Math.min(t.w,t.h)*scale;
+  const archived=previewArtwork&&t.img;
+  const artWidth=archived?t.w*scale:square, artHeight=archived?t.h*scale:square;
   g.drawImage(image,-artWidth/2,-artHeight/2,artWidth,artHeight);
  }else if(width>=12&&height>=10){
   const label=buildingInitials(t.name);
@@ -92,17 +94,31 @@ function buildingInitials(name){
  return (words.length===1?words[0].slice(0,3):words.slice(0,3).map(word=>word[0]).join('')).toUpperCase();
 }
 const previewArtwork=document.documentElement.dataset?.previewArtwork==='true';
+const originalArtwork=new Map(catalog.map((building,id)=>[building,`artwork/${id}.webp`]));
 const mapArtwork=new Map();
+let artworkRedrawPending=false;
+
+function buildingArtworkPath(building){
+ return previewArtwork&&building.img?building.img:originalArtwork.get(building);
+}
 
 function getMapArtwork(building){
- if(!previewArtwork||!building.img)return null;
- if(!mapArtwork.has(building.img)){
+ const path=buildingArtworkPath(building);
+ if(!path)return null;
+ if(!mapArtwork.has(path)){
   const image=new Image();
-  image.onload=()=>draw();
-  image.src=building.img;
-  mapArtwork.set(building.img,image);
+  image.onload=()=>{
+   if(artworkRedrawPending)return;
+   artworkRedrawPending=true;
+   requestAnimationFrame(()=>{
+    artworkRedrawPending=false;
+    draw();
+   });
+  };
+  image.src=path;
+  mapArtwork.set(path,image);
  }
- return mapArtwork.get(building.img);
+ return mapArtwork.get(path);
 }
 
 function createBuildingMark(building,className){
@@ -111,12 +127,13 @@ function createBuildingMark(building,className){
  mark.style.borderColor=building.color;
  mark.setAttribute('aria-hidden','true');
  const initials=buildingInitials(building.name);
- if(previewArtwork&&building.img){
+ const path=buildingArtworkPath(building);
+ if(path){
   const image=document.createElement('img');
   image.alt='';
   image.loading='lazy';
   image.onerror=()=>mark.textContent=initials;
-  image.src=building.img;
+  image.src=path;
   mark.append(image);
  }else{
   mark.textContent=initials;

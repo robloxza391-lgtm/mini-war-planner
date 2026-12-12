@@ -24,11 +24,18 @@ const assert=require('node:assert/strict');
   assert.equal(await page.locator('#footprintFilter').inputValue(),'');
   assert.equal(await page.locator('#catalog .tile').count(),221);
   await page.locator('#search').fill('Barracks');
-  await page.locator('#catalog .tile').filter({hasText:'Barracks'}).first().click();
+  const barracks=page.locator('#catalog [data-building-index="0"]');
+  await barracks.click();
+  const artworkPath=await page.evaluate(()=>previewArtwork?catalog[0].img:'artwork/0.webp');
+  for(const image of [barracks.locator('img'),page.locator('#buildingDetails img')]){
+   assert.equal(await image.getAttribute('src'),artworkPath);
+   await page.waitForFunction(img=>img.complete&&img.naturalWidth>0,await image.elementHandle());
+  }
   await page.locator('#fit').click();
   const pos=await page.evaluate(()=>({x:ox+scale*2.5,y:oy+scale*2.5}));
   await page.locator('#board').click({position:pos});
   assert.equal(await page.evaluate(()=>objects.length),1);
+  await page.waitForFunction(path=>mapArtwork.get(path)?.naturalWidth>0,artworkPath);
   await page.locator('#undo').click();
   assert.equal(await page.evaluate(()=>objects.length),0);
   await page.locator('#redo').click();

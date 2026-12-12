@@ -49,3 +49,5 @@ Clone Facility observations appear separately from the bundled snapshot values. 
 ## 3.2 RC16 PC development
 
 The footprint preview marks a cell just outside the map when an expanded footprint crosses the right or bottom edge. Middle-button panning preserves the result. A layout edit clears it. Run the existing smoke suite with `DESKTOP_ONLY=1` for desktop checks only. RC15 is the published release while RC16 is in development.
+
+Standard RC16 builds use original isometric artwork for each catalog ID. Regenerate it with `python3 scripts/draw-building-art.py`. The built-in private comparison flag also includes the archived material. GitHub Pages must use the standard build. See ASSET_RIGHTS.md.

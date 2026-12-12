@@ -1,5 +1,6 @@
 const {copyFileSync, mkdirSync, readFileSync, readdirSync, writeFileSync} = require('node:fs');
 const {join, resolve} = require('node:path');
+const vm = require('node:vm');
 
 const [destination, option, ...extra] = process.argv.slice(2);
 const previewArtwork = option === '--preview-artwork';
@@ -17,6 +18,14 @@ const files = ['index.html', 'style.css', ...scripts];
 mkdirSync(destination);
 for (const file of files) copyFileSync(join(root, file), join(destination, file));
 
+const catalogSource = readFileSync(join(root, 'catalog.js'), 'utf8');
+const buildingCount = vm.runInNewContext(catalogSource + '\n;catalog.length');
+mkdirSync(join(destination, 'artwork'));
+for (let id = 0; id < buildingCount; id++) {
+ const path = join('artwork', id + '.webp');
+ copyFileSync(join(root, path), join(destination, path));
+}
+
 if (previewArtwork) {
  const html = readFileSync(join(root, 'index.html'), 'utf8');
  if (!html.includes('<html ')) throw new Error('Missing root element in index.html');
@@ -30,4 +39,5 @@ if (previewArtwork) {
   }
  }
 }
-console.log('Staged ' + files.length + ' website files' + (previewArtwork ? ' with private preview artwork.' : '.'));
+console.log(`Staged ${files.length} website files and ${buildingCount} original illustrations.`);
+if (previewArtwork) console.log('Included archived artwork for the private preview.');
