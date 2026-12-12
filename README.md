@@ -50,3 +50,13 @@ RC10 PR checks passed (48866437961) and merged. CI now runs the desktop smoke su
 
 ## 3.2 RC12 — Localization & Fixes
 Use the EN/RU button to switch the interface and number formatting. The planner keeps open panels, search text, entered values and the selected options when the language changes. Catalog search accepts Russian and English categories and rarities. Building names and quoted Wiki data use the original source text.
+
+## Проверка нового размера постройки
+
+Для проверки перед изменением каталога передайте название постройки, предполагаемую ширину и высоту в клетках и один или несколько JSON-файлов:
+
+```sh
+node scripts/check-footprint-change.cjs "Prototype Helipad" 11 10 path/to/layout.json
+```
+
+Размер `11 × 10` в примере условный. Команда использует тот же валидатор размещения, что и редактор. Для каждой схемы она показывает число экземпляров постройки, совместимость и причину отказа. Для пересечения указываются обе постройки и клетка. Невалидная исходная схема отмечается отдельно. При проверке учитывается поворот. Файлы и каталог сохраняются в исходном виде. Код выхода 0 означает, что все схемы совместимы, 1 — что есть отказ, 2 — неверные аргументы.

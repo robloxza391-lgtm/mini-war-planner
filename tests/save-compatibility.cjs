@@ -56,13 +56,12 @@ const ctx = vm.createContext({
  },
  setTimeout: fn => fn(),
 });
-vm.runInContext(read('catalog.js') + '\n' + read('research.js'), ctx);
+vm.runInContext(read('catalog.js') + '\n' + read('research.js') + '\n' + read('layout.js'), ctx);
 vm.runInContext(
- app.slice(app.indexOf('const W='), app.indexOf('let objects=')) +
  'let objects=[], selected=new Set(), history=[], future=[]; function stats(){if(typeof profile!=="undefined")captureRender(JSON.stringify(profile))}' +
- app.slice(app.indexOf('const dims='), app.indexOf('function paint(')) +
+ app.slice(app.indexOf('const clone='), app.indexOf('function paint(')) +
  app.slice(app.indexOf('function numeric('), app.indexOf('function metric(')) +
- app.slice(app.indexOf('function validateLayout('), app.indexOf("$('save').onclick")) +
+ app.slice(app.indexOf('function applyLayout('), app.indexOf("$('save').onclick")) +
  app.slice(app.indexOf("$('save').onclick"), app.indexOf("$('export').onclick")) +
  app.slice(app.indexOf("$('import').onclick"), app.indexOf("$('grid').onclick")),
  ctx,

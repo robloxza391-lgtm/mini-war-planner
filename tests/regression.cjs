@@ -3,9 +3,7 @@ const read=p=>fs.readFileSync(p,'utf8');
 for(const p of fs.readdirSync('.').filter(p=>p.endsWith('.js')))new vm.Script(read(p),{filename:p});
 const ctx=vm.createContext({});
 const app=read('app.js');
-const dimensions=app.slice(app.indexOf('const W='),app.indexOf('let objects='))
- +app.slice(app.indexOf('const dims='),app.indexOf('const clone='));
-vm.runInContext(read('catalog.js')+'\n'+dimensions,ctx);
+vm.runInContext(read('catalog.js')+'\n'+read('layout.js'),ctx);
 vm.runInContext(app.slice(app.indexOf('function numeric('),app.indexOf('function totals(')),ctx);
 vm.runInContext(read('economy.js').split('function economyPanel')[0],ctx);vm.runInContext(read('optimizer.js').split('let optPlan=')[0],ctx);
 const cat=vm.runInContext('catalog',ctx);for(const t of cat){assert(Number.isInteger(t.w)&&t.w>0&&Number.isInteger(t.h)&&t.h>0);if(t.img)assert(fs.existsSync(t.img),t.img)}
@@ -35,7 +33,6 @@ console.log('Preferences normalization checks passed');
 
 require('./source-audit.cjs');
 
-vm.runInContext(app.slice(app.indexOf('function validateLayout('),app.indexOf('function applyLayout(')),ctx);
 const checkLayout=data=>vm.runInContext('validateLayout('+JSON.stringify(data)+')',ctx);
 assert.equal(checkLayout({objects:[]}).length,0);
 assert.equal(checkLayout({version:2,objects:[{t:0,x:0,y:0,r:false,extra:1}]})[0].extra,undefined);
@@ -85,3 +82,5 @@ assert.equal(vm.runInContext("statueEffectRows(catalog.find(t=>t.name==='Soldier
 require('./save-compatibility.cjs');
 
 require('./site-bundle.cjs');
+
+require('./check-footprint-change.cjs');

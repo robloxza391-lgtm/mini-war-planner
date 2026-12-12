@@ -16,6 +16,11 @@ try {
   const html = files('index.html');
   assert.equal(html.includes('data-preview-artwork="true"'), preview);
   assert.equal(fs.existsSync(join(bundle, 'assets')), preview);
+  assert(fs.statSync(join(bundle, 'layout.js')).isFile());
+  const layoutScript = html.indexOf('<script src="layout.js?');
+  const appScript = html.indexOf('<script src="app.js?');
+  assert(layoutScript >= 0 && appScript > layoutScript, 'load layout validation before the editor');
+
 
   const state = vm.createContext({document: {
    documentElement: {dataset: preview ? {previewArtwork: 'true'} : {}},
