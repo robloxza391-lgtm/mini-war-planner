@@ -1,16 +1,6 @@
 // Catalog information uses only existing source data.
 const detailsPanel=$('buildingDetails');
 function detailsNode(tag,cls,value){const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=String(value);return el}
-// Source-footprint disagreements from data-report.json. No automatic dimension overrides.
-const reportedSizeConflicts={"Air Base":[[17,13],[10,10]]};
-function snapshotFootprintDifference(building){
- if(building.provisionalFootprint||Object.hasOwn(reportedSizeConflicts,building.name))return null;
- const match=building.stats?.Size?.match(/^(\d+(?:\.\d+)?)\s*[x×]\s*(\d+(?:\.\d+)?)(?:\s+studs)?$/i);
- if(!match)return null;
- const [width,height]=match.slice(1).map(Number);
- return width===building.w&&height===building.h?null:[width,height];
-}
-
 function cloneFacilityObservation(ru){
  const section=detailsNode('details','auditWarning');
  section.append(detailsNode('summary','',ru?'Наблюдение в игре':'In-game observation'));
@@ -62,6 +52,9 @@ function renderBuildingDetails(){
    ?`Сетка редактора: ${editor}. Размер в архиве Wiki: ${wiki}. Границы размещения ещё предстоит проверить в игре.`
    :`Editor grid: ${editor}. Wiki snapshot size: ${wiki}. In-game placement bounds still need measurement.`));
  }
+ if(footprintStatus(t)==='missing')detailsPanel.append(detailsNode('p','note',ru
+  ?'В архиве Wiki размер не указан. Для редактора используется размер из старых версий.'
+  :'The Wiki snapshot has no dimensions. The editor uses the footprint from earlier versions.'));
  if(t.name==='Clone Facility')detailsPanel.append(cloneFacilityObservation(ru));
 
  if(chosen.length>1)detailsPanel.append(detailsNode('p','note',(ru?'Выбрано: ':'Selected: ')+chosen.length));

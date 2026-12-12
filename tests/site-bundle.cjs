@@ -24,7 +24,7 @@ try {
     setAttribute() {},
    }),
   }});
-  vm.runInContext(files('catalog.js'), state);
+  vm.runInContext(files('catalog.js')+'\n'+files('footprints.js'), state);
   const images = vm.runInContext('catalog.flatMap(t=>t.img?[t.img]:[])', state);
   if (preview) {
    assert.equal(fs.readdirSync(join(bundle, 'assets')).length, images.length);

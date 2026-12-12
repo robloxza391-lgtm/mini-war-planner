@@ -27,7 +27,7 @@ function build(source, old) {
  const ctx = vm.createContext({localStorage:{getItem:()=>null}, queries, statsStub: stats, $:lookup,
   document: {querySelectorAll:()=>[], documentElement:{}, getElementById:lookup, createElement:element},
  });
- vm.runInContext(read('catalog.js')+'\n'+read('locale.js')+'\n'+
+ vm.runInContext(read('catalog.js')+'\n'+read('locale.js')+'\n'+read('footprints.js')+'\n'+
   "let type=null,mode='select',rot=false,filter='All',selected=new Set();function draw(){}function stats(){}",ctx);
  const start = old ? 'function setMode(' : 'function buildCatalogSearchIndex(';
  vm.runInContext(source.slice(source.indexOf(start),source.indexOf('function fit(')),ctx);

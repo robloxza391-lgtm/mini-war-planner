@@ -83,7 +83,7 @@ function stats(){
 }
 function buildCatalogSearchIndex(){
  return catalog.map((t,i)=>({
-  t,i,
+  t,i,footprint:footprintStatus(t),
   text:[t.name,t.category,t.rarity,tr(t.category,'ru'),tr(t.rarity,'ru'),`${t.w}x${t.h}`,`${t.w}×${t.h}`].join(' ').toLowerCase(),
  }));
 }
@@ -124,10 +124,11 @@ function createBuildingMark(building,className){
  return mark;
 }
 const catalogSearchIndex=buildCatalogSearchIndex();
-function matchCatalog(query,rarity,category){
+function matchCatalog(query,rarity,category,footprintFilter){
  const words=query.trim().toLowerCase().split(/\s+/).filter(Boolean);
- return catalogSearchIndex.filter(({t,text})=>
-  (!rarity||t.rarity===rarity)&&(category==='All'||t.category===category)&&words.every(word=>text.includes(word)));
+ return catalogSearchIndex.filter(({t,text,footprint})=>
+  (!rarity||t.rarity===rarity)&&(category==='All'||t.category===category)&&
+  (!footprintFilter||footprint===footprintFilter)&&words.every(word=>text.includes(word)));
 }
 const catalogButtons=new Map();
 function setPressed(button,active){
@@ -147,7 +148,7 @@ function setMode(value,placementType=null){
 }
 function renderCatalog(){
  const root=$('catalog'),sort=$('catalogSort').value;
- const matches=matchCatalog($('search').value,$('rarityFilter').value,filter);
+ const matches=matchCatalog($('search').value,$('rarityFilter').value,filter,$('footprintFilter').value);
  root.replaceChildren();
  catalogButtons.clear();
  $('catalogResults').textContent=matches.length+' / '+catalog.length;
@@ -276,4 +277,4 @@ function addTab(key,render){
 }
 for(const [key,render] of Object.entries(baseTabs))addTab(key,render);
 
-for(const rarity of new Set(catalog.map(t=>t.rarity))){const option=document.createElement('option');option.value=rarity;localize(option,rarity);$('rarityFilter').append(option)}$('rarityFilter').onchange=renderCatalog;$('catalogSort').onchange=renderCatalog;$('catalogReset').onclick=()=>{$('search').value='';$('rarityFilter').value='';$('catalogSort').value='default';setCatalogCategory('All')};renderCatalog();
+for(const rarity of new Set(catalog.map(t=>t.rarity))){const option=document.createElement('option');option.value=rarity;localize(option,rarity);$('rarityFilter').append(option)}$('rarityFilter').onchange=renderCatalog;$('catalogSort').onchange=renderCatalog;$('footprintFilter').onchange=renderCatalog;$('catalogReset').onclick=()=>{$('search').value='';$('rarityFilter').value='';$('catalogSort').value='default';$('footprintFilter').value='';setCatalogCategory('All')};renderCatalog();
