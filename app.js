@@ -124,10 +124,11 @@ function buildingInitials(name){
 const previewArtwork=document.documentElement.dataset?.previewArtwork==='true';
 const originalArtwork=new Map(catalog.map((building,id)=>[building,`artwork/${id}.webp`]));
 function buildingArtworkPath(building){
- return previewArtwork&&building.img?building.img:originalArtwork.get(building);
+ return building.img||originalArtwork.get(building);
 }
 
 function createBuildingMark(building,className){
+ if(!previewArtwork)return null;
  const mark=document.createElement('div');
  mark.className=className+' buildingMark';
  mark.style.borderColor=building.color;
@@ -204,7 +205,9 @@ function renderCatalog(){
     size.classList.add('provisional');
     localize(size,'Approximate footprint','title');
    }
-   button.append(thumb,name,size);
+   if(thumb)button.append(thumb);
+   else button.classList.add('tileTextOnly');
+   button.append(name,size);
    button.onclick=()=>setMode('select',i);
    row.append(button);
   }

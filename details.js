@@ -141,7 +141,8 @@ function renderBuildingDetails(){
  if(unique.length>1){detailsPanel.append(detailsNode('p','note',ru?'Выбрано разных типов: '+unique.length:'Selected building types: '+unique.length));return}
  const t=catalog[unique[0]];if(!t)return;
  const top=detailsNode('div','buildingDetailTop');
- top.append(createBuildingMark(t,'buildingDetailMark'));
+ const mark=createBuildingMark(t,'buildingDetailMark');
+ if(mark)top.append(mark);
  const labels=detailsNode('div','buildingDetailLabels');labels.append(detailsNode('strong','',t.name));const rarity=detailsNode('span','buildingRarity',tr(t.rarity));rarity.style.borderColor=t.color;labels.append(rarity,detailsNode('small','',tr(t.category)));top.append(labels);detailsPanel.append(top);
  const dimsRow=detailsNode('div','buildingDimensions');dimsRow.append(detailsNode('span','',t.w+' × '+t.h),detailsNode('span','',t.w*t.h+(ru?' кл.²':' cells²')));detailsPanel.append(dimsRow);
  if(t.provisionalFootprint)detailsPanel.append(detailsNode('p','note auditWarning',ru?'Условный размер 4 × 4 для планирования; не измерен в игре. Радиусы и эффекты не подтверждены.':'Placeholder 4 × 4 planning footprint; not measured in game. Radii and effects are unverified.'));

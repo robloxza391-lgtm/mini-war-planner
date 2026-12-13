@@ -32,24 +32,30 @@ try {
   vm.runInContext(files('catalog.js')+'\n'+files('footprints.js'), state);
   const images = vm.runInContext('catalog.flatMap(t=>t.img?[t.img]:[])', state);
   const buildingCount = vm.runInContext('catalog.length', state);
-  assert.equal(fs.readdirSync(join(bundle, 'artwork')).length, buildingCount);
-  for (let id = 0; id < buildingCount; id++) {
-   const image = fs.readFileSync(join(bundle, 'artwork', id + '.webp'));
-   assert.equal(image.toString('ascii', 8, 12), 'WEBP');
-  }
+  assert.equal(fs.existsSync(join(bundle, 'artwork')), preview);
   if (preview) {
+   assert.equal(fs.readdirSync(join(bundle, 'artwork')).length, buildingCount);
+   for (let id = 0; id < buildingCount; id++) {
+    const image = fs.readFileSync(join(bundle, 'artwork', id + '.webp'));
+    assert.equal(image.toString('ascii', 8, 12), 'WEBP');
+   }
    assert.equal(fs.readdirSync(join(bundle, 'assets')).length, images.length);
    for (const path of images) assert(fs.statSync(join(bundle, path)).isFile());
   }
   const app = files('app.js');
   vm.runInContext(app.slice(app.indexOf('function buildingInitials('), app.indexOf('const catalogSearchIndex=')), state);
   const mark = vm.runInContext('createBuildingMark(catalog[0], "thumb")', state);
-  assert.equal(mark.children[0].tag, 'img');
-  assert.equal(mark.children[0].src, preview ? images[0] : 'artwork/0.webp');
-  mark.children[0].onerror();
-  assert.equal(mark.textContent, 'BAR');
   const newMark=vm.runInContext('createBuildingMark(catalog.at(-1), "thumb")',state);
-  assert.equal(newMark.children[0].src,`artwork/${buildingCount-1}.webp`);
+  if (preview) {
+   assert.equal(mark.children[0].tag, 'img');
+   assert.equal(mark.children[0].src, images[0]);
+   mark.children[0].onerror();
+   assert.equal(mark.textContent, 'BAR');
+   assert.equal(newMark.children[0].src,`artwork/${buildingCount-1}.webp`);
+  } else {
+   assert.equal(mark, null);
+   assert.equal(newMark, null);
+  }
  }
  console.log('Site bundling checks passed for GitHub Pages and the private artwork preview.');
 } finally {

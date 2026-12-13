@@ -205,3 +205,5 @@ button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visi
 .gridReferenceCard summary{cursor:pointer;overflow-wrap:anywhere}
 .gridReferenceCard .buildingStatList{margin-top:8px;overflow-wrap:anywhere}
 .gridReferenceLocal{display:block;color:#aabed6}
+
+.tile.tileTextOnly{grid-template-columns:minmax(0,1fr)}

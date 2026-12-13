@@ -1,5 +1,5 @@
 # Mini War Planner — context
-Browser-based unofficial Roblox Mini War base planner. Current release candidate: 3.2 RC15. The Prototype Helipad keeps its 5×10 footprint pending in-game measurements. The public bundle uses text markers. Private preview builds can include the archived artwork. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: game-data verification, legacy-save compatibility and asset rights review for the PC release. Manual cross-browser and physical mobile-device testing are deferred. See the current scope in ROADMAP.md. Optimizer and local gallery implemented; RC5 Chromium smoke checks passed, broader acceptance pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
+Browser-based unofficial Roblox Mini War base planner. Current release candidate: 3.2 RC16. The Prototype Helipad keeps its 5×10 footprint pending in-game measurements. The public bundle uses text markers. Private preview builds can include the archived artwork. Live: https://robloxza391-lgtm.github.io/mini-war-planner/ . Game: https://www.roblox.com/games/131346454575416/Mini-War . Wiki: https://mini-war-roblox.fandom.com/wiki/Home . Owner supplied a Wiki backup and Country Planner reference in prior chat; raw archives are not in this repository. Preserve existing editor, saves, catalog IDs and assets. Next: game-data verification, legacy-save compatibility and asset rights review for the PC release. Manual cross-browser and physical mobile-device testing are deferred. See the current scope in ROADMAP.md. Optimizer and local gallery implemented; RC5 Chromium smoke checks passed, broader acceptance pending. User confirmed site opens; detailed browser tests pending. Do not invent game stats.
 
 
 ## 3.0 Beta status
@@ -48,10 +48,10 @@ Clone Facility observations appear separately from the bundled snapshot values. 
 
 ## 3.2 RC16 PC development
 
-The footprint preview marks a cell just outside the map when an expanded footprint crosses the right or bottom edge. Middle-button panning preserves the result. A layout edit clears it. Run the existing smoke suite with `DESKTOP_ONLY=1` for desktop checks only. RC15 is the published release while RC16 is in development.
+The footprint preview marks a cell just outside the map when an expanded footprint crosses the right or bottom edge. Middle-button panning preserves the result. A layout edit clears it. Run the existing smoke suite with `DESKTOP_ONLY=1` for desktop checks only. The standard RC16 build is used for GitHub Pages.
 
-Standard RC16 builds use original isometric artwork for each catalog ID. Regenerate it with `python3 scripts/draw-building-art.py`. The built-in private comparison flag also includes the archived material. GitHub Pages must use the standard build. See ASSET_RIGHTS.md.
+Standard RC16 builds show names in the catalog and building cards. Private preview builds include the archived artwork and locally generated images for records without archival art. See ASSET_RIGHTS.md.
 
 Grid Planner is a read-only secondary catalog of 122 entries, with 114 exact name matches and three possible aliases. The snapshot is local and has no live service dependency. The source defaults to 8×8 for unrecorded footprints. Placement, save IDs and economy calculations continue to use our catalog. See CATALOG_GRID_AUDIT.md.
 
-The board renders full building names on colored footprints. Names wrap within the available space and stay horizontal when a footprint rotates. Artwork remains in the catalog and building cards.
+The board renders full building names on colored footprints. Names wrap within the available space and stay horizontal when a footprint rotates. Artwork is available in private preview cards.
